@@ -1,5 +1,5 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 14:42 · 49 files · ~13,700 tokens_
+_llm_extractor v3.0 · 2026-12-17 13:55 · 49 files · ~13,700 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
