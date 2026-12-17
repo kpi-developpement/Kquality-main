@@ -4,8 +4,9 @@ import { useEffect, useState, useMemo } from 'react';
 import { getAdminErreurs, getAdminPartenaires } from '@/services/apiService';
 import { ErreurResponseDTO, PartenaireDTO } from '@/types/api';
 import Link from 'next/link';
-import CustomSelect from '../vue-globale/components/CustomSelect/CustomSelect'; 
-import InteractiveCard from '../vue-globale/components/InteractiveCard/InteractiveCard'; 
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
 import styles from './AdminErreurs.module.css';
 
 const ITEMS_PER_PAGE = 8;
@@ -79,14 +80,14 @@ export default function AdminErreursPage() {
               <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
               Filtrer l'Analyse
             </div>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="120px" />
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="100px" />
-            <CustomSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="300px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="120px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="100px" />
+            <GoldSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="300px" />
           </div>
         </header>
 
         <div className={styles.kpiGrid}>
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
@@ -94,9 +95,9 @@ export default function AdminErreursPage() {
               </div>
               <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>{IconMoney}</div>
@@ -104,9 +105,9 @@ export default function AdminErreursPage() {
               </div>
               <p className={`${styles.kpiValue} ${styles.valueRed}`}>{formatPenalty(impactGlobal)}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconUser}</div>
@@ -116,7 +117,7 @@ export default function AdminErreursPage() {
                 {selectedPartenaire === "ALL" ? "Tous les partenaires" : partenaires.find(p => p.id.toString() === selectedPartenaire)?.nomEntreprise || "-"}
               </p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
         </div>
 
         <div className={styles.tableWrapper}>

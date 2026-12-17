@@ -1,0 +1,16 @@
+.goldOrbitScene {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s var(--ease-out, ease-out);
+}
+
+.goldOrbitScene[data-ready='true'] {
+  opacity: 1;
+}
+
+.goldOrbitScene canvas {
+  display: block;
+}

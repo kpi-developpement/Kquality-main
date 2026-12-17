@@ -15,8 +15,9 @@ import {
   importSavExcel,
   purgeData
 } from '@/services/apiService';
-import CustomSelect from '../vue-globale/components/CustomSelect/CustomSelect'; 
-import InteractiveCard from '../vue-globale/components/InteractiveCard/InteractiveCard'; 
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
 import styles from './Import.module.css';
 
 export default function ImportErreursPage() {
@@ -175,11 +176,11 @@ export default function ImportErreursPage() {
         <div className={styles.controlPanel}>
           <div className={styles.filterGroup}>
             <label>Mois Cible</label>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="160px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="160px" />
           </div>
           <div className={styles.filterGroup}>
             <label>Année Cible</label>
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="140px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="140px" />
           </div>
         </div>
 
@@ -259,7 +260,7 @@ export default function ImportErreursPage() {
         </h2>
         <div className={styles.grid}>
           
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxRed}`} onClick={() => fileInputErreursRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputErreursRef} onChange={(e) => handleUpload(e, importErreursExcel, 'Erreurs Classiques', fileInputErreursRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -268,9 +269,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#ef4444' }}>Matrice des Erreurs</h3>
               <p>ID RDV, KYN, Categorie, Impact (€)</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxGreen}`} onClick={() => fileInputMultiRef.current?.click()}>
               <input type="file" accept=".xlsx,.xls" ref={fileInputMultiRef} onChange={(e) => handleUpload(e, importMultiCqExcel, 'Multi-Feuilles CQ', fileInputMultiRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -279,9 +280,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#10b981' }}>CQ Global (Multi-sheets)</h3>
               <p>Audits, Voisinage, Expertises, Coupures</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxOrange}`} onClick={() => fileInputCqPartenaireRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputCqPartenaireRef} onChange={(e) => handleUpload(e, importCqPartenaireExcel, 'CQ Partenaire (Fichier 2)', fileInputCqPartenaireRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -290,9 +291,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#f59e0b' }}>CQ Partenaires (F2)</h3>
               <p>PLP, Hotline, Construction, Rang 2</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={4}>
+          <TiltHoverCard delayIndex={4}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxBlue}`} onClick={() => fileInputSavRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputSavRef} onChange={(e) => handleUpload(e, importSavExcel, 'Fichier SAV', fileInputSavRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -301,7 +302,7 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#b8862b' }}>Indicateurs SAV</h3>
               <p>SATCLI, SECU, TNH SAV, CCR, PERF</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
         </div>
 
@@ -312,7 +313,7 @@ export default function ImportErreursPage() {
         </h2>
         <div className={styles.grid}>
           
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxBlue}`} onClick={() => fileInputAuditsRef.current?.click()}>
               <input type="file" accept=".xlsx,.xls" ref={fileInputAuditsRef} onChange={(e) => handleUploadSingleCq(e, 'Audits tech', fileInputAuditsRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -321,9 +322,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#b8862b' }}>Audits Techniques</h3>
               <p>Import isolé de la feuille Audits</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxOrange}`} onClick={() => fileInputVoisinageRef.current?.click()}>
               <input type="file" accept=".xlsx,.xls" ref={fileInputVoisinageRef} onChange={(e) => handleUploadSingleCq(e, 'Check-voisinage', fileInputVoisinageRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -332,9 +333,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#f59e0b' }}>Check Voisinage</h3>
               <p>Import isolé de la feuille Voisinage</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxPurple}`} onClick={() => fileInputExpertisesRef.current?.click()}>
               <input type="file" accept=".xlsx,.xls" ref={fileInputExpertisesRef} onChange={(e) => handleUploadSingleCq(e, 'Expertises SAV', fileInputExpertisesRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -343,9 +344,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#a67c2e' }}>Expertises SAV</h3>
               <p>Import isolé de la feuille Expertises</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={4}>
+          <TiltHoverCard delayIndex={4}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxGreen}`} onClick={() => fileInputCoupuresRef.current?.click()}>
               <input type="file" accept=".xlsx,.xls" ref={fileInputCoupuresRef} onChange={(e) => handleUploadSingleCq(e, 'Taux de coupures', fileInputCoupuresRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -354,7 +355,7 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#10b981' }}>Taux de Coupures</h3>
               <p>Import isolé de la feuille Coupures</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
         </div>
 
@@ -365,7 +366,7 @@ export default function ImportErreursPage() {
         </h2>
         <div className={styles.grid}>
           
-          <InteractiveCard delayIndex={5}>
+          <TiltHoverCard delayIndex={5}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxPurple}`} onClick={() => fileInputSacliRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputSacliRef} onChange={(e) => handleUpload(e, importSacliPartenaireExcel, 'SACLI OK', fileInputSacliRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -374,9 +375,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#a67c2e' }}>SACLI (Positif)</h3>
               <p>Valeurs de notes globales = 5</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={6}>
+          <TiltHoverCard delayIndex={6}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxOrange}`} onClick={() => fileInputSarcliRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputSarcliRef} onChange={(e) => handleUpload(e, importSarcliPartenaireExcel, 'SARCLI NOK', fileInputSarcliRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -385,9 +386,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#f97316' }}>SARCLI (Négatif)</h3>
               <p>Valeurs de notes globales = 4 ou 5</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={7}>
+          <TiltHoverCard delayIndex={7}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxPink}`} onClick={() => fileInputPtoRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputPtoRef} onChange={(e) => handleUpload(e, importIncoherencePtoExcel, 'Incohérence PTO', fileInputPtoRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -396,9 +397,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#a67c2e' }}>Fraudes PTO</h3>
               <p>Calculs et détections des Incohérences PTO</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={8}>
+          <TiltHoverCard delayIndex={8}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxRed}`} onClick={() => fileInputGemRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputGemRef} onChange={(e) => handleUpload(e, importGemNokExcel, 'GEM NOK', fileInputGemRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -407,9 +408,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#ef4444' }}>GEM NOK</h3>
               <p>Filtres TVC avec Flag GEM</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={9}>
+          <TiltHoverCard delayIndex={9}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxGreen}`} onClick={() => fileInputCadrageRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputCadrageRef} onChange={(e) => handleUpload(e, importCadrageExcel, 'CADRAGE', fileInputCadrageRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -418,9 +419,9 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#10b981' }}>Score Cadrage</h3>
               <p>Données MAL_CADREE (0 ou 1)</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={10}>
+          <TiltHoverCard delayIndex={10}><LuxeSurfaceCard>
             <div className={`${styles.uploadBox} ${styles.boxBlue}`} onClick={() => fileInputPlainteRef.current?.click()}>
               <input type="file" accept=".csv,.xlsx,.xls" ref={fileInputPlainteRef} onChange={(e) => handleUpload(e, importTauxPlainteExcel, 'TAUX DE PLAINTE', fileInputPlainteRef)} className={styles.fileInput} />
               <div className={styles.iconWrapper}>
@@ -429,7 +430,7 @@ export default function ImportErreursPage() {
               <h3 style={{ color: '#b8862b' }}>Taux de Plainte</h3>
               <p>Calculs Volumes Tickets Qualité</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
         </div>
 

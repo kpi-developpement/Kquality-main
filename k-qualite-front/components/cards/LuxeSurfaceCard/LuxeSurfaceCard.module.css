@@ -1,0 +1,24 @@
+.luxeSurfaceCard {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  padding: 28px 30px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(248, 238, 211, 0.7), transparent 55%),
+    var(--surface-card);
+  box-shadow: var(--shadow-soft);
+  outline: 1px solid var(--hairline);
+  outline-offset: -1px;
+}
+
+.topFilet {
+  position: absolute;
+  top: 0;
+  left: 30px;
+  right: 30px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-400), transparent);
+  opacity: 0.8;
+}

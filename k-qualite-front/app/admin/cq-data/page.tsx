@@ -3,8 +3,9 @@
 import { useEffect, useState, useMemo } from 'react';
 import { getAdminCqData, getActivePartenairesForCq } from '@/services/apiService';
 import { CqDataDTO, PartenaireDTO } from '@/types/api';
-import CustomSelect from '../vue-globale/components/CustomSelect/CustomSelect'; 
-import InteractiveCard from '../vue-globale/components/InteractiveCard/InteractiveCard'; 
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
 import styles from './AdminCqData.module.css';
 
 const TABS_CONFIG = [
@@ -98,21 +99,21 @@ export default function AdminCqDataPage() {
         <div className={styles.filtersWrapper}>
           <div className={styles.filterGroup}>
             <label>Période Cible</label>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
           </div>
           <div className={styles.filterGroup}>
             <label>Année</label>
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
           </div>
           <div className={styles.filterGroup} style={{ flex: 1 }}>
             <label>Filtrer par Partenaire</label>
-            <CustomSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="100%" />
+            <GoldSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="100%" />
           </div>
         </div>
 
         <div className={styles.dashboardGrid}>
           <div>
-            <InteractiveCard delayIndex={1}>
+            <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
               <div className={styles.impactVault}>
                 <div className={styles.vaultHeader}>
                   <h3 className={styles.vaultTitle}>Impact Financier</h3>
@@ -144,7 +145,7 @@ export default function AdminCqDataPage() {
                   })}
                 </div>
               </div>
-            </InteractiveCard>
+            </LuxeSurfaceCard></TiltHoverCard>
           </div>
 
           <div>

@@ -1,16 +1,42 @@
 /* =====================================================================
- * PAGE SURFACE — rend les fonds des pages transparents pour laisser voir
- * le fond interactif global (MeshGlowBg + ConstellationField).
- * Supprime aussi les anciennes animations de grille (background-position,
- * non GPU) et les gros blobs flous dupliqués dans chaque page.
+ * PAGE SURFACE — harmonise les anciennes pages avec le thème "Maison Or" :
+ * fonds transparents (pour voir la scène 3D), polices et titres unifiés.
  * ===================================================================== */
 
 .app-layout .main-content [class*='pageWrapper'] {
   background-color: transparent;
   background-image: none;
   animation: none;
+  font-family: inherit;
 }
 
 .app-layout .main-content [class*='bgBlob'] {
   display: none;
+}
+
+/* Titres de page : serif d'affichage */
+.app-layout .main-content :is(h1, h2):not(#kq) {
+  font-family: var(--font-display), Georgia, serif;
+  letter-spacing: -0.02em;
+  color: var(--ink-900);
+}
+
+.app-layout .main-content h1:not(#kq) {
+  font-weight: 700;
+}
+
+/* Tableaux : en-têtes sobres, chiffres alignés */
+.app-layout .main-content table:not(#kq) {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-layout .main-content thead th:not(#kq) {
+  font-family: var(--font-ui), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+  background: linear-gradient(180deg, var(--gold-50), rgba(252, 248, 238, 0.4));
+  border-bottom: 1px solid var(--hairline-strong);
 }

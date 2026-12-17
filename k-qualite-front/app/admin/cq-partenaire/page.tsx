@@ -5,8 +5,9 @@
 import { useEffect, useState, useMemo } from 'react';
 import { getAdminCqPartenaire, getAdminPartenaires } from '@/services/apiService';
 import { CqPartenaireKpiDTO, PartenaireDTO } from '@/types/api';
-import CustomSelect from '../vue-globale/components/CustomSelect/CustomSelect'; 
-import InteractiveCard from '../vue-globale/components/InteractiveCard/InteractiveCard'; 
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
 import styles from './AdminCqPartenaire.module.css';
 
 export default function AdminCqPartenairePage() {
@@ -177,14 +178,14 @@ export default function AdminCqPartenairePage() {
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
               Filtrer l'Analyse
             </div>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
-            <CustomSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="300px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
+            <GoldSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="300px" />
           </div>
         </header>
 
         <div className={styles.kpiGrid}>
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconData}</div>
@@ -192,9 +193,9 @@ export default function AdminCqPartenairePage() {
               </div>
               <p className={`${styles.kpiValue} ${styles.valueBlue}`}>{totalLignes.toLocaleString('fr-FR')}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#ecfdf5', color: '#10b981' }}>{IconChart}</div>
@@ -202,9 +203,9 @@ export default function AdminCqPartenairePage() {
               </div>
               <p className={`${styles.kpiValue} ${styles.valueGreen}`}>{avgResult.toFixed(2)} %</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconTarget}</div>
@@ -214,7 +215,7 @@ export default function AdminCqPartenairePage() {
                 {selectedPartenaire === "ALL" ? "Tous les partenaires" : partenaires.find(p => p.id.toString() === selectedPartenaire)?.nomEntreprise || "-"}
               </p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
         </div>
 
         {/* 🚀 SCORECARD ARBORESCENTE */}

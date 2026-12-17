@@ -4,8 +4,9 @@ import { useEffect, useState } from 'react';
 import { getPartenaireCqKpis } from '@/services/apiService';
 import { CqPartenaireKpiDTO } from '@/types/api';
 import { useAuth } from '@/context/AuthContext';
-import CustomSelect from '../admin/vue-globale/components/CustomSelect/CustomSelect'; 
-import InteractiveCard from '../admin/vue-globale/components/InteractiveCard/InteractiveCard'; 
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
 import styles from './CqPartenaire.module.css';
 
 export default function CqPartenairePage() {
@@ -142,13 +143,13 @@ export default function CqPartenairePage() {
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
               Période
             </div>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
           </div>
         </header>
 
         <div className={styles.kpiGrid}>
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconData}</div>
@@ -156,9 +157,9 @@ export default function CqPartenairePage() {
               </div>
               <p className={styles.kpiValue} style={{ color: '#b8862b' }}>{totalLignes.toLocaleString('fr-FR')}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#ecfdf5', color: '#10b981' }}>{IconChart}</div>
@@ -166,9 +167,9 @@ export default function CqPartenairePage() {
               </div>
               <p className={styles.kpiValue} style={{ color: '#10b981' }}>{avgResult.toFixed(2)} %</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconTarget}</div>
@@ -178,7 +179,7 @@ export default function CqPartenairePage() {
                 {user?.email.split('@')[0].toUpperCase()}
               </p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
         </div>
 
         {loading ? (

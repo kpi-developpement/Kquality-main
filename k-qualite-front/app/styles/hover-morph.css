@@ -6,6 +6,7 @@
  * - border-radius / outline / box-shadow : repeint local d'un seul élément,
  *   uniquement au survol.
  * `:not(#kq)` donne une spécificité supérieure aux CSS Modules.
+ * `data-no-morph` : désactive l'effet sur un composant qui gère son propre design.
  * ===================================================================== */
 
 :root {
@@ -35,7 +36,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   /* ================= BOUTONS : deviennent une pilule cerclée d'or ================= */
-  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq) {
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not([data-no-morph]):not(#kq) {
     outline: 1.5px solid transparent;
     outline-offset: 0;
     transition-property: border-radius, outline-color, outline-offset, box-shadow, translate, scale, background-color, color, border-color, opacity, transform;
@@ -43,7 +44,7 @@
     transition-timing-function: var(--kq-ease-spring);
   }
 
-  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):hover {
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not([data-no-morph]):not(#kq):hover {
     border-radius: 999px;
     outline-color: rgba(184, 134, 43, 0.55);
     outline-offset: 4px;
@@ -51,7 +52,7 @@
     box-shadow: 0 14px 28px -14px rgba(122, 87, 22, 0.55);
   }
 
-  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):active {
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not([data-no-morph]):not(#kq):active {
     scale: 0.96;
     outline-offset: 1px;
     transition-duration: 0.12s;

@@ -4,8 +4,9 @@ import { useEffect, useState, useMemo, useRef } from 'react';
 import { getAllContestations, traiterContestation } from '@/services/apiService';
 import { ContestationResponseDTO } from '@/types/api'; 
 import * as XLSX from 'xlsx'; // 🚀 L'FIX HWA HNA: Librairie Excel
-import InteractiveCard from './vue-globale/components/InteractiveCard/InteractiveCard'; 
-import CustomSelect from './vue-globale/components/CustomSelect/CustomSelect'; 
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import styles from './Admin.module.css';
 
 const ITEMS_PER_PAGE = 8;
@@ -211,13 +212,13 @@ export default function AdminContestationsPage() {
               <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.5"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
               Filtres
             </div>
-            <CustomSelect value={filterType} options={typeOptions} onChange={setFilterType} width="200px" />
-            <CustomSelect value={filterStatut} options={statutOptions} onChange={setFilterStatut} width="180px" />
+            <GoldSelect value={filterType} options={typeOptions} onChange={setFilterType} width="200px" />
+            <GoldSelect value={filterStatut} options={statutOptions} onChange={setFilterStatut} width="180px" />
           </div>
         </header>
 
         <div className={styles.kpiGrid}>
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fffbeb', color: '#f59e0b' }}>{IconAlert}</div>
@@ -225,9 +226,9 @@ export default function AdminContestationsPage() {
               </div>
               <p className={styles.kpiValue}>{totalEnAttente}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>{IconLock}</div>
@@ -235,7 +236,7 @@ export default function AdminContestationsPage() {
               </div>
               <p className={styles.kpiValue} style={{ color: '#ef4444' }}>{impactBloque.toLocaleString('fr-FR')} €</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
         </div>
 
         <div className={styles.tableWrapper}>

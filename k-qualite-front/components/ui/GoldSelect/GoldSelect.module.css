@@ -1,0 +1,91 @@
+.goldSelect {
+  position: relative;
+  min-width: 140px;
+}
+
+.selectTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 16px 0 18px;
+  border: 0;
+  border-radius: 14px;
+  font-size: 13.5px;
+  font-weight: 650;
+  color: var(--ink-900);
+  cursor: pointer;
+  background: var(--surface-card);
+  box-shadow: inset 0 0 0 1px var(--hairline), 0 6px 16px -12px rgba(90, 63, 16, 0.4);
+  transition: box-shadow var(--dur-fast) ease;
+}
+
+.selectTrigger:hover,
+.selectTrigger.isOpen {
+  box-shadow: inset 0 0 0 1px var(--gold-400), 0 0 0 4px rgba(212, 165, 72, 0.14);
+}
+
+.selectValue { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.chevron {
+  flex: none;
+  width: 15px;
+  height: 15px;
+  stroke: var(--gold-600);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.selectTrigger.isOpen .chevron { transform: rotate(180deg); }
+
+.optionList {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 99999;
+  width: 100%;
+  min-width: 180px;
+  max-height: 280px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  list-style: none;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(18px);
+  box-shadow: inset 0 0 0 1px var(--hairline), 0 24px 48px -20px rgba(90, 63, 16, 0.45);
+  opacity: 0;
+  transform: translate3d(0, -8px, 0) scale(0.98);
+  transform-origin: 50% 0;
+  pointer-events: none;
+  transition: opacity var(--dur-fast) ease, transform var(--dur-med) var(--ease-out);
+}
+
+.optionList.isOpen {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.optionItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-700);
+  cursor: pointer;
+}
+
+.optionItem svg { width: 15px; height: 15px; color: var(--gold-600); }
+
+.optionItem.isActive { background: var(--gold-50); color: var(--ink-900); }
+
+.optionItem.isSelected { color: var(--gold-700); font-weight: 750; }
+
+.optionList::-webkit-scrollbar { width: 6px; }
+.optionList::-webkit-scrollbar-thumb { background: var(--gold-200); border-radius: 6px; }

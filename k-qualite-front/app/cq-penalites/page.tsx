@@ -3,8 +3,9 @@
 import { useEffect, useState } from 'react';
 import { getErreurs, getCqDataByPartenaire } from '@/services/apiService';
 import { useAuth } from '@/context/AuthContext';
-import InteractiveCard from '../admin/vue-globale/components/InteractiveCard/InteractiveCard'; 
-import CustomSelect from '../admin/vue-globale/components/CustomSelect/CustomSelect'; 
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import * as XLSX from 'xlsx'; 
 import styles from './CqPenalites.module.css';
 
@@ -135,8 +136,8 @@ export default function CqPenalitesPage() {
           </div>
           <div className={styles.filtersWrapper}>
             <div className={styles.filterLabel}>Période</div>
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="110px" />
           </div>
         </header>
 
@@ -173,7 +174,7 @@ export default function CqPenalitesPage() {
           </div>
 
           <div className={styles.rightColumn}>
-            <InteractiveCard delayIndex={1}>
+            <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
               <div className={styles.impactVault}>
                 <div className={styles.vaultHeader}>
                   <h3 className={styles.vaultTitle}>Impact Total</h3>
@@ -191,7 +192,7 @@ export default function CqPenalitesPage() {
                 </div>
                 <button className={styles.detailsBtn} onClick={handleExportBilan}>Télécharger le Bilan (Excel)</button>
               </div>
-            </InteractiveCard>
+            </LuxeSurfaceCard></TiltHoverCard>
           </div>
         </div>
       </div>

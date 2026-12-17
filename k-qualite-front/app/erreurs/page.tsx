@@ -5,8 +5,9 @@ import { getErreurs, deposerContestation, validerErreur } from '@/services/apiSe
 import { ErreurResponseDTO } from '@/types/api';
 import { useAuth } from '@/context/AuthContext';
 import Link from 'next/link';
-import InteractiveCard from '../admin/vue-globale/components/InteractiveCard/InteractiveCard'; 
-import CustomSelect from '../admin/vue-globale/components/CustomSelect/CustomSelect'; 
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
+import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import * as XLSX from 'xlsx'; 
 import styles from './Erreurs.module.css';
 
@@ -324,14 +325,14 @@ export default function ErreursPage() {
 
           <div className={styles.filtersWrapper}>
             <div className={styles.filterLabel}>Filtres</div>
-            <CustomSelect value={statusFilter} options={statusOptions} onChange={setStatusFilter} width="200px" />
-            <CustomSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
-            <CustomSelect value={year} options={yearOptions} onChange={setYear} width="140px" />
+            <GoldSelect value={statusFilter} options={statusOptions} onChange={setStatusFilter} width="200px" />
+            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
+            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="140px" />
           </div>
         </div>
 
         <div className={styles.kpiGrid}>
-          <InteractiveCard delayIndex={1}>
+          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
@@ -339,9 +340,9 @@ export default function ErreursPage() {
               </div>
               <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={2}>
+          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>{IconMoney}</div>
@@ -349,9 +350,9 @@ export default function ErreursPage() {
               </div>
               <p className={`${styles.kpiValue} ${styles.valueRed}`}>{formatPenalty(impactGlobal)}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
 
-          <InteractiveCard delayIndex={3}>
+          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
                 <div className={styles.kpiIcon} style={{ background: '#fffbeb', color: '#f59e0b' }}>{IconClock}</div>
@@ -359,7 +360,7 @@ export default function ErreursPage() {
               </div>
               <p className={styles.kpiValue} style={{ color: '#f59e0b' }}>{contestables}</p>
             </div>
-          </InteractiveCard>
+          </LuxeSurfaceCard></TiltHoverCard>
         </div>
 
         <div className={styles.tableWrapper}>
