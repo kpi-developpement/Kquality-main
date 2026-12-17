@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 16:03 · 49 files · ~13,734 tokens_
+_llm_extractor v3.0 · 2026-12-17 16:28 · 49 files · ~13,803 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, Three.js, TypeScript
-**Files:** java 88, css 47, tsx 46, ts 7, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** java 88, tsx 78, css 72, ts 17, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, next@16.3.0, react@19.2.8, react-dom@19.2.8, three@0.187.0, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, @types/three, eslint, eslint-config-next, typescript
 
@@ -37,23 +37,30 @@ Kquality-main/
   k-qualite-front/
     app/
       _components/PageEnterStage/ (2 files omitted)
-      admin/ (23 files omitted)
+      admin/ (28 files omitted)
       cq-details/ (2 files omitted)
-      cq-partenaire/ (3 files omitted)
-      cq-penalites/ (2 files omitted)
-      dashboard/ (4 files omitted)
-      erreurs/ (6 files omitted)
-      force-password-change/ (2 files omitted)
+      cq-partenaire/ (1 files omitted)
+      cq-penalites/ (3 files omitted)
+      dashboard/ (8 files omitted)
+      erreurs/ (10 files omitted)
+      force-password-change/ (4 files omitted)
       login/ (6 files omitted)
       styles/ (4 files omitted)
       layout.tsx [sig]
-      page.tsx [sig]
+      page.tsx
       fonts.ts [omitted]
       globals.css [omitted]
-      page.module.css [omitted]
       template.tsx [omitted]
-    components/ (35 files omitted)
+    components/
+      animations/ (3 files omitted)
+      backgrounds/ (5 files omitted)
+      cards/ (29 files omitted)
+      tables/CqScorecardTable/
+        CqScorecardTable.tsx [sig]
+        CqScorecardTable.module.css [omitted]
+      ui/ (44 files omitted)
     context/ (1 files omitted)
+    lib/ (6 files omitted)
     services/
       api.ts [sig]
       apiService.ts [omitted]
@@ -109,7 +116,6 @@ Kquality-main/
           service/
             ArticleService.java [sig]
             ContestationService.java [sig]
-            CqMultiSheetImportService.java [sig]
             DashboardService.java [sig]
             ErreurImportService.java [sig]
             ErreurService.java [sig]
@@ -117,6 +123,7 @@ Kquality-main/
             PartnerSyncService.java [sig]
             PurgeService.java [sig]
             UtilisateurService.java [sig]
+            CqMultiSheetImportService.java [omitted]
             CqPartenaireImportService.java [omitted]
             KpiIsoleImportService.java [omitted]
           KqualiteApplication.java
@@ -180,6 +187,7 @@ import "./styles/hover-morph.css";
 import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
+import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
 import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
 import GoldOrbitSceneLoader from "@/components/backgrounds/GoldOrbitSceneLoader/GoldOrbitSceneLoader";
 import { uiFont, displayFont } from "./fonts";
@@ -196,12 +204,37 @@ export default function RootLayout({
 }>) { … }
 ```
 
-### k-qualite-front/app/page.tsx · signatures only
+### k-qualite-front/app/page.tsx
 ```tsx
-import Image from "next/image";
-import styles from "./page.module.css";
+import { redirect } from 'next/navigation';
 
-export default function Home() { … }
+export default function RootPage() {
+  redirect('/login');
+}
+```
+
+### k-qualite-front/components/tables/CqScorecardTable/CqScorecardTable.tsx · signatures only
+```tsx
+import GaugeBar from '@/components/ui/GaugeBar/GaugeBar';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import EmptyState from '@/components/ui/EmptyState/EmptyState';
+import { formatNumber, monogram } from '@/lib/format';
+import { GLOBAL_PARTNER_LABEL, isNokScorecardIndicator, scorecardTone, type ScorecardRow } from '@/lib/cqScorecard';
+import tableStyles from '@/components/ui/LuxeTable/LuxeTable.module.css';
+import styles from './CqScorecardTable.module.css';
+
+interface CqScorecardTableProps {
+  domaine: 'RACC' | 'SAV';
+  rows: ScorecardRow[];
+  showPartner?: boolean;
+}
+
+const DOMAIN_META = {
+  RACC: { code: 'RACC', title: 'Déploiement & raccordement', icon: 'pulse' as const },
+  SAV: { code: 'SAV', title: 'Service après-vente', icon: 'wrench' as const },
+};
+
+export default function CqScorecardTable({ domaine, rows, showPartner = false }: CqScorecardTableProps) { … }
 ```
 
 ### k-qualite-front/services/api.ts · signatures only
@@ -1325,35 +1358,6 @@ public class ContestationService {
 }
 ```
 
-### kqualite/src/main/java/com/kyntus/kqualite/service/CqMultiSheetImportService.java · signatures only
-```java
-@Slf4j
-@Service
-@RequiredArgsConstructor
-public class CqMultiSheetImportService {
-
-    private final CqDataRepository cqDataRepository;
-    private final TechnicienRepository technicienRepository;
-    private final PartenaireRepository partenaireRepository;
-
-    @Transactional
-    public ImportSummaryDTO importMultiSheetExcel(MultipartFile file, int month, int year) { … }
-
-    @Transactional
-    public ImportSummaryDTO importSingleSheetExcel(MultipartFile file, int month, int year, String expectedType) { … }
-
-    private boolean processRowBySheet(String sheetName, Row row, Map<String, Integer> headers, int month, int year, Partenaire inconnu) { … }
-
-    private String normalizeHeader(String input) { … }
-
-    private String extractValue(Row row, Map<String, Integer> headers, String... possibleNames) { … }
-
-    private Double parseDouble(String val) { … }
-
-    private String getCellValue(Cell cell) { … }
-}
-```
-
 ### kqualite/src/main/java/com/kyntus/kqualite/service/DashboardService.java · signatures only
 ```java
 @Service
@@ -1504,4 +1508,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 151 files — see `[omitted]` in Structure
+- omitted (budget): 218 files — see `[omitted]` in Structure
