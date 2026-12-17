@@ -1,0 +1,29 @@
+/*
+ * fill-mode "backwards" : aucun transform ne reste après l'animation,
+ * sinon les modales en position: fixed seraient cassées.
+ */
+.pageEnterStage {
+  animation: pageMorphIn 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  transform-origin: 50% 0;
+}
+
+@keyframes pageMorphIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0) scale(0.97, 0.94);
+  }
+  60% {
+    opacity: 1;
+    transform: translate3d(0, -3px, 0) scale(1.005, 1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageEnterStage {
+    animation: none;
+  }
+}

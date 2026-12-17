@@ -1,0 +1,145 @@
+/* =====================================================================
+ * HOVER MORPH — chaque élément interactif change de forme au survol.
+ * On utilise les propriétés individuelles `translate`, `scale`, `rotate`
+ * (composées par le GPU) : elles s'ajoutent au `transform` des CSS Modules
+ * existants sans l'écraser.
+ * `:not(#kq)` augmente la spécificité pour passer devant les modules.
+ * ===================================================================== */
+
+:root {
+  --kq-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --kq-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --kq-morph-duration: 0.45s;
+  --kq-accent: #6366f1;
+}
+
+/* Anneau de focus clavier visible partout */
+:focus-visible {
+  outline: 2px solid var(--kq-accent);
+  outline-offset: 3px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  /* ---------- Boutons : effet "gelée" qui déforme la silhouette ---------- */
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq) {
+    transition-property: translate, scale, rotate, transform, background-color, color, border-color, box-shadow, opacity, filter;
+    transition-duration: var(--kq-morph-duration);
+    transition-timing-function: var(--kq-ease-spring);
+  }
+
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):hover {
+    scale: 1.05;
+    rotate: -1.2deg;
+    animation: kqJellyMorph 0.65s var(--kq-ease-out);
+  }
+
+  :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):active {
+    scale: 0.93 0.97;
+    rotate: 0deg;
+    transition-duration: 0.12s;
+  }
+
+  /* ---------- Liens stylés (menu, cartes cliquables...) ---------- */
+  a[class]:not(#kq) {
+    transition-property: translate, scale, rotate, transform, background-color, color, border-color, box-shadow, opacity;
+    transition-duration: var(--kq-morph-duration);
+    transition-timing-function: var(--kq-ease-spring);
+  }
+
+  a[class]:not(#kq):hover {
+    translate: 4px -1px;
+    animation: kqStretchMorph 0.55s var(--kq-ease-out);
+  }
+
+  a[class]:not(#kq):active {
+    scale: 0.96;
+  }
+
+  /* ---------- Icônes : rotation + pop ---------- */
+  :is(button, a, [role='button']) svg {
+    transition: rotate 0.5s var(--kq-ease-spring), scale 0.5s var(--kq-ease-spring);
+  }
+
+  :is(button, a, [role='button']):hover svg {
+    rotate: -12deg;
+    scale: 1.18;
+  }
+
+  /* ---------- Champs de saisie ---------- */
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq) {
+    transition-property: translate, scale, background-color, border-color, box-shadow, color;
+    transition-duration: 0.35s;
+    transition-timing-function: var(--kq-ease-spring);
+  }
+
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq):hover {
+    translate: 0 -2px;
+  }
+
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq):focus {
+    scale: 1.015;
+    translate: 0 -2px;
+  }
+
+  :is(input[type='checkbox'], input[type='radio']):hover {
+    scale: 1.25;
+    rotate: 8deg;
+  }
+
+  /* ---------- Lignes de tableau : glissement + accent ---------- */
+  tbody tr:not(#kq) {
+    transition: translate 0.4s var(--kq-ease-spring), scale 0.4s var(--kq-ease-spring), background-color 0.25s ease;
+  }
+
+  tbody tr:not(#kq):hover {
+    translate: 6px 0;
+    scale: 1.006;
+  }
+
+  tbody tr:hover > td:first-child {
+    box-shadow: inset 3px 0 0 var(--kq-accent);
+  }
+
+  /* ---------- Cartes : lévitation + légère torsion ----------
+   * Les noms CSS Modules (Turbopack) finissent par le nom local : `...__kpiCard`.
+   * On cible donc les classes qui SE TERMINENT par "Card" ou valent "card",
+   * pas les sous-parties (cardTitle, cardBody, cardWrapper...). */
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq) {
+    transition-property: translate, scale, rotate, transform, box-shadow, border-color, background-color, opacity;
+    transition-duration: 0.55s;
+    transition-timing-function: var(--kq-ease-spring);
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq):hover {
+    translate: 0 -7px;
+    scale: 1.015;
+    rotate: -0.4deg;
+  }
+
+  /* ---------- Badges / pastilles ---------- */
+  :is([class*='badge' i], [class*='pill' i]):not(#kq) {
+    transition: scale 0.4s var(--kq-ease-spring), rotate 0.4s var(--kq-ease-spring);
+  }
+
+  :is([class*='badge' i], [class*='pill' i]):not(#kq):hover {
+    scale: 1.12;
+    rotate: -3deg;
+  }
+}
+
+/* La silhouette se déforme (squash & stretch) puis se stabilise */
+@keyframes kqJellyMorph {
+  0%   { scale: 1 1; }
+  25%  { scale: 1.14 0.88; }
+  45%  { scale: 0.94 1.1; }
+  65%  { scale: 1.07 0.96; }
+  85%  { scale: 1.03 1.06; }
+  100% { scale: 1.05; }
+}
+
+@keyframes kqStretchMorph {
+  0%   { scale: 1 1; }
+  35%  { scale: 1.06 0.94; }
+  70%  { scale: 0.99 1.03; }
+  100% { scale: 1 1; }
+}

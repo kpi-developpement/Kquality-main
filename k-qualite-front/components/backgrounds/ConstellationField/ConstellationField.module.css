@@ -1,0 +1,12 @@
+.constellationCanvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  animation: constellationFadeIn 1.2s ease-out 0.15s forwards;
+}
+
+@keyframes constellationFadeIn {
+  to { opacity: 1; }
+}

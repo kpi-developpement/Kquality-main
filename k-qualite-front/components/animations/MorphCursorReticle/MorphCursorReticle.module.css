@@ -1,0 +1,52 @@
+.reticleRoot {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.reticleRoot[data-visible='true'] {
+  opacity: 1;
+}
+
+/* Un coin en forme de "L" ; son point d'ancrage est l'origine (0,0) */
+.reticleCorner {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11px;
+  height: 11px;
+  border-top: 2.5px solid #6366f1;
+  border-left: 2.5px solid #6366f1;
+  border-top-left-radius: 3px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+.reticleRoot[data-locked='true'] .reticleCorner {
+  border-color: #8b5cf6;
+  width: 14px;
+  height: 14px;
+}
+
+.reticleRoot[data-pressed='true'] .reticleCorner {
+  border-color: #ec4899;
+}
+
+.reticleDot {
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+  will-change: transform;
+}
+
+.reticleRoot[data-locked='true'] .reticleDot {
+  background: #8b5cf6;
+}

@@ -1,0 +1,44 @@
+/* =====================================================================
+ * SCROLL REVEAL — 100% CSS (scroll-driven animations), 0 JS.
+ * Les navigateurs sans support affichent simplement le contenu.
+ * On anime `transform` (et pas `translate`) pour laisser `translate`
+ * libre pour les effets de survol.
+ * ===================================================================== */
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .main-content tbody tr {
+      animation: kqRowReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    .main-content :is(h1, h2, h3) {
+      animation: kqHeadingReveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 80%;
+    }
+  }
+}
+
+@keyframes kqRowReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(-24px, 14px, 0) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes kqHeadingReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) skewY(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

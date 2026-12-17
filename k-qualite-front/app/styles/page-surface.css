@@ -1,0 +1,28 @@
+/* =====================================================================
+ * PAGE SURFACE — rend les fonds des pages transparents pour laisser voir
+ * le fond interactif global (MeshGlowBg + ConstellationField).
+ * Supprime aussi les anciennes animations de grille (background-position,
+ * non GPU) et les gros blobs flous dupliqués dans chaque page.
+ * ===================================================================== */
+
+.app-layout .main-content [class*='pageWrapper'] {
+  background-color: transparent;
+  background-image: none;
+  animation: none;
+}
+
+.app-layout .main-content [class*='bgBlob'] {
+  display: none;
+}
+
+/* Page de connexion */
+.app-layout .main-content [class*='Login'][class*='container'] {
+  background-color: transparent;
+}
+
+.app-layout .main-content [class*='Login'][class*='loginBox'] {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(18px) saturate(1.4);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 30px 80px -20px rgba(79, 70, 229, 0.25);
+}
