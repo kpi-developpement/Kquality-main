@@ -1,13 +1,13 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 15:06 · 49 files · ~13,641 tokens_
+_llm_extractor v3.0 · 2026-12-17 16:03 · 49 files · ~13,734 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
-**Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 88, css 36, tsx 35, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Stack:** Next.js 16, React 19, Three.js, TypeScript
+**Files:** java 88, css 47, tsx 46, ts 7, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
-- `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
+- `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, next@16.3.0, react@19.2.8, react-dom@19.2.8, three@0.187.0, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, @types/three, eslint, eslint-config-next, typescript
 
 ### API endpoints
 - **AdminCqPartenaireController**: POST /api/v1/admin/cq-partenaire/import (importCqPartenaire) · POST /api/v1/admin/cq-partenaire/import-sacli (importSacli) · POST /api/v1/admin/cq-partenaire/import-sarcli (importSarcli) · POST /api/v1/admin/cq-partenaire/import-incoherence-pto (importIncoherencePto) · POST /api/v1/admin/cq-partenaire/import-gem-nok (importGemNok) · POST /api/v1/admin/cq-partenaire/import-cadrage (importCadrage) · POST /api/v1/admin/cq-partenaire/import-taux-plainte (importTauxPlainte) · POST /api/v1/admin/cq-partenaire/import-sav (importSav) · GET /api/v1/admin/cq-partenaire (getCqPartenaire)
@@ -37,7 +37,7 @@ Kquality-main/
   k-qualite-front/
     app/
       _components/PageEnterStage/ (2 files omitted)
-      admin/ (26 files omitted)
+      admin/ (23 files omitted)
       cq-details/ (2 files omitted)
       cq-partenaire/ (3 files omitted)
       cq-penalites/ (2 files omitted)
@@ -45,13 +45,14 @@ Kquality-main/
       erreurs/ (6 files omitted)
       force-password-change/ (2 files omitted)
       login/ (6 files omitted)
-      styles/ (3 files omitted)
+      styles/ (4 files omitted)
       layout.tsx [sig]
       page.tsx [sig]
+      fonts.ts [omitted]
       globals.css [omitted]
       page.module.css [omitted]
       template.tsx [omitted]
-    components/ (9 files omitted)
+    components/ (35 files omitted)
     context/ (1 files omitted)
     services/
       api.ts [sig]
@@ -172,6 +173,7 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 ### k-qualite-front/app/layout.tsx · signatures only
 ```tsx
 import type { Metadata } from "next";
+import "./styles/tokens.css";
 import "./globals.css";
 import "./styles/page-surface.css";
 import "./styles/hover-morph.css";
@@ -179,6 +181,8 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
+import GoldOrbitSceneLoader from "@/components/backgrounds/GoldOrbitSceneLoader/GoldOrbitSceneLoader";
+import { uiFont, displayFont } from "./fonts";
 
 export const metadata: Metadata = {
   title: "K-Qualité | Portail Partenaires",
@@ -1500,4 +1504,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 126 files — see `[omitted]` in Structure
+- omitted (budget): 151 files — see `[omitted]` in Structure
