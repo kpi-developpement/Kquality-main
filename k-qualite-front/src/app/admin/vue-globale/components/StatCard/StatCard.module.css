@@ -1,0 +1,74 @@
+.cardContent { 
+  display: flex; 
+  flex-direction: column; 
+  justify-content: space-between; 
+  height: 100%; 
+  background: transparent; 
+}
+
+.header { 
+  display: flex; 
+  justify-content: space-between; 
+  align-items: flex-start; 
+  margin-bottom: 24px; 
+}
+
+.iconBox { 
+  width: 56px; 
+  height: 56px; 
+  border-radius: 16px; 
+  display: flex; 
+  align-items: center; 
+  justify-content: center; 
+  position: relative;
+  /* Glow léger */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+.iconInner {
+  position: relative;
+  z-index: 10; /* 🚀 L'FIX HNA: L'icone kaysbb9 kolchi bach yban */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 🚀 FIX: Forcer la couleur du SVG injecté */
+.iconInner svg {
+  stroke: currentColor;
+  width: 26px;
+  height: 26px;
+}
+
+.trend { 
+  font-size: 13px; 
+  font-weight: 800; 
+  padding: 6px 14px; 
+  border-radius: 20px; 
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.trendPositive { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; border: 1px solid rgba(167, 243, 208, 0.5); }
+.trendNeutral { background: linear-gradient(135deg, #f8fafc, #f1f5f9); color: #475569; border: 1px solid rgba(226, 232, 240, 0.8); }
+
+.textArea { display: flex; flex-direction: column; gap: 6px; }
+
+.title { 
+  font-size: 13px; 
+  color: #64748b; 
+  font-weight: 800; 
+  margin: 0; 
+  text-transform: uppercase; 
+  letter-spacing: 1px; 
+}
+
+.value { 
+  font-size: 42px; 
+  font-weight: 900; 
+  margin: 0; 
+  letter-spacing: -1px; 
+  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
