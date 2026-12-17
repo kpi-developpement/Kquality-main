@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 13:55 · 49 files · ~13,700 tokens_
+_llm_extractor v3.0 · 2026-12-17 14:56 · 49 files · ~13,669 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 88, css 36, tsx 35, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** java 88, css 37, tsx 36, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -44,14 +44,14 @@ Kquality-main/
       dashboard/ (4 files omitted)
       erreurs/ (6 files omitted)
       force-password-change/ (2 files omitted)
-      login/ (2 files omitted)
+      login/ (6 files omitted)
       styles/ (3 files omitted)
       layout.tsx [sig]
       page.tsx [sig]
       globals.css [omitted]
       page.module.css [omitted]
       template.tsx [omitted]
-    components/ (13 files omitted)
+    components/ (11 files omitted)
     context/ (1 files omitted)
     services/
       api.ts [sig]
@@ -178,8 +178,7 @@ import "./styles/hover-morph.css";
 import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
-import MeshGlowBg from "@/components/backgrounds/MeshGlowBg/MeshGlowBg";
-import ConstellationFieldLoader from "@/components/backgrounds/ConstellationFieldLoader/ConstellationFieldLoader";
+import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
 import MorphCursorReticle from "@/components/animations/MorphCursorReticle/MorphCursorReticle";
 
 export const metadata: Metadata = {
@@ -1502,4 +1501,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 126 files — see `[omitted]` in Structure
+- omitted (budget): 128 files — see `[omitted]` in Structure
