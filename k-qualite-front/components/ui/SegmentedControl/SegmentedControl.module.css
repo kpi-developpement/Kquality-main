@@ -15,8 +15,8 @@
   left: 5px;
   width: calc((100% - 10px) / var(--segment-count));
   border-radius: 12px;
-  background: var(--ink-950);
-  box-shadow: 0 10px 22px -12px rgba(20, 17, 13, 0.8), inset 0 0 0 1px rgba(212, 165, 72, 0.45);
+  background: var(--lacquer-900);
+  box-shadow: 0 10px 22px -12px rgba(10, 21, 38, 0.8), inset 0 0 0 1px rgba(212, 165, 72, 0.45);
   transform: translateX(calc(100% * var(--segment-index)));
   transition: transform var(--dur-med) var(--ease-spring);
 }

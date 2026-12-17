@@ -1,0 +1,24 @@
+.wordReveal { display: inline; }
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.wordInner {
+  display: inline-block;
+  animation: wordRise 1s var(--ease-out) backwards;
+  animation-delay: var(--word-delay);
+}
+
+@keyframes wordRise {
+  from { opacity: 0; transform: translate3d(0, 110%, 0) rotate(4deg); }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordInner { animation: none; }
+}

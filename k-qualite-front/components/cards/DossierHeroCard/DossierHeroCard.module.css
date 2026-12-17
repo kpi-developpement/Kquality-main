@@ -80,8 +80,8 @@
   border-radius: var(--radius-lg);
   background:
     radial-gradient(90% 70% at 100% 0%, rgba(212, 165, 72, 0.25), transparent 60%),
-    linear-gradient(160deg, #2b251d, #14110d);
-  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.4), 0 24px 44px -26px rgba(20, 17, 13, 0.9);
+    var(--lacquer-gradient);
+  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.4), 0 24px 44px -26px rgba(10, 21, 38, 0.9);
   transition: transform var(--dur-med) var(--ease-spring), border-radius var(--dur-med) var(--ease-out);
 }
 

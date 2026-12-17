@@ -1,0 +1,109 @@
+.engravedMedallionCard {
+  --tone: var(--gold-500);
+  --tone-soft: var(--gold-50);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  height: 100%;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(145deg, #fffdf8, var(--ivory-100));
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
+}
+
+.gold { --tone: var(--gold-500); --tone-soft: var(--gold-50); }
+.emerald { --tone: var(--emerald-500); --tone-soft: var(--emerald-50); }
+.ruby { --tone: var(--ruby-500); --tone-soft: var(--ruby-50); }
+.amber { --tone: var(--amber-500); --tone-soft: var(--amber-50); }
+.ink { --tone: var(--sapphire-500); --tone-soft: var(--sapphire-50); }
+
+.filigreeRings {
+  position: absolute;
+  right: -70px;
+  bottom: -70px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: repeating-radial-gradient(circle, transparent 0 9px, color-mix(in srgb, var(--tone) 14%, transparent) 9px 10px);
+  transition: transform 1s var(--ease-out);
+}
+
+.engravedMedallionCard:hover .filigreeRings { transform: scale(1.25) rotate(20deg); }
+
+.medallionDial {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+}
+
+.medallionBezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 78%, rgba(255, 255, 255, 0.9) 79%, transparent 82%),
+    repeating-conic-gradient(from 0deg, var(--gold-400) 0deg 2deg, var(--gold-200) 2deg 6deg);
+  mask-image: radial-gradient(closest-side, transparent 72%, #000 73%);
+  -webkit-mask-image: radial-gradient(closest-side, transparent 72%, #000 73%);
+  transition: transform 1.2s var(--ease-out);
+}
+
+.engravedMedallionCard:hover .medallionBezel { transform: rotate(90deg); }
+
+.medallionCore {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  color: var(--tone);
+  background: radial-gradient(circle at 30% 25%, #ffffff, var(--tone-soft));
+  box-shadow: inset 0 0 0 1px var(--hairline-strong), 0 8px 18px -10px var(--tone);
+}
+
+.medallionCore svg { width: 24px; height: 24px; }
+
+.medallionText { position: relative; min-width: 0; }
+
+.medallionLabel {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--tone);
+}
+
+.medallionValue {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(30px, 2.4vw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-900);
+}
+
+.medallionNote {
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  color: var(--ink-500);
+}
+
+.medallionChip {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--tone);
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}

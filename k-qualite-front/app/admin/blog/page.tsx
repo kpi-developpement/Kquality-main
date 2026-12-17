@@ -13,7 +13,9 @@ import EmptyState from '@/components/ui/EmptyState/EmptyState';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
 import ArticleAdminCard from '@/components/cards/ArticleAdminCard/ArticleAdminCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import { formatDate, formatDateTime, monogram } from '@/lib/format';
 import ArticleComposerDialog from './_components/ArticleComposerDialog/ArticleComposerDialog';
 import styles from './AdminBlogPage.module.css';
@@ -100,13 +102,13 @@ export default function AdminBlogPage() {
 
       <div className={styles.kpiGrid}>
         <TiltHoverCard delayIndex={1}>
-          <KpiStatCard label="Publications" value={String(articles.length)} icon={<LuxeIcon name="file" />} footnote="En ligne actuellement" />
+          <FoilRibbonCard label="Publications" value={String(articles.length)} icon={<LuxeIcon name="file" />} footnote="En ligne actuellement" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="Lectures cumulées" value={totalViews.toLocaleString('fr-FR')} icon={<LuxeIcon name="eye" />} tone="emerald" footnote="Tous partenaires" />
+          <EngravedMedallionCard label="Lectures cumulées" value={totalViews.toLocaleString('fr-FR')} icon={<LuxeIcon name="eye" />} tone="emerald" footnote="Tous partenaires" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard
+          <TicketStubCard
             label="Moyenne par article"
             value={articles.length ? (totalViews / articles.length).toFixed(1) : '0'}
             icon={<LuxeIcon name="sparkle" />}

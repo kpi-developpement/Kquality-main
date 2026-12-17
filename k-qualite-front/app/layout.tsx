@@ -7,8 +7,7 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
-import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
-import GoldOrbitSceneLoader from "@/components/backgrounds/GoldOrbitSceneLoader/GoldOrbitSceneLoader";
+import GuillocheDialBg from "@/components/backgrounds/GuillocheDialBg/GuillocheDialBg";
 import { uiFont, displayFont } from "./fonts";
 
 export const metadata: Metadata = {
@@ -24,9 +23,8 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${uiFont.variable} ${displayFont.variable}`}>
       <body>
-        {/* Fond : aurora CSS instantanée, puis scène 3D or chargée en différé */}
-        <LuxeAuroraBg />
-        <GoldOrbitSceneLoader />
+        {/* Fond : cadran guilloché fixe, éclairé par la souris */}
+        <GuillocheDialBg />
 
         <AuthProvider>
           <ToastProvider>

@@ -16,7 +16,7 @@ import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import LifecycleTimeline, { type LifecycleStep } from '@/components/ui/LifecycleTimeline/LifecycleTimeline';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import SheetSelectorCard from '@/components/cards/SheetSelectorCard/SheetSelectorCard';
+import SheetSelectorCard, { SHEET_FINISHES } from '@/components/cards/SheetSelectorCard/SheetSelectorCard';
 import { CQ_SHEETS, findSheet, type CqSheetId } from '@/lib/cqSheets';
 import { currentMonth, currentYear, formatDateTime, formatPenalty, monthLabel, MONTH_OPTIONS, YEAR_OPTIONS } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
@@ -127,9 +127,10 @@ export default function CqDetailsPage() {
       </PageHeader>
 
       <div className={styles.sheetGrid} role="tablist" aria-label="Feuilles CQ">
-        {CQ_SHEETS.map((s) => (
+        {CQ_SHEETS.map((s, sheetIndex) => (
           <SheetSelectorCard
             key={s.id}
+            finish={SHEET_FINISHES[sheetIndex % SHEET_FINISHES.length]}
             icon={s.icon}
             title={s.title}
             tone={s.tone}

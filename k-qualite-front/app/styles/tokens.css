@@ -32,6 +32,16 @@
   --white: #ffffff;
 
   /* Sémantique (sobres) */
+  /* Laque saphir : la couleur nuit qui accompagne l'or */
+  --lacquer-950: #0a1526;
+  --lacquer-900: #0f1d33;
+  --lacquer-800: #162a47;
+  --lacquer-700: #1f3a5f;
+  --lacquer-gradient: linear-gradient(160deg, #1d3a60 0%, #11213a 50%, #0a1526 100%);
+  --sapphire-500: #2c5d8f;
+  --sapphire-100: #dfe8f3;
+  --sapphire-50: #eef3f9;
+  --emerald-deep: #0f5a49;
   --emerald-500: #1f9d74;
   --emerald-50: #eaf7f1;
   --ruby-500: #c2413b;

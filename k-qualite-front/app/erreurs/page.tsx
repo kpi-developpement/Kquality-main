@@ -17,7 +17,8 @@ import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
 import { currentMonth, currentYear, formatDate, formatPenalty, MONTH_OPTIONS_WITH_ALL, YEAR_OPTIONS_WITH_ALL } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
@@ -174,10 +175,10 @@ export default function ErreursPage() {
           <OnyxSpotlightCard label="Impact financier" value={formatPenalty(stats.impact)} caption={`${filtered.length} erreur(s) dans la sélection`} icon={<LuxeIcon name="money" />} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="À traiter" value={String(stats.open)} icon={<LuxeIcon name="clock" />} tone="amber" footnote="À valider ou contester" />
+          <FoilRibbonCard label="À traiter" value={String(stats.open)} icon={<LuxeIcon name="clock" />} tone="amber" footnote="À valider ou contester" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard
+          <PorcelainSapphireCard
             label="Échéance < 48 h"
             value={String(stats.urgent)}
             icon={<LuxeIcon name="alert" />}

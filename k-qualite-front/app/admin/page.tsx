@@ -16,7 +16,9 @@ import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
 import { formatEuro, humanize, monogram } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
@@ -169,13 +171,13 @@ export default function AdminArbitragePage() {
           <OnyxSpotlightCard label="Impact financier bloqué" value={formatEuro(stats.blocked)} caption="Montant des dossiers en attente" icon={<LuxeIcon name="lock" />} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="En attente" value={String(stats.pending)} icon={<LuxeIcon name="clock" />} tone="amber" chip={stats.pending > 0 ? 'À traiter' : undefined} footnote="Dossiers à arbitrer" />
+          <TicketStubCard label="En attente" value={String(stats.pending)} icon={<LuxeIcon name="clock" />} tone="amber" chip={stats.pending > 0 ? 'À traiter' : undefined} footnote="Dossiers à arbitrer" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard label="Acceptées" value={String(stats.accepted)} icon={<LuxeIcon name="checkCircle" />} tone="emerald" footnote="Pénalités annulées" />
+          <EngravedMedallionCard label="Acceptées" value={String(stats.accepted)} icon={<LuxeIcon name="checkCircle" />} tone="emerald" footnote="Pénalités annulées" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={4}>
-          <KpiStatCard label="Refusées" value={String(stats.refused)} icon={<LuxeIcon name="octagonX" />} tone="ruby" footnote="Pénalités maintenues" />
+          <FoilRibbonCard label="Refusées" value={String(stats.refused)} icon={<LuxeIcon name="octagonX" />} tone="ruby" footnote="Pénalités maintenues" />
         </TiltHoverCard>
       </div>
 

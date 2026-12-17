@@ -11,7 +11,9 @@ import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
 import CqScorecardTable from '@/components/tables/CqScorecardTable/CqScorecardTable';
 import { applyTauxPlainte, averageResult, buildScorecardRows } from '@/lib/cqScorecard';
@@ -69,13 +71,13 @@ export default function CqPartenairePage() {
           <ProgressRingCard label="Moyenne de réussite" percent={Number(average.toFixed(1))} caption={`${monthLabel(month)} ${year}`} tone={average >= 90 ? 'emerald' : average >= 75 ? 'gold' : 'ruby'} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="Métriques suivies" value={displayRows.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="layers" />} footnote="Indicateur × zone" />
+          <FoilRibbonCard label="Métriques suivies" value={displayRows.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="layers" />} footnote="Indicateur × zone" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard label="Sous 75 %" value={String(belowTarget)} icon={<LuxeIcon name="warning" />} tone={belowTarget > 0 ? 'ruby' : 'emerald'} footnote="Indicateurs à surveiller" />
+          <TicketStubCard label="Sous 75 %" value={String(belowTarget)} icon={<LuxeIcon name="warning" />} tone={belowTarget > 0 ? 'ruby' : 'emerald'} footnote="Indicateurs à surveiller" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={4}>
-          <KpiStatCard label="Entité" value={user?.email.split('@')[0].toUpperCase() ?? '—'} icon={<LuxeIcon name="target" />} tone="ink" footnote="Compte partenaire" />
+          <EngravedMedallionCard label="Entité" value={user?.email.split('@')[0].toUpperCase() ?? '—'} icon={<LuxeIcon name="target" />} tone="ink" footnote="Compte partenaire" />
         </TiltHoverCard>
       </div>
 

@@ -40,12 +40,10 @@
 .selectTrigger.isOpen .chevron { transform: rotate(180deg); }
 
 .optionList {
-  position: absolute;
-  top: calc(100% + 8px);
-  left: 0;
-  z-index: 99999;
-  width: 100%;
+  position: fixed;
+  z-index: 2147483000;
   min-width: 180px;
+  max-width: 420px;
   max-height: 280px;
   margin: 0;
   padding: 6px;
@@ -61,6 +59,13 @@
   pointer-events: none;
   transition: opacity var(--dur-fast) ease, transform var(--dur-med) var(--ease-out);
 }
+
+.optionList.isFlipped {
+  transform: translate3d(0, calc(-100% + 8px), 0) scale(0.98);
+  transform-origin: 50% 100%;
+}
+
+.optionList.isFlipped.isOpen { transform: translate3d(0, -100%, 0); }
 
 .optionList.isOpen {
   opacity: 1;

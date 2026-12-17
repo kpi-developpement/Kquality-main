@@ -15,7 +15,9 @@ import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
 import ImpactBreakdownCard from '@/components/cards/ImpactBreakdownCard/ImpactBreakdownCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import { CQ_SHEETS } from '@/lib/cqSheets';
 import { currentMonth, currentYear, formatPenalty, monthLabel, MONTH_OPTIONS, YEAR_OPTIONS } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
@@ -106,13 +108,13 @@ export default function CqPenalitesPage() {
         </TiltHoverCard>
         <div className={styles.kpiStack}>
           <TiltHoverCard delayIndex={2}>
-            <KpiStatCard label="Non contestées" value={String(summary.uncontested)} icon={<LuxeIcon name="file" />} footnote="Contestables jusqu'à l'échéance" />
+            <EngravedMedallionCard label="Non contestées" value={String(summary.uncontested)} icon={<LuxeIcon name="file" />} footnote="Contestables jusqu'à l'échéance" />
           </TiltHoverCard>
           <TiltHoverCard delayIndex={3}>
-            <KpiStatCard label="En arbitrage" value={String(summary.pending)} icon={<LuxeIcon name="scale" />} tone="amber" footnote="Décision en attente" />
+            <FoilRibbonCard label="En arbitrage" value={String(summary.pending)} icon={<LuxeIcon name="scale" />} tone="amber" footnote="Décision en attente" />
           </TiltHoverCard>
           <TiltHoverCard delayIndex={4}>
-            <KpiStatCard
+            <PorcelainSapphireCard
               label="Annulées"
               value={String(summary.accepted.length)}
               icon={<LuxeIcon name="checkCircle" />}

@@ -14,7 +14,10 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import { monogram } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
 import UserAccessDialog from './_components/UserAccessDialog/UserAccessDialog';
@@ -117,13 +120,13 @@ export default function UtilisateursPage() {
           <KpiStatCard label="Comptes" value={String(users.length)} icon={<LuxeIcon name="users" />} footnote="Tous rôles confondus" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="Actifs" value={String(stats.active)} icon={<LuxeIcon name="checkShield" />} tone="emerald" footnote={`${users.length - stats.active} désactivé(s)`} />
+          <EngravedMedallionCard label="Actifs" value={String(stats.active)} icon={<LuxeIcon name="checkShield" />} tone="emerald" footnote={`${users.length - stats.active} désactivé(s)`} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard label="Administrateurs" value={String(stats.admins)} icon={<LuxeIcon name="key" />} tone="ink" footnote="Contrôle total" />
+          <PorcelainSapphireCard label="Administrateurs" value={String(stats.admins)} icon={<LuxeIcon name="key" />} tone="ink" footnote="Contrôle total" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={4}>
-          <KpiStatCard label="Partenaires" value={String(stats.partners)} icon={<LuxeIcon name="target" />} tone="amber" footnote="Comptes externes" />
+          <TicketStubCard label="Partenaires" value={String(stats.partners)} icon={<LuxeIcon name="target" />} tone="amber" footnote="Comptes externes" />
         </TiltHoverCard>
       </div>
 

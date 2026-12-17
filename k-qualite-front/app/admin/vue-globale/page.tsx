@@ -8,7 +8,7 @@ import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import SegmentedControl from '@/components/ui/SegmentedControl/SegmentedControl';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
 import CqTrendChart from './_components/CqTrendChart/CqTrendChart';
 import PenaltyLedgerCard from './_components/PenaltyLedgerCard/PenaltyLedgerCard';
@@ -149,7 +149,7 @@ export default function VueGlobalePage() {
             <ProgressRingCard label="Résultat CQ SAV" percent={sav.score} caption={`Bonus cumulé +${sav.bonus.toFixed(2)} %`} tone="ink" />
           </TiltHoverCard>
           <TiltHoverCard delayIndex={3}>
-            <KpiStatCard label="Contestations" value={contestationsCount.toLocaleString('fr-FR')} icon={ICON_ALERT} tone="amber" footnote={periodLabel} />
+            <PorcelainSapphireCard label="Contestations" value={contestationsCount.toLocaleString('fr-FR')} icon={ICON_ALERT} tone="amber" footnote={periodLabel} />
           </TiltHoverCard>
           <TiltHoverCard delayIndex={4}>
             <OnyxSpotlightCard

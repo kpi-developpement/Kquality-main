@@ -2,6 +2,18 @@ import LuxeIcon, { type LuxeIconName } from '@/components/ui/LuxeIcon/LuxeIcon';
 import type { CardTone } from '@/components/cards/cardTones';
 import styles from './SheetSelectorCard.module.css';
 
+/** Finitions d'écrin : chaque onglet d'une rangée peut avoir sa propre matière. */
+export type SheetFinish = 'enamel' | 'ribbon' | 'medallion' | 'porcelain' | 'ticket';
+export const SHEET_FINISHES: SheetFinish[] = ['ribbon', 'medallion', 'porcelain', 'ticket', 'enamel'];
+
+const FINISH_CLASS: Record<SheetFinish, string> = {
+  enamel: '',
+  ribbon: styles.finishRibbon,
+  medallion: styles.finishMedallion,
+  porcelain: styles.finishPorcelain,
+  ticket: styles.finishTicket,
+};
+
 interface SheetSelectorCardProps {
   icon: LuxeIconName;
   title: string;
@@ -10,18 +22,19 @@ interface SheetSelectorCardProps {
   share?: number; // 0..1
   tone?: CardTone;
   active: boolean;
+  finish?: SheetFinish;
   onSelect: () => void;
 }
 
 /** Carte-onglet : sélectionne une feuille de données. Active = écrin onyx et liseré d'or. */
-export default function SheetSelectorCard({ icon, title, value, caption, share, tone = 'gold', active, onSelect }: SheetSelectorCardProps) {
+export default function SheetSelectorCard({ icon, title, value, caption, share, tone = 'gold', active, finish = 'enamel', onSelect }: SheetSelectorCardProps) {
   return (
     <button
       type="button"
       data-no-morph
       role="tab"
       aria-selected={active}
-      className={`${styles.sheetSelectorCard} ${styles[tone]} ${active ? styles.isActive : ''}`}
+      className={`${styles.sheetSelectorCard} ${styles[tone]} ${FINISH_CLASS[finish]} ${active ? styles.isActive : ''}`}
       onClick={onSelect}
     >
       <span className={styles.selectorTop}>

@@ -10,7 +10,9 @@ import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
 import CqScorecardTable from '@/components/tables/CqScorecardTable/CqScorecardTable';
 import {
@@ -83,13 +85,13 @@ export default function AdminCqPartenairePage() {
           <ProgressRingCard label="Moyenne de réussite" percent={Number(average.toFixed(1))} caption="Tous indicateurs confondus" tone={average >= 90 ? 'emerald' : average >= 75 ? 'gold' : 'ruby'} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="Métriques traitées" value={displayRows.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="layers" />} footnote="Indicateur × zone" />
+          <EngravedMedallionCard label="Métriques traitées" value={displayRows.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="layers" />} footnote="Indicateur × zone" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard label="En attente du fichier 2" value={String(lockedCount)} icon={<LuxeIcon name="lock" />} tone={lockedCount > 0 ? 'amber' : 'emerald'} footnote="Taux de plainte non calculable" />
+          <PorcelainSapphireCard label="En attente du fichier 2" value={String(lockedCount)} icon={<LuxeIcon name="lock" />} tone={lockedCount > 0 ? 'amber' : 'emerald'} footnote="Taux de plainte non calculable" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={4}>
-          <KpiStatCard label="Entité cible" value={targetName} icon={<LuxeIcon name="target" />} tone="ink" footnote={selectedPartenaire === 'ALL' ? 'Agrégation de tous les partenaires' : 'Partenaire sélectionné'} />
+          <FoilRibbonCard label="Entité cible" value={targetName} icon={<LuxeIcon name="target" />} tone="ink" footnote={selectedPartenaire === 'ALL' ? 'Agrégation de tous les partenaires' : 'Partenaire sélectionné'} />
         </TiltHoverCard>
       </div>
 

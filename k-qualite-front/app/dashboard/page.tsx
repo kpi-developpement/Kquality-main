@@ -8,7 +8,8 @@ import PageHeader from '@/components/ui/PageHeader/PageHeader';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import GlassPanelCard from '@/components/cards/GlassPanelCard/GlassPanelCard';
 import NewsEditorialCard from '@/components/cards/NewsEditorialCard/NewsEditorialCard';
 import styles from './Dashboard.module.css';
@@ -64,7 +65,7 @@ export default function DashboardPage() {
               />
             </TiltHoverCard>
             <TiltHoverCard delayIndex={3}>
-              <KpiStatCard
+              <TicketStubCard
                 label="Erreurs actives"
                 value={data.erreursActives.toLocaleString('fr-FR')}
                 icon={ICON_ALERT}
@@ -73,7 +74,7 @@ export default function DashboardPage() {
               />
             </TiltHoverCard>
             <TiltHoverCard delayIndex={4}>
-              <KpiStatCard
+              <EngravedMedallionCard
                 label="Dossiers contrôlés"
                 value={data.totalDossiersControles.toLocaleString('fr-FR')}
                 icon={ICON_FOLDER}

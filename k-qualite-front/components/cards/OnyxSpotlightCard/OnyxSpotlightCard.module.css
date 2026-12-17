@@ -7,9 +7,9 @@
   border: 1px solid transparent;
   background:
     radial-gradient(120% 90% at 100% 0%, rgba(212, 165, 72, 0.22), transparent 55%) padding-box,
-    linear-gradient(160deg, #241e16 0%, var(--ink-950) 70%) padding-box,
+    var(--lacquer-gradient) padding-box,
     var(--gold-foil) border-box;
-  box-shadow: 0 30px 60px -30px rgba(20, 17, 13, 0.7);
+  box-shadow: 0 30px 60px -30px rgba(10, 21, 38, 0.7);
   color: var(--gold-200);
 }
 

@@ -7,8 +7,8 @@
   color: var(--gold-100);
   background:
     radial-gradient(90% 60% at 100% 0%, rgba(212, 165, 72, 0.25), transparent 60%),
-    linear-gradient(165deg, #2b251d 0%, #14110d 75%);
-  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.35), 0 34px 70px -34px rgba(20, 17, 13, 0.95);
+    var(--lacquer-gradient);
+  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.35), 0 34px 70px -34px rgba(10, 21, 38, 0.95);
 }
 
 /* Anneaux concentriques qui respirent (transform/opacity) */

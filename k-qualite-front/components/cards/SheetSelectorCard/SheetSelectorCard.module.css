@@ -109,8 +109,8 @@
 /* État actif : écrin onyx */
 .isActive {
   color: var(--gold-100);
-  background: radial-gradient(120% 90% at 100% 0%, rgba(212, 165, 72, 0.22), transparent 55%), linear-gradient(160deg, #2b251d, #14110d);
-  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.55), 0 24px 44px -24px rgba(20, 17, 13, 0.9);
+  background: radial-gradient(120% 90% at 100% 0%, rgba(212, 165, 72, 0.22), transparent 55%), var(--lacquer-gradient);
+  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.55), 0 24px 44px -24px rgba(10, 21, 38, 0.9);
 }
 
 .isActive .selectorTitle { color: var(--gold-100); }
@@ -129,3 +129,55 @@
 @media (prefers-reduced-motion: reduce) {
   .sheetSelectorCard, .selectorGlyph, .selectorCheck, .selectorShareFill { transition: none; }
 }
+
+/* ---------- Finitions (état inactif ; l'état actif reste l'écrin laqué) ---------- */
+.finishRibbon:not(.isActive) {
+  padding-left: 30px;
+  border-radius: 6px 24px 24px 6px;
+  background: linear-gradient(90deg, var(--gold-50), #ffffff 45%);
+}
+
+.finishRibbon::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 8px;
+  border-radius: 6px 0 0 6px;
+  background: var(--gold-foil);
+}
+
+.finishMedallion:not(.isActive) {
+  background: radial-gradient(90% 120% at 0% 0%, var(--gold-50), transparent 60%), linear-gradient(145deg, #fffdf8, var(--ivory-100));
+}
+
+.finishMedallion .selectorGlyph {
+  border-radius: 50%;
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px var(--gold-300), 0 8px 16px -10px var(--tone);
+}
+
+.finishPorcelain:not(.isActive) {
+  border-radius: 22px 22px 22px 6px;
+  background: linear-gradient(160deg, #f6f9fd, #e7eef7);
+  box-shadow: inset 0 2px 0 var(--gold-300), inset 0 0 0 1px rgba(44, 93, 143, 0.18), 0 14px 28px -22px rgba(17, 33, 58, 0.55);
+}
+
+.finishPorcelain:not(.isActive) .selectorGlyph {
+  color: var(--gold-200);
+  background: linear-gradient(150deg, var(--lacquer-700), var(--lacquer-950));
+  box-shadow: inset 0 0 0 1px rgba(212, 165, 72, 0.6);
+}
+
+.finishTicket:not(.isActive) {
+  border-radius: 16px;
+  background:
+    linear-gradient(90deg, var(--hairline-strong) 50%, transparent 50%) 0 80% / 10px 1px repeat-x,
+    #ffffff;
+  mask: radial-gradient(circle 9px at 0 80%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 80%, transparent 98%, #000) right / 51% 100% no-repeat;
+  -webkit-mask: radial-gradient(circle 9px at 0 80%, transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 9px at 100% 80%, transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+.finishTicket .selectorGlyph { border-radius: 10px; transform: rotate(-6deg); }

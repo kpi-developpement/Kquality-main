@@ -36,10 +36,10 @@
 .gold { }
 
 .onyx {
-  --btn-bg: linear-gradient(160deg, #2b251d 0%, #14110d 100%);
+  --btn-bg: var(--lacquer-gradient);
   --btn-fg: var(--gold-200);
   --btn-ring: rgba(212, 165, 72, 0.4);
-  --btn-shadow: 0 16px 30px -18px rgba(20, 17, 13, 0.95);
+  --btn-shadow: 0 16px 30px -18px rgba(10, 21, 38, 0.95);
 }
 
 .outline {

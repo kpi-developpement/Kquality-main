@@ -1,3 +1,4 @@
+import RollingValue from '@/components/animations/RollingValue/RollingValue';
 import type { CardTone } from '@/components/cards/cardTones';
 import styles from './KpiStatCard.module.css';
 
@@ -20,7 +21,7 @@ export default function KpiStatCard({ label, value, icon, tone = 'gold', chip, f
         {chip && <span className={styles.trendChip}>{chip}</span>}
       </header>
       <p className={styles.kpiLabel}>{label}</p>
-      <p className={styles.kpiValue}>{value}</p>
+      <p className={styles.kpiValue}><RollingValue value={value} /></p>
       {footnote && <p className={styles.kpiFootnote}>{footnote}</p>}
       <span className={styles.accentBar} aria-hidden="true" />
     </article>

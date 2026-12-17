@@ -14,7 +14,7 @@ import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
 import ImpactBreakdownCard from '@/components/cards/ImpactBreakdownCard/ImpactBreakdownCard';
-import SheetSelectorCard from '@/components/cards/SheetSelectorCard/SheetSelectorCard';
+import SheetSelectorCard, { SHEET_FINISHES } from '@/components/cards/SheetSelectorCard/SheetSelectorCard';
 import { CQ_SHEETS, findSheet, type CqSheetId } from '@/lib/cqSheets';
 import { currentMonth, currentYear, formatPenalty, monogram, monthLabel, MONTH_OPTIONS, YEAR_OPTIONS } from '@/lib/format';
 import { usePagedList } from '@/lib/usePagedList';
@@ -131,9 +131,10 @@ export default function AdminCqDataPage() {
         </TiltHoverCard>
 
         <div className={styles.sheetGrid} role="tablist" aria-label="Feuilles CQ">
-          {CQ_SHEETS.map((s) => (
+          {CQ_SHEETS.map((s, sheetIndex) => (
             <SheetSelectorCard
               key={s.id}
+              finish={SHEET_FINISHES[sheetIndex % SHEET_FINISHES.length]}
               icon={s.icon}
               title={s.title}
               tone={s.tone}

@@ -15,7 +15,8 @@ import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
+import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
 import {
@@ -99,10 +100,10 @@ export default function AdminErreursPage() {
           <OnyxSpotlightCard label="Impact financier estimé" value={formatPenalty(stats.impact)} caption={`${erreurs.length} erreur(s) sur la période`} icon={<LuxeIcon name="money" />} />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={2}>
-          <KpiStatCard label="Erreurs détectées" value={erreurs.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="alert" />} footnote="Toutes catégories" />
+          <TicketStubCard label="Erreurs détectées" value={erreurs.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="alert" />} footnote="Toutes catégories" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={3}>
-          <KpiStatCard label="En arbitrage" value={String(stats.contested)} icon={<LuxeIcon name="scale" />} tone="amber" footnote="Contestées par les partenaires" />
+          <PorcelainSapphireCard label="En arbitrage" value={String(stats.contested)} icon={<LuxeIcon name="scale" />} tone="amber" footnote="Contestées par les partenaires" />
         </TiltHoverCard>
         <TiltHoverCard delayIndex={4}>
           <ProgressRingCard label="Taux de traitement" percent={stats.treatedRate} caption="Dossiers sortis du statut nouveau" tone={stats.treatedRate >= 80 ? 'emerald' : 'gold'} />
