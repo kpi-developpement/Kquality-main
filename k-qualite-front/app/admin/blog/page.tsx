@@ -1,185 +1,195 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from 'react';
-import { getArticles, createArticle, getArticleViews, deleteArticle, getFullImageUrl } from '@/services/apiService';
-import { ArticleDTO, ArticleViewDTO } from '@/types/api';
-import styles from './Blog.module.css';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createArticle, deleteArticle, getArticles, getArticleViews, getFullImageUrl } from '@/services/apiService';
+import type { ArticleDTO, ArticleViewDTO } from '@/types/api';
+import PageFrame from '@/components/ui/PageFrame/PageFrame';
+import PageHeader from '@/components/ui/PageHeader/PageHeader';
+import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import LuxeDialog from '@/components/ui/LuxeDialog/LuxeDialog';
+import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
+import EmptyState from '@/components/ui/EmptyState/EmptyState';
+import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import ArticleAdminCard from '@/components/cards/ArticleAdminCard/ArticleAdminCard';
+import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import { formatDate, formatDateTime, monogram } from '@/lib/format';
+import ArticleComposerDialog from './_components/ArticleComposerDialog/ArticleComposerDialog';
+import styles from './AdminBlogPage.module.css';
+
+function coverOf(article: ArticleDTO) {
+  const first = article.medias?.[0];
+  if (!first) return { kind: 'none' as const };
+  const type = first.type || '';
+  if (type.startsWith('image/')) return { kind: 'image' as const, url: getFullImageUrl(first.url) };
+  if (type.startsWith('video/')) return { kind: 'video' as const, url: getFullImageUrl(first.url) };
+  return { kind: 'file' as const };
+}
 
 export default function AdminBlogPage() {
+  const toast = useToast();
   const [articles, setArticles] = useState<ArticleDTO[]>([]);
-  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
-  const [isViewsModalOpen, setIsViewsModalOpen] = useState(false);
-  const [views, setViews] = useState<ArticleViewDTO[]>([]);
-  
-  const [titre, setTitre] = useState("");
-  const [contenu, setContenu] = useState("");
-  const [files, setFiles] = useState<File[]>([]); // 🛡️ JDID: Tableau de fichiers
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [composerOpen, setComposerOpen] = useState(false);
+  const [publishing, setPublishing] = useState(false);
+  const [readers, setReaders] = useState<{ article: ArticleDTO; views: ArticleViewDTO[] } | null>(null);
+  const [articleToDelete, setArticleToDelete] = useState<ArticleDTO | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
-  const fetchArticles = () => getArticles().then(setArticles).catch(console.error);
-  useEffect(() => { fetchArticles(); }, []);
-
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    if (e.target.files) {
-      setFiles(Array.from(e.target.files));
+  const fetchArticles = useCallback(async () => {
+    try {
+      setArticles(await getArticles());
+    } catch {
+      toast.error('Publications indisponibles');
+    } finally {
+      setLoading(false);
     }
-  };
+  }, [toast]);
 
-  const removeFile = (index: number) => {
-    setFiles(files.filter((_, i) => i !== index));
-  };
+  useEffect(() => {
+    fetchArticles();
+  }, [fetchArticles]);
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setLoading(true);
+  const totalViews = useMemo(() => articles.reduce((sum, a) => sum + (a.vuesCount ?? 0), 0), [articles]);
+
+  const handlePublish = async (titre: string, contenu: string, files: File[]) => {
+    setPublishing(true);
     try {
       await createArticle(titre, contenu, files);
-      setIsCreateModalOpen(false);
-      setTitre(""); setContenu(""); setFiles([]);
+      toast.success('Publication en ligne', titre);
+      setComposerOpen(false);
       fetchArticles();
-    } catch (err) { alert("Erreur lors de la publication"); }
-    setLoading(false);
-  };
-
-  const handleDelete = async (id: number) => {
-    if (confirm("Voulez-vous vraiment supprimer cet article et tous ses médias ?")) {
-      try {
-        await deleteArticle(id);
-        fetchArticles();
-      } catch (err) { alert("Erreur lors de la suppression"); }
+    } catch {
+      toast.error('Publication impossible', 'Vérifiez la taille des pièces jointes puis réessayez.');
+    } finally {
+      setPublishing(false);
     }
   };
 
-  const openViews = async (id: number) => {
-    const data = await getArticleViews(id);
-    setViews(data);
-    setIsViewsModalOpen(true);
+  const handleDelete = async () => {
+    if (!articleToDelete) return;
+    setDeleting(true);
+    try {
+      await deleteArticle(articleToDelete.id);
+      toast.success('Publication supprimée', articleToDelete.titre);
+      setArticleToDelete(null);
+      fetchArticles();
+    } catch {
+      toast.error('Suppression impossible');
+    } finally {
+      setDeleting(false);
+    }
   };
 
-  // 🛡️ Helper pour la carte (affiche le premier média comme cover)
-  const renderMediaPreview = (article: ArticleDTO) => {
-    if (!article.medias || article.medias.length === 0) {
-      return <div className={styles.mediaPlaceholder}><span>Sans Pièce Jointe</span></div>;
+  const openReaders = async (article: ArticleDTO) => {
+    try {
+      setReaders({ article, views: await getArticleViews(article.id) });
+    } catch {
+      toast.error('Statistiques indisponibles');
     }
-    
-    const firstMedia = article.medias[0];
-    const type = firstMedia.type || '';
-    const url = getFullImageUrl(firstMedia.url);
-    const extraCount = article.medias.length - 1;
-
-    if (type.startsWith('image/')) {
-      return (
-        <div className={styles.mediaWrapper}>
-          <div className={styles.mediaBlurBg} style={{ backgroundImage: `url(${url})` }}></div>
-          <img src={url} alt="Cover" className={styles.mediaContent} />
-          {extraCount > 0 && <div className={styles.mediaCountBadge}>+{extraCount} média{extraCount > 1 ? 's' : ''}</div>}
-        </div>
-      );
-    }
-    if (type.startsWith('video/')) {
-      return (
-        <div className={styles.mediaWrapper}>
-          <video src={url} className={styles.mediaContent} muted />
-          <div className={styles.mediaCountBadge}>Vidéo {extraCount > 0 ? `+${extraCount}` : ''}</div>
-        </div>
-      );
-    }
-    
-    return (
-      <div className={styles.mediaPlaceholder}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-        <span>{article.medias.length} Fichier(s) Joint(s)</span>
-      </div>
-    );
   };
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <div>
-            <div className={styles.adminBadge}>COMMUNICATION</div>
-            <h1>Actualités & Blog</h1>
-            <p>Publiez des mises à jour avec plusieurs images, vidéos ou documents.</p>
-          </div>
-          <button className={styles.btnAdd} onClick={() => setIsCreateModalOpen(true)}>+ Nouvelle Publication</button>
-        </header>
+    <PageFrame>
+      <PageHeader eyebrow="Communication" title="Actualités & blog" subtitle="Publiez des annonces avec images, vidéos et documents pour tout le réseau.">
+        <LuxeButton icon="plus" size="lg" onClick={() => setComposerOpen(true)}>
+          Nouvelle publication
+        </LuxeButton>
+      </PageHeader>
 
-        <div className={styles.grid}>
-          {articles.map(a => (
-            <div key={a.id} className={styles.card}>
-              <button className={styles.btnDelete} onClick={() => handleDelete(a.id)} title="Supprimer">✕</button>
-              
-              {renderMediaPreview(a)}
+      <div className={styles.kpiGrid}>
+        <TiltHoverCard delayIndex={1}>
+          <KpiStatCard label="Publications" value={String(articles.length)} icon={<LuxeIcon name="file" />} footnote="En ligne actuellement" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={2}>
+          <KpiStatCard label="Lectures cumulées" value={totalViews.toLocaleString('fr-FR')} icon={<LuxeIcon name="eye" />} tone="emerald" footnote="Tous partenaires" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={3}>
+          <KpiStatCard
+            label="Moyenne par article"
+            value={articles.length ? (totalViews / articles.length).toFixed(1) : '0'}
+            icon={<LuxeIcon name="sparkle" />}
+            tone="ink"
+            footnote="Lectures / publication"
+          />
+        </TiltHoverCard>
+      </div>
 
-              <div className={styles.cardBody}>
-                <div className={styles.cardDate}>{new Date(a.dateCreation).toLocaleDateString()}</div>
-                <h3 className={styles.cardTitle}>{a.titre}</h3>
-                <div className={styles.cardStats}>
-                  <div className={styles.views}>👁️ {a.vuesCount} Vues</div>
-                  <button className={styles.btnStats} onClick={() => openViews(a.id)}>Détails Vues</button>
-                </div>
-              </div>
-            </div>
+      {loading ? (
+        <div className={styles.articleGrid} aria-busy="true">
+          {[0, 1, 2].map((i) => (
+            <span key={i} className={styles.articleSkeleton} />
           ))}
         </div>
+      ) : articles.length === 0 ? (
+        <div className={styles.emptyPanel}>
+          <EmptyState
+            icon="edit"
+            title="Aucune publication"
+            hint="Partagez une première actualité avec vos partenaires."
+            action={<LuxeButton icon="plus" onClick={() => setComposerOpen(true)}>Rédiger</LuxeButton>}
+          />
+        </div>
+      ) : (
+        <div className={styles.articleGrid}>
+          {articles.map((article, index) => (
+            <TiltHoverCard key={article.id} delayIndex={index + 1} maxTilt={4}>
+              <ArticleAdminCard
+                title={article.titre}
+                date={formatDate(article.dateCreation, { day: 'numeric', month: 'long', year: 'numeric' })}
+                views={article.vuesCount ?? 0}
+                mediaCount={article.medias?.length ?? 0}
+                cover={coverOf(article)}
+                onShowViews={() => openReaders(article)}
+                onDelete={() => setArticleToDelete(article)}
+              />
+            </TiltHoverCard>
+          ))}
+        </div>
+      )}
 
-        {isCreateModalOpen && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modalContent}>
-              <h2>Rédiger une Publication</h2>
-              <form onSubmit={handleCreate}>
-                <div className={styles.formGroup}>
-                  <label>Titre de la publication</label>
-                  <input required value={titre} onChange={e => setTitre(e.target.value)} />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Contenu / Description</label>
-                  <textarea required rows={6} value={contenu} onChange={e => setContenu(e.target.value)} />
-                </div>
-                <div className={styles.formGroup}>
-                  <label>Pièces Jointes (Sélectionnez plusieurs fichiers)</label>
-                  <input type="file" multiple accept="*/*" onChange={handleFileChange} />
-                  
-                  {files.length > 0 && (
-                    <div className={styles.filesPreview}>
-                      {files.map((f, i) => (
-                        <div key={i} className={styles.fileBadge}>
-                          {f.name} <button type="button" onClick={() => removeFile(i)}>✕</button>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-                </div>
-                <div className={styles.modalActions}>
-                  <button type="button" className={styles.btnCancel} onClick={() => setIsCreateModalOpen(false)}>Annuler</button>
-                  <button type="submit" className={styles.btnSave} disabled={loading}>{loading ? 'Publication...' : 'Publier'}</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
+      <ArticleComposerDialog open={composerOpen} publishing={publishing} onClose={() => setComposerOpen(false)} onPublish={handlePublish} />
 
-        {isViewsModalOpen && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modalContent}>
-              <h2>Statistiques de Lecture</h2>
-              <ul className={styles.viewList}>
-                {views.map((v, i) => (
-                  <li key={i} className={styles.viewItem}>
-                    <strong>{v.partenaireNom}</strong>
-                    <span>{new Date(v.dateVue).toLocaleString()}</span>
-                  </li>
-                ))}
-                {views.length === 0 && <p style={{textAlign:'center', color:'#a39a8a'}}>Aucune vue pour le moment.</p>}
-              </ul>
-              <div className={styles.modalActions}>
-                <button className={styles.btnCancel} onClick={() => setIsViewsModalOpen(false)}>Fermer</button>
-              </div>
-            </div>
-          </div>
+      <LuxeDialog
+        open={readers !== null}
+        onClose={() => setReaders(null)}
+        icon="eye"
+        eyebrow="Statistiques de lecture"
+        title={readers?.article.titre ?? ''}
+        description={`${readers?.views.length ?? 0} lecture(s) enregistrée(s)`}
+        footer={<LuxeButton variant="outline" onClick={() => setReaders(null)}>Fermer</LuxeButton>}
+      >
+        {readers && readers.views.length === 0 ? (
+          <EmptyState compact icon="eye" title="Pas encore de lecture" hint="Les lectures apparaîtront ici dès l'ouverture de l'article." />
+        ) : (
+          <ul className={styles.readerList}>
+            {readers?.views.map((view, index) => (
+              <li key={`${view.partenaireNom}-${index}`} className={styles.readerItem}>
+                <span className={styles.readerMonogram}>{monogram(view.partenaireNom)}</span>
+                <strong>{view.partenaireNom}</strong>
+                <span className={styles.readerDate}>{formatDateTime(view.dateVue)}</span>
+              </li>
+            ))}
+          </ul>
         )}
-      </div>
-    </div>
+      </LuxeDialog>
+
+      <ConfirmDialog
+        open={articleToDelete !== null}
+        tone="ruby"
+        icon="trash"
+        title="Supprimer cette publication ?"
+        message={
+          <>
+            « <strong>{articleToDelete?.titre}</strong> » et tous ses médias seront supprimés définitivement.
+          </>
+        }
+        confirmLabel="Supprimer"
+        busy={deleting}
+        onConfirm={handleDelete}
+        onCancel={() => setArticleToDelete(null)}
+      />
+    </PageFrame>
   );
 }

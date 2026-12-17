@@ -1,0 +1,124 @@
+.luxeButton {
+  --btn-bg: var(--gold-gradient);
+  --btn-fg: #ffffff;
+  --btn-ring: rgba(184, 134, 43, 0.45);
+  --btn-shadow: 0 14px 28px -16px rgba(122, 87, 22, 0.9);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  overflow: hidden;
+  border: none;
+  border-radius: 14px;
+  font-family: inherit;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  text-decoration: none;
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px var(--btn-ring), var(--btn-shadow);
+  cursor: pointer;
+  transition:
+    border-radius var(--dur-med) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out),
+    box-shadow var(--dur-med) var(--ease-out),
+    opacity var(--dur-fast);
+}
+
+.sm { min-height: 34px; padding: 0 14px; font-size: 12.5px; border-radius: 11px; }
+.md { min-height: 42px; padding: 0 20px; font-size: 13.5px; }
+.lg { min-height: 52px; padding: 0 28px; font-size: 15px; border-radius: 16px; }
+.block { width: 100%; }
+
+.gold { }
+
+.onyx {
+  --btn-bg: linear-gradient(160deg, #2b251d 0%, #14110d 100%);
+  --btn-fg: var(--gold-200);
+  --btn-ring: rgba(212, 165, 72, 0.4);
+  --btn-shadow: 0 16px 30px -18px rgba(20, 17, 13, 0.95);
+}
+
+.outline {
+  --btn-bg: rgba(255, 255, 255, 0.85);
+  --btn-fg: var(--ink-800);
+  --btn-ring: var(--hairline-strong);
+  --btn-shadow: 0 10px 22px -18px rgba(90, 63, 16, 0.6);
+}
+
+.danger {
+  --btn-bg: linear-gradient(150deg, #d4574f 0%, #a8302b 100%);
+  --btn-ring: rgba(194, 65, 59, 0.45);
+  --btn-shadow: 0 14px 26px -16px rgba(168, 48, 43, 0.85);
+}
+
+.success {
+  --btn-bg: linear-gradient(150deg, #2fb487 0%, #178060 100%);
+  --btn-ring: rgba(31, 157, 116, 0.45);
+  --btn-shadow: 0 14px 26px -16px rgba(23, 128, 96, 0.85);
+}
+
+.quiet {
+  --btn-bg: transparent;
+  --btn-fg: var(--gold-700);
+  --btn-ring: transparent;
+  --btn-shadow: none;
+}
+
+/* Reflet d'or qui balaie le bouton (transform uniquement) */
+.sheen {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-out);
+  pointer-events: none;
+}
+
+.outline .sheen,
+.quiet .sheen { background: linear-gradient(110deg, transparent 30%, rgba(230, 196, 122, 0.35) 50%, transparent 70%); }
+
+.label { position: relative; }
+.trailingIcon { transition: transform var(--dur-med) var(--ease-spring); }
+
+@media (hover: hover) {
+  .luxeButton:not(:disabled):hover {
+    border-radius: 999px;
+    transform: translateY(-2px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px var(--btn-ring), 0 0 0 5px rgba(230, 196, 122, 0.18), var(--btn-shadow);
+  }
+  .luxeButton:not(:disabled):hover .sheen { transform: translateX(120%); }
+  .luxeButton:not(:disabled):hover .trailingIcon { transform: translateX(4px); }
+  .quiet:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--hairline-strong); background: var(--gold-50); }
+}
+
+.luxeButton:not(:disabled):active { transform: translateY(0) scale(0.98); }
+
+.luxeButton:focus-visible {
+  outline: 2px solid var(--gold-500);
+  outline-offset: 3px;
+}
+
+.luxeButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.spinner {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: luxeButtonSpin 0.8s linear infinite;
+}
+
+@keyframes luxeButtonSpin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .luxeButton, .sheen, .trailingIcon { transition: none; }
+}

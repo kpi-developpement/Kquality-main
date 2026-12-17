@@ -1,0 +1,20 @@
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.kpiStack {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  gap: 16px;
+}
+
+.toolbarTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-900);
+}

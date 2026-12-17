@@ -1,0 +1,136 @@
+.impactBreakdownCard {
+  position: relative;
+  overflow: hidden;
+  height: 100%;
+  padding: 28px 28px 30px;
+  border-radius: var(--radius-xl);
+  color: var(--gold-100);
+  background:
+    radial-gradient(90% 60% at 100% 0%, rgba(212, 165, 72, 0.25), transparent 60%),
+    linear-gradient(165deg, #2b251d 0%, #14110d 75%);
+  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.35), 0 34px 70px -34px rgba(20, 17, 13, 0.95);
+}
+
+/* Anneaux concentriques qui respirent (transform/opacity) */
+.vaultRings {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 260px;
+  height: 260px;
+  pointer-events: none;
+}
+
+.vaultRings span {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(212, 165, 72, 0.28);
+  animation: vaultBreath 6s ease-in-out infinite;
+}
+
+.vaultRings span:nth-child(2) { inset: 30px; animation-delay: 0.8s; }
+.vaultRings span:nth-child(3) { inset: 60px; animation-delay: 1.6s; }
+
+.vaultHeader {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.vaultSeal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 13px;
+  color: var(--ink-950);
+  background: var(--gold-gradient);
+  box-shadow: 0 10px 22px -10px rgba(212, 165, 72, 0.8);
+}
+
+.vaultEyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.vaultTotal {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(34px, 3.2vw, 46px);
+  font-weight: 800;
+  line-height: 1.05;
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.vaultCaption {
+  position: relative;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(241, 220, 170, 0.62);
+}
+
+.vaultRows {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 26px 0 0;
+  padding: 22px 0 0;
+  border-top: 1px solid rgba(212, 165, 72, 0.2);
+  list-style: none;
+}
+
+.vaultRow { animation: vaultRowIn var(--dur-slow) var(--ease-out) both; }
+
+.vaultRowText {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+  font-size: 12.5px;
+}
+
+.vaultRowLabel { font-weight: 600; letter-spacing: 0.04em; color: rgba(248, 238, 211, 0.82); }
+.vaultRowValue { font-weight: 700; color: var(--gold-200); font-variant-numeric: tabular-nums; }
+
+.vaultRowTrack {
+  display: block;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.vaultRowFill {
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+  background: var(--gold-gradient);
+  transform-origin: left;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.vaultAction { position: relative; margin-top: 26px; }
+
+@keyframes vaultBreath {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+
+@keyframes vaultRowIn {
+  from { opacity: 0; transform: translateX(-10px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vaultRings span, .vaultRow { animation: none; }
+}

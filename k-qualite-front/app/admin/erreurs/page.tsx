@@ -1,227 +1,179 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { getAdminErreurs, getAdminPartenaires } from '@/services/apiService';
-import { ErreurResponseDTO, PartenaireDTO } from '@/types/api';
-import Link from 'next/link';
+import type { ErreurResponseDTO, PartenaireDTO } from '@/types/api';
+import PageFrame from '@/components/ui/PageFrame/PageFrame';
+import PageHeader from '@/components/ui/PageHeader/PageHeader';
+import FilterCluster from '@/components/ui/FilterCluster/FilterCluster';
 import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
+import SearchField from '@/components/ui/SearchField/SearchField';
+import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import StatusPill from '@/components/ui/StatusPill/StatusPill';
+import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
+import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
+import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
-import styles from './AdminErreurs.module.css';
-
-const ITEMS_PER_PAGE = 8;
+import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
+import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
+import {
+  currentMonth,
+  currentYear,
+  formatDate,
+  formatPenalty,
+  monogram,
+  MONTH_OPTIONS_WITH_ALL,
+  YEAR_OPTIONS_WITH_ALL,
+} from '@/lib/format';
+import { usePagedList } from '@/lib/usePagedList';
+import tableStyles from '@/components/ui/LuxeTable/LuxeTable.module.css';
+import styles from './AdminErreursPage.module.css';
 
 export default function AdminErreursPage() {
+  const toast = useToast();
   const [erreurs, setErreurs] = useState<ErreurResponseDTO[]>([]);
   const [partenaires, setPartenaires] = useState<PartenaireDTO[]>([]);
-  const [selectedPartenaire, setSelectedPartenaire] = useState("ALL");
-  
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year, setYear] = useState(new Date().getFullYear());
-  
+  const [selectedPartenaire, setSelectedPartenaire] = useState('ALL');
+  const [month, setMonth] = useState(currentMonth());
+  const [year, setYear] = useState(currentYear());
+  const [search, setSearch] = useState('');
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const formatPenalty = (val: number) => val === 0 ? '0 €' : `-${Math.abs(val).toLocaleString('fr-FR')} €`;
 
   useEffect(() => {
-    setCurrentPage(1);
-  }, [selectedPartenaire, month, year]);
+    getAdminPartenaires().then(setPartenaires).catch(() => toast.error('Partenaires indisponibles'));
+  }, [toast]);
 
   useEffect(() => {
-    getAdminPartenaires().then(setPartenaires).catch(console.error);
-  }, []);
-
-  useEffect(() => {
+    let cancelled = false;
     setLoading(true);
     getAdminErreurs(month, year, selectedPartenaire)
-      .then(setErreurs)
-      .catch(console.error)
-      .finally(() => setLoading(false));
-  }, [selectedPartenaire, month, year]);
+      .then((data) => !cancelled && setErreurs(data))
+      .catch(() => !cancelled && toast.error('Registre indisponible', "Les erreurs n'ont pas pu être chargées."))
+      .finally(() => !cancelled && setLoading(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [selectedPartenaire, month, year, toast]);
 
-  const totalErreurs = erreurs.length;
-  const impactGlobal = erreurs.reduce((acc, err) => acc + Math.abs(err.impactEstime || 0), 0);
-  
+  const filtered = useMemo(() => {
+    const terms = search.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    if (terms.length === 0) return erreurs;
+    return erreurs.filter((e) => {
+      const haystack = `${e.dossierReference} ${e.technicienNomComplet} ${e.partenaireNom}`.toLowerCase();
+      return terms.some((term) => haystack.includes(term));
+    });
+  }, [erreurs, search]);
+
+  const { page, setPage, pageSize, setPageSize, pageItems, totalItems } = usePagedList(
+    filtered,
+    10,
+    `${selectedPartenaire}|${month}|${year}|${search}`
+  );
+
+  const stats = useMemo(() => {
+    const impact = erreurs.reduce((sum, e) => sum + Math.abs(e.impactEstime || 0), 0);
+    const contested = erreurs.filter((e) => e.statut === 'CONTESTE').length;
+    const treated = erreurs.filter((e) => !['NOUVEAU', 'A_ANALYSER'].includes(e.statut)).length;
+    return { impact, contested, treatedRate: erreurs.length ? Math.round((treated / erreurs.length) * 100) : 0 };
+  }, [erreurs]);
+
   const partenaireOptions = [
-    { value: "ALL", label: `Vue Globale (Tous les partenaires)` },
-    ...partenaires.map(p => ({ value: p.id.toString(), label: p.nomEntreprise }))
+    { value: 'ALL', label: 'Tous les partenaires' },
+    ...partenaires.map((p) => ({ value: p.id.toString(), label: p.nomEntreprise })),
   ];
-  
-  const monthOptions = [{ value: 0, label: 'Tous les mois' }, ...[1,2,3,4,5,6,7,8,9,10,11,12].map(m => ({ value: m, label: `Mois ${m}` }))];
-  const yearOptions = [{ value: 0, label: 'Toutes les années' }, ...[2024, 2025, 2026, 2027].map(y => ({ value: y, label: y.toString() }))];
-
-  const totalPages = Math.ceil(totalErreurs / ITEMS_PER_PAGE);
-  const paginatedErreurs = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    return erreurs.slice(start, start + ITEMS_PER_PAGE);
-  }, [erreurs, currentPage]);
-
-  const IconAlert = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>;
-  const IconMoney = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>;
-  const IconUser = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>;
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.bgBlob1}></div>
-      <div className={styles.bgBlob2}></div>
+    <PageFrame>
+      <PageHeader eyebrow="Centre de contrôle" title="Suivi des erreurs" subtitle="Anomalies détectées sur le réseau et leur impact financier.">
+        <FilterCluster>
+          <GoldSelect value={month} options={MONTH_OPTIONS_WITH_ALL} onChange={setMonth} width="150px" label="Mois" />
+          <GoldSelect value={year} options={YEAR_OPTIONS_WITH_ALL} onChange={setYear} width="150px" label="Année" />
+          <GoldSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="240px" label="Partenaire" />
+        </FilterCluster>
+      </PageHeader>
 
-      <div className={styles.container}>
-        
-        <header className={styles.header}>
-          <div>
-            <div className={styles.adminBadge}>CENTRE DE CONTRÔLE</div>
-            <h1>Suivi des Erreurs</h1>
-            <p>Supervisez les anomalies détectées et leur impact financier.</p>
-          </div>
-          
-          <div className={styles.filtersWrapper}>
-            <div className={styles.filterLabel}>
-              <svg viewBox="0 0 24 24" fill="none" strokeLinecap="round" strokeLinejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
-              Filtrer l'Analyse
-            </div>
-            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="120px" />
-            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="100px" />
-            <GoldSelect value={selectedPartenaire} options={partenaireOptions} onChange={setSelectedPartenaire} width="300px" />
-          </div>
-        </header>
-
-        <div className={styles.kpiGrid}>
-          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
-                <h3 className={styles.kpiTitle}>Total Erreurs Détectées</h3>
-              </div>
-              <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-
-          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>{IconMoney}</div>
-                <h3 className={styles.kpiTitle}>Impact Financier Estimé</h3>
-              </div>
-              <p className={`${styles.kpiValue} ${styles.valueRed}`}>{formatPenalty(impactGlobal)}</p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-
-          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconUser}</div>
-                <h3 className={styles.kpiTitle}>Filtre Actif</h3>
-              </div>
-              <p className={styles.kpiValue} style={{ fontSize: selectedPartenaire === "ALL" ? '24px' : '32px' }}>
-                {selectedPartenaire === "ALL" ? "Tous les partenaires" : partenaires.find(p => p.id.toString() === selectedPartenaire)?.nomEntreprise || "-"}
-              </p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-        </div>
-
-        <div className={styles.tableWrapper}>
-          {loading ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Récupération du registre des erreurs...</div>
-          ) : (
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Partenaire</th>
-                  <th>Dossier</th>
-                  <th>Date</th>
-                  <th>Technicien</th>
-                  <th>Catégorie</th>
-                  <th>Sous Catégorie</th>
-                  <th>Impact</th>
-                  <th>Statut</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                {paginatedErreurs.map((erreur, index) => (
-                  <tr key={`${erreur.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
-                    <td className={styles.partenaireName}>
-                      <span className={styles.partenaireDot}></span>
-                      {erreur.partenaireNom}
-                    </td>
-                    <td className={styles.reference}>{erreur.dossierReference}</td>
-                    <td style={{ fontWeight: '800', color: '#706757' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
-                    <td style={{ fontWeight: '800' }}>{erreur.technicienNomComplet}</td>
-                    <td>
-                      <span className={styles.categorieBadge}>
-                        {erreur.categorie || 'Non Catégorisée'}
-                      </span>
-                    </td>
-                    <td style={{ color: '#554d40', fontWeight: '700' }}>{erreur.regleDescription}</td>
-                    <td className={styles.impact}>{formatPenalty(erreur.impactEstime)}</td>
-                    <td>
-                      <span className={`${styles.badge} ${styles[erreur.statut.toLowerCase()] || styles.badge_default}`}>
-                        {erreur.statut.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td>
-                      <Link href={`/erreurs/${erreur.id}`} className={styles.actionBtn}>
-                        Détails
-                      </Link>
-                    </td>
-                  </tr>
-                ))}
-                {paginatedErreurs.length === 0 && (
-                  <tr>
-                    <td colSpan={9} className={styles.empty}>Le registre est vide pour ce filtre.</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          )}
-        </div>
-
-        {!loading && totalPages > 1 && (
-          <div className={styles.paginationWrapper}>
-            <span className={styles.pageInfo}>
-              Affichage {((currentPage - 1) * ITEMS_PER_PAGE) + 1} à {Math.min(currentPage * ITEMS_PER_PAGE, totalErreurs)} sur {totalErreurs}
-            </span>
-            <div className={styles.pageControls}>
-              <button 
-                className={styles.pageBtn} 
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(prev => prev - 1)}
-              >
-                &lt;
-              </button>
-              
-              {Array.from({ length: totalPages }).map((_, i) => {
-                const page = i + 1;
-                if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) {
-                  return (
-                    <button 
-                      key={page}
-                      className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`}
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  );
-                }
-                if (page === currentPage - 2 || page === currentPage + 2) {
-                  return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
-                }
-                return null;
-              })}
-
-              <button 
-                className={styles.pageBtn} 
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(prev => prev + 1)}
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-        )}
-
+      <div className={styles.kpiGrid}>
+        <TiltHoverCard delayIndex={1}>
+          <OnyxSpotlightCard label="Impact financier estimé" value={formatPenalty(stats.impact)} caption={`${erreurs.length} erreur(s) sur la période`} icon={<LuxeIcon name="money" />} />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={2}>
+          <KpiStatCard label="Erreurs détectées" value={erreurs.length.toLocaleString('fr-FR')} icon={<LuxeIcon name="alert" />} footnote="Toutes catégories" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={3}>
+          <KpiStatCard label="En arbitrage" value={String(stats.contested)} icon={<LuxeIcon name="scale" />} tone="amber" footnote="Contestées par les partenaires" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={4}>
+          <ProgressRingCard label="Taux de traitement" percent={stats.treatedRate} caption="Dossiers sortis du statut nouveau" tone={stats.treatedRate >= 80 ? 'emerald' : 'gold'} />
+        </TiltHoverCard>
       </div>
-    </div>
+
+      <LuxeTableShell
+        loading={loading}
+        isEmpty={filtered.length === 0}
+        emptyIcon="checkShield"
+        emptyTitle="Registre vide"
+        emptyHint="Aucune erreur ne correspond à ces filtres."
+        toolbar={
+          <>
+            <p className={styles.toolbarTitle}>Registre des erreurs</p>
+            <SearchField value={search} onChange={setSearch} label="Rechercher" placeholder="EPS, technicien, partenaire…" width="320px" />
+          </>
+        }
+        footer={
+          <PaginationBar
+            page={page}
+            pageSize={pageSize}
+            totalItems={totalItems}
+            onPageChange={setPage}
+            pageSizeOptions={[10, 25, 50]}
+            onPageSizeChange={setPageSize}
+          />
+        }
+      >
+        <table className={tableStyles.luxeTable}>
+          <thead>
+            <tr>
+              <th>Partenaire</th>
+              <th>Dossier</th>
+              <th>Détection</th>
+              <th>Technicien</th>
+              <th>Catégorie</th>
+              <th>Règle</th>
+              <th>Impact</th>
+              <th>Statut</th>
+              <th className={tableStyles.alignRight}>Fiche</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageItems.map((erreur) => (
+              <tr key={erreur.id}>
+                <td>
+                  <span className={tableStyles.partnerCell}>
+                    <span className={tableStyles.partnerMonogram}>{monogram(erreur.partenaireNom)}</span>
+                    {erreur.partenaireNom}
+                  </span>
+                </td>
+                <td><span className={tableStyles.cellReference}>{erreur.dossierReference}</span></td>
+                <td className={tableStyles.cellMuted}>{formatDate(erreur.dateDetection)}</td>
+                <td className={tableStyles.cellStrong}>{erreur.technicienNomComplet}</td>
+                <td><span className={tableStyles.tagChip}>{erreur.categorie || 'Non catégorisée'}</span></td>
+                <td className={`${tableStyles.cellMuted} ${tableStyles.cellClamp}`} title={erreur.regleDescription}>{erreur.regleDescription}</td>
+                <td className={tableStyles.cellAmount}>{formatPenalty(erreur.impactEstime)}</td>
+                <td><StatusPill status={erreur.statut} /></td>
+                <td>
+                  <div className={tableStyles.actionGroup}>
+                    <LuxeButton size="sm" variant="quiet" iconRight="arrowRight" href={`/erreurs/${erreur.id}`}>
+                      Ouvrir
+                    </LuxeButton>
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </LuxeTableShell>
+    </PageFrame>
   );
 }

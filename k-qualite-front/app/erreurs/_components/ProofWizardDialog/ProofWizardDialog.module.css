@@ -1,0 +1,25 @@
+.stepRail {
+  display: flex;
+  gap: 6px;
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.stepDot {
+  flex: 1;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--ink-200);
+  transition: background-color var(--dur-med);
+}
+
+.isDone { background: var(--gold-300); }
+.isCurrent { background: var(--gold-gradient); }
+
+.wizardGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 18px;
+  align-items: start;
+}

@@ -69,13 +69,13 @@
   }
 
   /* ================= LIENS stylés ================= */
-  a[class]:not(#kq) {
+  a[class]:not([data-no-morph]):not(#kq) {
     transition-property: translate, color, background-color, border-color, box-shadow, opacity, transform;
     transition-duration: var(--kq-morph);
     transition-timing-function: var(--kq-ease-spring);
   }
 
-  a[class]:not(#kq):hover {
+  a[class]:not([data-no-morph]):not(#kq):hover {
     translate: 3px 0;
   }
 

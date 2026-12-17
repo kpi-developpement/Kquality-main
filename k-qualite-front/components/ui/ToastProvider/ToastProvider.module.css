@@ -1,0 +1,98 @@
+.toastStack {
+  position: fixed;
+  right: 28px;
+  bottom: 28px;
+  z-index: 1200;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(400px, calc(100vw - 56px));
+  pointer-events: none;
+}
+
+.toastCard {
+  --tone: var(--gold-500);
+  --tone-soft: var(--gold-50);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  overflow: hidden;
+  padding: 16px 16px 18px;
+  border-radius: 18px;
+  background: radial-gradient(120% 90% at 0% 0%, var(--tone-soft), transparent 60%), #fffdf8;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 24px 48px -24px rgba(20, 17, 13, 0.55);
+  pointer-events: auto;
+  animation: toastSlide var(--dur-med) var(--ease-spring) both;
+}
+
+.success { --tone: var(--emerald-500); --tone-soft: var(--emerald-50); }
+.error { --tone: var(--ruby-500); --tone-soft: var(--ruby-50); }
+.info { --tone: var(--gold-500); --tone-soft: var(--gold-50); }
+
+.toastSeal {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: var(--tone);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent);
+}
+
+.toastText { flex: 1; min-width: 0; }
+
+.toastTitle {
+  margin: 2px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.toastMessage {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  white-space: pre-line;
+  color: var(--ink-500);
+}
+
+.toastClose {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  color: var(--ink-400);
+  background: transparent;
+  cursor: pointer;
+}
+
+.toastClose:hover { color: var(--ink-900); background: var(--ivory-100); }
+
+.toastTimer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--tone);
+  transform-origin: left;
+  animation: toastTimer 4.5s linear forwards;
+}
+
+.error .toastTimer { animation-duration: 7s; }
+
+@keyframes toastSlide {
+  from { opacity: 0; transform: translateX(40px) scale(0.96); }
+}
+
+@keyframes toastTimer { to { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .toastCard { animation: none; }
+}

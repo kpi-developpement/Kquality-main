@@ -1,0 +1,107 @@
+.blockingOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  background: rgba(251, 249, 244, 0.72);
+  backdrop-filter: blur(10px);
+  animation: overlayFade var(--dur-med) var(--ease-out) both;
+}
+
+.overlayCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(420px, calc(100vw - 48px));
+  padding: 40px 36px 34px;
+  border-radius: var(--radius-xl);
+  text-align: center;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1px var(--hairline-strong), 0 40px 80px -30px rgba(90, 63, 16, 0.55);
+}
+
+.orbitLoader {
+  position: relative;
+  width: 74px;
+  height: 74px;
+  margin-bottom: 12px;
+}
+
+.orbitRing,
+.orbitRingInner {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  border-top-color: var(--gold-500);
+  border-left-color: var(--gold-200);
+  animation: orbitSpin 1.2s linear infinite;
+}
+
+.orbitRingInner {
+  inset: 12px;
+  border-top-color: var(--ink-800);
+  border-right-color: var(--gold-300);
+  animation-duration: 1.8s;
+  animation-direction: reverse;
+}
+
+.orbitCore {
+  position: absolute;
+  inset: 29px;
+  border-radius: 50%;
+  background: var(--gold-gradient);
+  box-shadow: 0 0 18px rgba(212, 165, 72, 0.7);
+  animation: corePulse 1.6s ease-in-out infinite;
+}
+
+.overlayTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.overlayMessage {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink-500);
+}
+
+.progressBlock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 12px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ink-200);
+}
+
+.progressFill {
+  display: block;
+  height: 100%;
+  background: var(--gold-gradient);
+  transform-origin: left;
+  transition: transform var(--dur-med) var(--ease-out);
+}
+
+.progressCount { font-size: 12.5px; font-weight: 700; color: var(--ink-700); }
+
+@keyframes overlayFade { from { opacity: 0; } }
+@keyframes orbitSpin { to { transform: rotate(360deg); } }
+@keyframes corePulse { 50% { transform: scale(0.8); opacity: 0.7; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .orbitRing, .orbitRingInner, .orbitCore { animation-duration: 4s; }
+}

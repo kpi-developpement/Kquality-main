@@ -1,0 +1,67 @@
+.contestationComposer {
+  padding: 30px 32px;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(80% 60% at 100% 0%, var(--gold-50), transparent 60%),
+    var(--surface-card);
+  box-shadow: var(--shadow-lift), inset 0 0 0 1px var(--hairline-strong);
+}
+
+.composerHeader {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.composerSeal {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  color: var(--ink-950);
+  background: var(--gold-gradient);
+  box-shadow: 0 12px 24px -12px rgba(212, 165, 72, 0.9);
+}
+
+.composerEyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.composerTitle:not(#kq) {
+  margin: 2px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.deadlineChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--emerald-500);
+  background: var(--emerald-50);
+}
+
+.composerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 24px;
+}
+
+.composerFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 8px;
+  border-top: 1px solid var(--hairline);
+}

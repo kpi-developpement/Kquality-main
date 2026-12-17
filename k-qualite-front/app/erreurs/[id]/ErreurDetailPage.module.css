@@ -1,0 +1,83 @@
+.backLink { margin-bottom: 18px; }
+
+.heroSlot { margin-bottom: 24px; }
+
+.detailGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 22px;
+  margin-bottom: 24px;
+}
+
+.timelineSlot { margin-bottom: 24px; }
+
+.proofFrame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--ink-950);
+}
+
+.proofImage {
+  display: block;
+  width: 100%;
+  max-height: 340px;
+  object-fit: contain;
+  transition: transform var(--dur-slow) var(--ease-out);
+}
+
+.proofFrame:hover .proofImage { transform: scale(1.04); }
+
+.proofZoom {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-900);
+  background: rgba(255, 255, 255, 0.9);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-fast), transform var(--dur-med) var(--ease-out);
+}
+
+.proofFrame:hover .proofZoom,
+.proofFrame:focus-visible .proofZoom { opacity: 1; transform: translateY(0); }
+
+.lockedNotice {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  border-radius: var(--radius-lg);
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-600);
+  background: repeating-linear-gradient(135deg, var(--ivory-100) 0 10px, #ffffff 10px 20px);
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+}
+
+.lockedExpired { color: var(--ruby-500); box-shadow: inset 0 0 0 1px rgba(194, 65, 59, 0.3); }
+
+.loadingHero {
+  height: 260px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.8), var(--gold-50));
+  box-shadow: inset 0 0 0 1px var(--hairline);
+  animation: heroPulse 1.4s ease-in-out infinite;
+}
+
+@keyframes heroPulse { 50% { opacity: 0.5; } }
+
+.notFoundPanel {
+  margin-top: 60px;
+  border-radius: var(--radius-xl);
+  background: var(--surface-glass);
+  box-shadow: var(--shadow-soft);
+}

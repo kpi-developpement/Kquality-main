@@ -1,110 +1,117 @@
-"use client";
+'use client';
 
-import React, { useEffect, useState } from 'react';
-import { getArticleById, recordArticleView, getFullImageUrl } from '@/services/apiService';
-import { ArticleDTO } from '@/types/api';
-import Link from 'next/link';
-import styles from './BlogDetail.module.css';
+import { use, useEffect, useState } from 'react';
+import { getArticleById, getFullImageUrl, recordArticleView } from '@/services/apiService';
+import type { ArticleDTO } from '@/types/api';
+import PageFrame from '@/components/ui/PageFrame/PageFrame';
+import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import EmptyState from '@/components/ui/EmptyState/EmptyState';
+import { formatDate } from '@/lib/format';
+import ArticleGallery from './_components/ArticleGallery/ArticleGallery';
+import AttachmentTile from './_components/AttachmentTile/AttachmentTile';
+import styles from './ArticleReaderPage.module.css';
 
-export default function BlogDetailPage({ params }: { params: Promise<{ id: string }> }) {
-  const resolvedParams = React.use(params);
-  const urlId = resolvedParams.id;
+function readingMinutes(text: string) {
+  return Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
+}
 
+/** Lecture éditoriale d'une publication : en-tête serif, lettrine, galerie, vidéos et pièces jointes. */
+export default function ArticleReaderPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
   const [article, setArticle] = useState<ArticleDTO | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchAndRecord = async () => {
+    let cancelled = false;
+    (async () => {
       try {
-        const data = await getArticleById(Number(urlId));
+        const data = await getArticleById(Number(id));
+        if (cancelled) return;
         setArticle(data);
-        await recordArticleView(Number(urlId));
-      } catch (err) {
-        console.error(err);
+        recordArticleView(Number(id)).catch(() => undefined);
+      } catch {
+        if (!cancelled) setArticle(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
+    })();
+    return () => {
+      cancelled = true;
     };
-    fetchAndRecord();
-  }, [urlId]);
+  }, [id]);
 
-  if (loading) return <div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold' }}>Chargement de la publication...</div>;
-  if (!article) return <div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold' }}>Publication introuvable.</div>;
+  if (loading) {
+    return (
+      <PageFrame width="reading">
+        <div className={styles.readerSkeleton} aria-busy="true">
+          <span className={styles.skeletonLineShort} />
+          <span className={styles.skeletonTitle} />
+          <span className={styles.skeletonLine} />
+          <span className={styles.skeletonLine} />
+        </div>
+      </PageFrame>
+    );
+  }
 
-  // Séparation des médias par type
-  const images = article.medias?.filter(m => m.type.startsWith('image/')) || [];
-  const videos = article.medias?.filter(m => m.type.startsWith('video/')) || [];
-  const documents = article.medias?.filter(m => !m.type.startsWith('image/') && !m.type.startsWith('video/')) || [];
+  if (!article) {
+    return (
+      <PageFrame width="reading">
+        <div className={styles.missingPanel}>
+          <EmptyState icon="file" title="Publication introuvable" hint="Elle a peut-être été retirée par l'administration." action={<LuxeButton href="/dashboard" icon="arrowLeft">Retour au tableau de bord</LuxeButton>} />
+        </div>
+      </PageFrame>
+    );
+  }
+
+  const medias = article.medias ?? [];
+  const images = medias.filter((m) => m.type.startsWith('image/'));
+  const videos = medias.filter((m) => m.type.startsWith('video/'));
+  const documents = medias.filter((m) => !m.type.startsWith('image/') && !m.type.startsWith('video/'));
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.container}>
-        
-        <div className={styles.contentBox}>
-          <Link href="/dashboard" className={styles.backLink}>← Retour au Dashboard</Link>
-          <span className={styles.date}>{new Date(article.dateCreation).toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-          <h1 className={styles.title}>{article.titre}</h1>
-          <div className={styles.body}>{article.contenu}</div>
+    <PageFrame width="reading">
+      <LuxeButton href="/dashboard" variant="quiet" icon="arrowLeft" className={styles.backLink}>
+        Retour au tableau de bord
+      </LuxeButton>
 
-          {/* 🚀 GALERIE MULTIMEDIA */}
-          <div className={styles.mediaGallery}>
-            
-            {/* 1. IMAGES (Design Mejnoun avec Blur Background) */}
-            {images.map((img, idx) => {
-              const url = getFullImageUrl(img.url);
-              return (
-                <div key={`img-${idx}`} className={styles.imageWrapper}>
-                  <div className={styles.imageBlurBg} style={{ backgroundImage: `url(${url})` }}></div>
-                  <img src={url} alt={`Media ${idx}`} className={styles.imageActual} />
-                </div>
-              );
-            })}
-
-            {/* 2. VIDEOS */}
-            {videos.map((vid, idx) => (
-              <div key={`vid-${idx}`} className={styles.videoWrapper}>
-                <video controls className={styles.videoPlayer}>
-                  <source src={getFullImageUrl(vid.url)} type={vid.type} />
-                  Votre navigateur ne supporte pas la lecture de vidéos.
-                </video>
-              </div>
-            ))}
-
-            {/* 3. DOCUMENTS (PDF, Excel, etc.) */}
-            {documents.length > 0 && (
-              <div className={styles.documentsGrid}>
-                {documents.map((doc, idx) => {
-                  const isPdf = doc.type.includes('pdf');
-                  const isExcel = doc.type.includes('spreadsheet') || doc.type.includes('excel');
-                  
-                  return (
-                    <div key={`doc-${idx}`} className={styles.downloadBox}>
-                      <div className={styles.downloadInfo}>
-                        <div className={styles.downloadIcon} style={{ color: isExcel ? '#10b981' : '#b8862b', background: isExcel ? '#ecfdf5' : '#fcf8ee' }}>
-                          {isExcel ? (
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="9" y1="21" x2="9" y2="9"></line></svg>
-                          ) : (
-                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
-                          )}
-                        </div>
-                        <div className={styles.downloadText}>
-                          <h4>Pièce jointe {idx + 1}</h4>
-                          <p>{isPdf ? 'Document PDF' : isExcel ? 'Fichier Excel' : 'Fichier'}</p>
-                        </div>
-                      </div>
-                      <a href={getFullImageUrl(doc.url)} download target="_blank" rel="noopener noreferrer" className={styles.btnDownload}>
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                        Télécharger
-                      </a>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-            
+      <article className={styles.articleSheet}>
+        <header className={styles.articleMasthead}>
+          <p className={styles.mastheadEyebrow}>
+            <span className={styles.eyebrowRule} aria-hidden="true" />
+            Actualité Kyntus
+          </p>
+          <h1 className={styles.articleTitle}>{article.titre}</h1>
+          <div className={styles.articleMeta}>
+            <span><LuxeIcon name="calendar" size={14} /> {formatDate(article.dateCreation, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</span>
+            <span><LuxeIcon name="clock" size={14} /> {readingMinutes(article.contenu)} min de lecture</span>
+            {medias.length > 0 && <span><LuxeIcon name="layers" size={14} /> {medias.length} média{medias.length > 1 ? 's' : ''}</span>}
           </div>
-        </div>
-      </div>
-    </div>
+        </header>
+
+        <div className={styles.articleBody}>{article.contenu}</div>
+
+        {images.length > 0 && <ArticleGallery images={images} title={article.titre} />}
+
+        {videos.map((vid) => (
+          <figure key={vid.id} className={styles.videoFrame}>
+            <video controls preload="metadata" className={styles.videoPlayer}>
+              <source src={getFullImageUrl(vid.url)} type={vid.type} />
+            </video>
+          </figure>
+        ))}
+
+        {documents.length > 0 && (
+          <section className={styles.attachmentsSection}>
+            <h2 className={styles.sectionTitle}>Pièces jointes</h2>
+            <div className={styles.attachmentsGrid}>
+              {documents.map((doc, idx) => (
+                <AttachmentTile key={doc.id} media={doc} index={idx + 1} />
+              ))}
+            </div>
+          </section>
+        )}
+      </article>
+    </PageFrame>
   );
 }

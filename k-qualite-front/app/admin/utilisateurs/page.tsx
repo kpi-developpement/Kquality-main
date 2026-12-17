@@ -1,284 +1,218 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useMemo } from 'react';
-// 🛡️ L'FIX HWA HNA: Remplacer updateAdminUser par updateUser
-import { getAdminUsers, getAdminPartenaires, createAdminUser, updateUser, deleteAdminUser } from '@/services/apiService';
-import { UtilisateurDTO, PartenaireDTO } from '@/types/api';
-import styles from './Utilisateurs.module.css';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import { createAdminUser, deleteAdminUser, getAdminPartenaires, getAdminUsers, updateUser } from '@/services/apiService';
+import type { PartenaireDTO, UtilisateurDTO } from '@/types/api';
+import PageFrame from '@/components/ui/PageFrame/PageFrame';
+import PageHeader from '@/components/ui/PageHeader/PageHeader';
+import SearchField from '@/components/ui/SearchField/SearchField';
+import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import StatusPill from '@/components/ui/StatusPill/StatusPill';
+import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
+import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
+import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
+import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import { monogram } from '@/lib/format';
+import { usePagedList } from '@/lib/usePagedList';
+import UserAccessDialog from './_components/UserAccessDialog/UserAccessDialog';
+import tableStyles from '@/components/ui/LuxeTable/LuxeTable.module.css';
+import styles from './UtilisateursPage.module.css';
 
-const AVAILABLE_PERMISSIONS = [
-  "READ_GLOBAL_KPI", "MANAGE_USERS", "MANAGE_ROLES", 
-  "READ_DASHBOARD", "READ_ERREURS", "CREATE_CONTESTATION", 
-  "READ_CONTESTATIONS", "TRAITER_CONTESTATION"
-];
-
-const ITEMS_PER_PAGE = 8; // 🚀 Nombre d'utilisateurs par page
+const ROLE_TAG: Record<string, string> = {
+  ADMIN: tableStyles.tagChipInk,
+  PILOTE: tableStyles.tagChipGold,
+};
 
 export default function UtilisateursPage() {
+  const toast = useToast();
   const [users, setUsers] = useState<UtilisateurDTO[]>([]);
   const [partenaires, setPartenaires] = useState<PartenaireDTO[]>([]);
   const [loading, setLoading] = useState(true);
-  
-  // Pagination State
-  const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState('');
+  const [editor, setEditor] = useState<{ open: boolean; user: UtilisateurDTO | null }>({ open: false, user: null });
+  const [saving, setSaving] = useState(false);
+  const [userToRevoke, setUserToRevoke] = useState<UtilisateurDTO | null>(null);
+  const [revoking, setRevoking] = useState(false);
 
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingId, setEditingId] = useState<number | null>(null);
-  const [formData, setFormData] = useState<UtilisateurDTO>({
-    email: '', motDePasse: '', role: 'AGENT_KYNTUS', actif: true, partenaireId: null, permissions: []
-  });
-
-  const fetchData = async () => {
-    setLoading(true);
+  const fetchData = useCallback(async () => {
     try {
-      const [uData, pData] = await Promise.all([getAdminUsers(), getAdminPartenaires()]);
-      setUsers(uData);
-      setPartenaires(pData);
-    } catch (error) {
-      console.error(error);
+      const [usersData, partenairesData] = await Promise.all([getAdminUsers(), getAdminPartenaires()]);
+      setUsers(usersData);
+      setPartenaires(partenairesData);
+    } catch {
+      toast.error('Chargement impossible', "La liste des accès n'a pas pu être récupérée.");
     } finally {
       setLoading(false);
     }
-  };
+  }, [toast]);
 
-  useEffect(() => { fetchData(); }, []);
+  useEffect(() => {
+    fetchData();
+  }, [fetchData]);
 
-  const openModal = (user?: UtilisateurDTO) => {
-    if (user) {
-      setEditingId(user.id!);
-      setFormData({ ...user, motDePasse: '' });
-    } else {
-      setEditingId(null);
-      setFormData({ email: '', motDePasse: '', role: 'AGENT_KYNTUS', actif: true, partenaireId: null, permissions: [] });
-    }
-    setIsModalOpen(true);
-  };
+  const filtered = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    if (!term) return users;
+    return users.filter((u) => `${u.email} ${u.role} ${u.partenaireNom ?? ''}`.toLowerCase().includes(term));
+  }, [users, search]);
 
-  const handlePermissionToggle = (perm: string) => {
-    setFormData(prev => {
-      const perms = prev.permissions.includes(perm)
-        ? prev.permissions.filter(p => p !== perm)
-        : [...prev.permissions, perm];
-      return { ...prev, permissions: perms };
-    });
-  };
+  const { page, setPage, pageSize, pageItems, totalItems } = usePagedList(filtered, 8, search);
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+  const stats = useMemo(
+    () => ({
+      active: users.filter((u) => u.actif).length,
+      admins: users.filter((u) => u.role === 'ADMIN').length,
+      partners: users.filter((u) => u.role === 'PARTENAIRE').length,
+    }),
+    [users]
+  );
+
+  const handleSubmit = async (data: UtilisateurDTO) => {
+    setSaving(true);
     try {
-      if (editingId) {
-        // 🛡️ L'FIX HWA HNA: Utilisation de updateUser
-        await updateUser(editingId, formData);
-        alert("Utilisateur mis à jour avec succès !");
+      if (editor.user?.id) {
+        await updateUser(editor.user.id, data);
+        toast.success('Accès mis à jour', data.email);
       } else {
-        if (!formData.motDePasse) return alert("Mot de passe obligatoire pour la création");
-        await createAdminUser(formData);
-        alert("Utilisateur créé avec succès !");
+        await createAdminUser(data);
+        toast.success('Accès créé', data.email);
       }
-      setIsModalOpen(false);
+      setEditor({ open: false, user: null });
       fetchData();
-    } catch (err: any) {
-      alert(err.message);
+    } catch (error) {
+      toast.error('Enregistrement refusé', error instanceof Error ? error.message : undefined);
+    } finally {
+      setSaving(false);
     }
   };
 
-  const handleDelete = async (id: number) => {
-    if (confirm("Action irréversible : Voulez-vous vraiment révoquer cet utilisateur ?")) {
-      try {
-        await deleteAdminUser(id);
-        fetchData();
-      } catch (err) { alert("Erreur lors de la révocation."); }
+  const handleRevoke = async () => {
+    if (!userToRevoke?.id) return;
+    setRevoking(true);
+    try {
+      await deleteAdminUser(userToRevoke.id);
+      toast.success('Accès révoqué', userToRevoke.email);
+      setUserToRevoke(null);
+      fetchData();
+    } catch {
+      toast.error('Révocation impossible');
+    } finally {
+      setRevoking(false);
     }
   };
-
-  // 🚀 LOGIQUE PAGINATION
-  const totalPages = Math.ceil(users.length / ITEMS_PER_PAGE);
-  const paginatedUsers = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    return users.slice(start, start + ITEMS_PER_PAGE);
-  }, [users, currentPage]);
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.bgBlob1}></div>
-      <div className={styles.bgBlob2}></div>
+    <PageFrame>
+      <PageHeader eyebrow="IAM · Sécurité" title="Contrôle des accès" subtitle="Créez des profils, attribuez rôles et permissions.">
+        <LuxeButton icon="plus" size="lg" onClick={() => setEditor({ open: true, user: null })}>
+          Nouvel accès
+        </LuxeButton>
+      </PageHeader>
 
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <div>
-            <div className={styles.adminBadge}>IAM - SÉCURITÉ</div>
-            <h1>Contrôle des Accès</h1>
-            <p>Créez des profils et assignez des rôles et permissions dynamiques.</p>
-          </div>
-          <button className={styles.btnAdd} onClick={() => openModal()}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-            Nouvel Utilisateur
-          </button>
-        </header>
-
-        <div className={styles.tableWrapper}>
-          {loading ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Chargement des accès en cours...</div>
-          ) : (
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Email / Identifiant</th>
-                  <th>Rôle Système</th>
-                  <th>Affiliation Partenaire</th>
-                  <th>Statut</th>
-                  <th>Permissions Habilitées</th>
-                  <th>Actions</th>
-                </tr>
-              </thead>
-              <tbody>
-                {paginatedUsers.map((u, index) => (
-                  <tr key={`${u.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
-                    <td style={{ fontWeight: '900', color: '#1f1a14' }}>{u.email}</td>
-                    <td><span className={`${styles.roleBadge} ${styles['role' + u.role]}`}>{u.role.replace('_', ' ')}</span></td>
-                    <td style={{ fontWeight: '700', color: '#554d40' }}>{u.partenaireNom || 'Non Affilié (Interne)'}</td>
-                    <td>
-                      {u.actif 
-                        ? <span style={{color:'#10b981', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '5px'}}><span style={{width:'8px',height:'8px',background:'#10b981',borderRadius:'50%',boxShadow:'0 0 8px #10b981'}}></span> Actif</span> 
-                        : <span style={{color:'#ef4444', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '5px'}}><span style={{width:'8px',height:'8px',background:'#ef4444',borderRadius:'50%'}}></span> Désactivé</span>
-                      }
-                    </td>
-                    <td style={{ maxWidth: '350px' }}>
-                      <div className={styles.permissionsContainer}>
-                        {u.permissions.map(p => <span key={p} className={styles.permBadge}>{p.replace('_', ' ')}</span>)}
-                      </div>
-                    </td>
-                    <td>
-                      <div className={styles.actionsBox}>
-                        <button className={styles.btnEdit} onClick={() => openModal(u)}>Éditer</button>
-                        <button className={styles.btnDelete} onClick={() => handleDelete(u.id!)}>Révocation</button>
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-                {paginatedUsers.length === 0 && (
-                  <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '60px', color: '#a39a8a', fontStyle: 'italic', fontWeight: '800' }}>Aucun utilisateur configuré.</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-          )}
-        </div>
-
-        {/* 🚀 PAGINATION BAR LUXE */}
-        {!loading && totalPages > 1 && (
-          <div className={styles.paginationWrapper}>
-            <span className={styles.pageInfo}>
-              Affichage {((currentPage - 1) * ITEMS_PER_PAGE) + 1} à {Math.min(currentPage * ITEMS_PER_PAGE, users.length)} sur {users.length}
-            </span>
-            <div className={styles.pageControls}>
-              <button 
-                className={styles.pageBtn} 
-                disabled={currentPage === 1}
-                onClick={() => setCurrentPage(prev => prev - 1)}
-              >
-                &lt;
-              </button>
-              
-              {Array.from({ length: totalPages }).map((_, i) => {
-                const page = i + 1;
-                if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) {
-                  return (
-                    <button 
-                      key={page}
-                      className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`}
-                      onClick={() => setCurrentPage(page)}
-                    >
-                      {page}
-                    </button>
-                  );
-                }
-                if (page === currentPage - 2 || page === currentPage + 2) {
-                  return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
-                }
-                return null;
-              })}
-
-              <button 
-                className={styles.pageBtn} 
-                disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage(prev => prev + 1)}
-              >
-                &gt;
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* MODAL SECURE GATEWAY */}
-        {isModalOpen && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modalContent}>
-              <div className={styles.modalHeader}>
-                <h2>{editingId ? "Modification des Accès" : "Provisionnement d'Accès"}</h2>
-              </div>
-              <form onSubmit={handleSubmit}>
-                <div className={styles.formGroup}>
-                  <label>Email Professionnel</label>
-                  <input type="email" required placeholder="nom@entreprise.com" value={formData.email} onChange={e => setFormData({...formData, email: e.target.value})} />
-                </div>
-                
-                <div className={styles.formGroup}>
-                  <label>Clé de Sécurité {editingId && <span style={{textTransform:'none', fontWeight:'600', color:'#a39a8a'}}>(Laisser vide pour conserver l'actuelle)</span>}</label>
-                  <input type="password" placeholder="••••••••" required={!editingId} value={formData.motDePasse} onChange={e => setFormData({...formData, motDePasse: e.target.value})} />
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label>Rôle Global</label>
-                  <select value={formData.role} onChange={e => setFormData({...formData, role: e.target.value})}>
-                    <option value="ADMIN">ADMIN (Contrôle Total)</option>
-                    <option value="PILOTE">PILOTE (Validation Qualité)</option>
-                    <option value="PARTENAIRE">PARTENAIRE (Client Externe)</option>
-                    <option value="AGENT_KYNTUS">AGENT KYNTUS (Consultation)</option>
-                  </select>
-                </div>
-
-                {formData.role === 'PARTENAIRE' && (
-                  <div className={styles.formGroup}>
-                    <label>Affiliation Entreprise Partenaire</label>
-                    <select required value={formData.partenaireId || ''} onChange={e => setFormData({...formData, partenaireId: Number(e.target.value)})}>
-                      <option value="">-- Assigner à une entité --</option>
-                      {partenaires.map(p => <option key={p.id} value={p.id}>{p.nomEntreprise}</option>)}
-                    </select>
-                  </div>
-                )}
-
-                <div className={styles.formGroup}>
-                  <label>État du Compte</label>
-                  <select value={formData.actif ? "true" : "false"} onChange={e => setFormData({...formData, actif: e.target.value === "true"})}>
-                    <option value="true">Actif (Accès Autorisé)</option>
-                    <option value="false">Désactivé (Accès Bloqué)</option>
-                  </select>
-                </div>
-
-                <div className={styles.formGroup}>
-                  <label>Matrice des Permissions</label>
-                  <div className={styles.permissionsGrid}>
-                    {AVAILABLE_PERMISSIONS.map(perm => (
-                      <label key={perm} className={styles.checkboxLabel}>
-                        <input type="checkbox" checked={formData.permissions.includes(perm)} onChange={() => handlePermissionToggle(perm)} />
-                        {perm.replace(/_/g, ' ')}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-
-                <div className={styles.modalActions}>
-                  <button type="button" className={styles.btnCancel} onClick={() => setIsModalOpen(false)}>Annuler l'opération</button>
-                  <button type="submit" className={styles.btnSave}>{editingId ? "Sauvegarder" : "Déployer l'Accès"}</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        )}
-
+      <div className={styles.kpiGrid}>
+        <TiltHoverCard delayIndex={1}>
+          <KpiStatCard label="Comptes" value={String(users.length)} icon={<LuxeIcon name="users" />} footnote="Tous rôles confondus" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={2}>
+          <KpiStatCard label="Actifs" value={String(stats.active)} icon={<LuxeIcon name="checkShield" />} tone="emerald" footnote={`${users.length - stats.active} désactivé(s)`} />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={3}>
+          <KpiStatCard label="Administrateurs" value={String(stats.admins)} icon={<LuxeIcon name="key" />} tone="ink" footnote="Contrôle total" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={4}>
+          <KpiStatCard label="Partenaires" value={String(stats.partners)} icon={<LuxeIcon name="target" />} tone="amber" footnote="Comptes externes" />
+        </TiltHoverCard>
       </div>
-    </div>
+
+      <LuxeTableShell
+        loading={loading}
+        isEmpty={filtered.length === 0}
+        emptyIcon="users"
+        emptyTitle={search ? 'Aucun résultat' : 'Aucun accès configuré'}
+        emptyHint={search ? 'Essayez un autre email, rôle ou partenaire.' : 'Créez le premier accès avec le bouton « Nouvel accès ».'}
+        toolbar={
+          <>
+            <p className={styles.toolbarTitle}>Annuaire des accès</p>
+            <SearchField value={search} onChange={setSearch} label="Rechercher un accès" placeholder="Email, rôle, partenaire…" width="300px" />
+          </>
+        }
+        footer={<PaginationBar page={page} pageSize={pageSize} totalItems={totalItems} onPageChange={setPage} />}
+      >
+        <table className={tableStyles.luxeTable}>
+          <thead>
+            <tr>
+              <th>Identité</th>
+              <th>Rôle</th>
+              <th>Affiliation</th>
+              <th>Statut</th>
+              <th>Permissions</th>
+              <th className={tableStyles.alignRight}>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageItems.map((u) => (
+              <tr key={u.id}>
+                <td>
+                  <span className={tableStyles.partnerCell}>
+                    <span className={tableStyles.partnerMonogram}>{monogram(u.email.split('@')[0])}</span>
+                    {u.email}
+                  </span>
+                </td>
+                <td><span className={`${tableStyles.tagChip} ${ROLE_TAG[u.role] ?? ''}`}>{u.role.replace('_', ' ')}</span></td>
+                <td className={tableStyles.cellMuted}>{u.partenaireNom || 'Interne'}</td>
+                <td>{u.actif ? <StatusPill tone="emerald" label="Actif" /> : <StatusPill tone="ruby" label="Désactivé" />}</td>
+                <td>
+                  <div className={styles.permissionList}>
+                    {u.permissions.slice(0, 3).map((p) => (
+                      <span key={p} className={styles.permissionChip}>{p.replace(/_/g, ' ').toLowerCase()}</span>
+                    ))}
+                    {u.permissions.length > 3 && (
+                      <span className={styles.permissionMore} title={u.permissions.join(', ')}>+{u.permissions.length - 3}</span>
+                    )}
+                    {u.permissions.length === 0 && <span className={tableStyles.cellMuted}>—</span>}
+                  </div>
+                </td>
+                <td>
+                  <div className={tableStyles.actionGroup}>
+                    <LuxeButton size="sm" variant="outline" icon="edit" onClick={() => setEditor({ open: true, user: u })}>
+                      Modifier
+                    </LuxeButton>
+                    <LuxeButton size="sm" variant="quiet" icon="trash" onClick={() => setUserToRevoke(u)} aria-label={`Révoquer ${u.email}`} />
+                  </div>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </LuxeTableShell>
+
+      <UserAccessDialog
+        open={editor.open}
+        user={editor.user}
+        partenaires={partenaires}
+        saving={saving}
+        onClose={() => setEditor({ open: false, user: null })}
+        onSubmit={handleSubmit}
+      />
+
+      <ConfirmDialog
+        open={userToRevoke !== null}
+        tone="ruby"
+        icon="trash"
+        title="Révoquer cet accès ?"
+        message={
+          <>
+            Le compte <strong>{userToRevoke?.email}</strong> sera supprimé définitivement.
+          </>
+        }
+        confirmLabel="Révoquer"
+        busy={revoking}
+        onConfirm={handleRevoke}
+        onCancel={() => setUserToRevoke(null)}
+      />
+    </PageFrame>
   );
 }

@@ -1,0 +1,109 @@
+.dossierHeroCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  padding: 34px 34px 34px 40px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(70% 120% at 0% 0%, var(--gold-50), transparent 60%),
+    var(--surface-card);
+  box-shadow: var(--shadow-lift);
+}
+
+.dossierHeroCard::before {
+  content: '';
+  position: absolute;
+  top: 34px;
+  bottom: 34px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--gold-gradient);
+}
+
+.dossierEyebrow {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.dossierReference:not(#kq) {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(32px, 3.4vw, 48px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  word-break: break-all;
+}
+
+.dossierTags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.categoryTag {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-700);
+  background: var(--ivory-100);
+  box-shadow: inset 0 0 0 1px var(--hairline);
+}
+
+.dossierRule {
+  max-width: 640px;
+  margin: 16px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-600);
+}
+
+.impactMedallion {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(90% 70% at 100% 0%, rgba(212, 165, 72, 0.25), transparent 60%),
+    linear-gradient(160deg, #2b251d, #14110d);
+  box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.4), 0 24px 44px -26px rgba(20, 17, 13, 0.9);
+  transition: transform var(--dur-med) var(--ease-spring), border-radius var(--dur-med) var(--ease-out);
+}
+
+.dossierHeroCard:hover .impactMedallion { transform: rotate(-1.5deg) translateY(-4px); border-radius: 40px 12px 40px 12px; }
+
+.medallionLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.medallionValue {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.1;
+  background: var(--gold-foil);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.medallionCaption { font-size: 12.5px; color: rgba(241, 220, 170, 0.65); }

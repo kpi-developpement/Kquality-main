@@ -1,0 +1,56 @@
+.attachmentTile {
+  --tile-tone: var(--gold-600);
+  --tile-wash: var(--gold-50);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  color: var(--ink-900);
+  text-decoration: none;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--hairline-strong);
+  transition: transform var(--dur-med) var(--ease-out), box-shadow var(--dur-med);
+}
+
+.attachmentTile[data-tone='emerald'] { --tile-tone: var(--emerald-500); --tile-wash: var(--emerald-50); }
+.attachmentTile[data-tone='ruby'] { --tile-tone: var(--ruby-500); --tile-wash: var(--ruby-50); }
+.attachmentTile[data-tone='ink'] { --tile-tone: var(--ink-700); --tile-wash: var(--ivory-100); }
+
+.attachmentTile:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px var(--tile-tone), 0 18px 30px -20px rgba(90, 63, 16, 0.45);
+}
+
+.attachmentGlyph {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--tile-tone);
+  background: var(--tile-wash);
+}
+
+.attachmentText {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+}
+
+.attachmentText strong { font-size: 14px; }
+.attachmentText small { font-size: 12px; font-weight: 600; color: var(--ink-500); }
+
+.attachmentAction {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  color: var(--ink-950);
+  background: var(--gold-gradient);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+.attachmentTile:hover .attachmentAction { transform: translateY(2px) scale(1.08); }

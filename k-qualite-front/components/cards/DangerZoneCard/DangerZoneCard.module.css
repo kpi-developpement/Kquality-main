@@ -1,0 +1,51 @@
+.dangerZoneCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 26px 22px 34px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(90deg, var(--ruby-50), rgba(255, 255, 255, 0.92) 55%);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(194, 65, 59, 0.2);
+}
+
+.hazardStripe {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: repeating-linear-gradient(135deg, var(--ruby-500) 0 6px, #e5847e 6px 12px);
+}
+
+.dangerSeal {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--ruby-500);
+  background: #ffffff;
+  box-shadow: 0 0 0 1px rgba(194, 65, 59, 0.3);
+}
+
+.dangerText { flex: 1; min-width: 0; }
+
+.dangerTitle:not(#kq) {
+  margin: 0 0 4px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ruby-500);
+}
+
+.dangerDescription { font-size: 13px; line-height: 1.55; color: var(--ink-600); }
+
+.dangerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}

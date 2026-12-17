@@ -1,0 +1,15 @@
+.pageFrame {
+  position: relative;
+  min-height: 100vh;
+  padding: 44px 48px 72px;
+}
+
+.frameContainer {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+}
+
+.wide { max-width: 1440px; }
+.reading { max-width: 1040px; }
+.narrow { max-width: 760px; }

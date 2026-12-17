@@ -1,527 +1,279 @@
-"use client";
+'use client';
 
-import { useEffect, useState, useMemo, useRef } from 'react';
-import { getErreurs, deposerContestation, validerErreur } from '@/services/apiService';
-import { ErreurResponseDTO } from '@/types/api';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { deposerContestation, getErreurs, validerErreur } from '@/services/apiService';
+import type { ErreurResponseDTO } from '@/types/api';
 import { useAuth } from '@/context/AuthContext';
-import Link from 'next/link';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
-import LuxeSurfaceCard from '@/components/cards/LuxeSurfaceCard/LuxeSurfaceCard';
+import PageFrame from '@/components/ui/PageFrame/PageFrame';
+import PageHeader from '@/components/ui/PageHeader/PageHeader';
+import FilterCluster from '@/components/ui/FilterCluster/FilterCluster';
 import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
-import * as XLSX from 'xlsx'; 
-import styles from './Erreurs.module.css';
+import SearchField from '@/components/ui/SearchField/SearchField';
+import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
+import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
+import StatusPill from '@/components/ui/StatusPill/StatusPill';
+import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
+import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
+import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
+import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
+import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
+import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
+import { currentMonth, currentYear, formatDate, formatPenalty, MONTH_OPTIONS_WITH_ALL, YEAR_OPTIONS_WITH_ALL } from '@/lib/format';
+import { usePagedList } from '@/lib/usePagedList';
+import { exportErreurs, parseDecisionsFile, type ContestQueueItem } from './_lib/erreursExcel';
+import ExportColumnsDialog from './_components/ExportColumnsDialog/ExportColumnsDialog';
+import ProofWizardDialog from './_components/ProofWizardDialog/ProofWizardDialog';
+import tableStyles from '@/components/ui/LuxeTable/LuxeTable.module.css';
+import styles from './ErreursPage.module.css';
 
-const ITEMS_PER_PAGE = 8;
-
-const EXPORT_COLUMNS = [
-  { id: 'dateDetection', label: 'Date Détection' },
-  { id: 'technicienNomComplet', label: 'Technicien' },
-  { id: 'categorie', label: 'Catégorie' },
-  { id: 'regleDescription', label: 'Sous Catégorie' },
-  { id: 'impactEstime', label: 'Impact (€)' },
-  { id: 'statut', label: 'Statut' }
+const STATUS_OPTIONS = [
+  { value: 'ALL', label: 'Tous les statuts' },
+  { value: 'A_TRAITER', label: 'À traiter' },
+  { value: 'CONTESTE', label: "En cours d'arbitrage" },
+  { value: 'VALIDE', label: 'Validées par vos soins' },
+  { value: 'ACCEPTE', label: 'Contestation acceptée' },
+  { value: 'REFUSE', label: 'Contestation refusée' },
 ];
 
-interface WizardItem {
-  erreurId: number;
-  eps: string;
-  categorie: string;
-  impact: number;
-  analyse: string;
-  needsPhoto: boolean;
-  photoFile: File | null;
-}
+const isOpen = (e: ErreurResponseDTO) => e.statut === 'NOUVEAU' || e.statut === 'A_ANALYSER';
+const DAY = 86_400_000;
 
 export default function ErreursPage() {
   const { user } = useAuth();
+  const toast = useToast();
   const [erreurs, setErreurs] = useState<ErreurResponseDTO[]>([]);
   const [loading, setLoading] = useState(true);
-  const [currentPage, setCurrentPage] = useState(1);
-
-  const [month, setMonth] = useState(new Date().getMonth() + 1);
-  const [year, setYear] = useState(new Date().getFullYear());
+  const [month, setMonth] = useState(currentMonth());
+  const [year, setYear] = useState(currentYear());
   const [statusFilter, setStatusFilter] = useState('ALL');
-  const [searchQuery, setSearchQuery] = useState("");
-
-  const [isExportModalOpen, setIsExportModalOpen] = useState(false);
-  const [selectedCols, setSelectedCols] = useState<string[]>(EXPORT_COLUMNS.map(c => c.id));
-
+  const [search, setSearch] = useState('');
+  const [exportOpen, setExportOpen] = useState(false);
+  const [batch, setBatch] = useState<{ contest: ContestQueueItem[]; validate: number[] } | null>(null);
+  const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const [isWizardOpen, setIsWizardOpen] = useState(false);
-  const [wizardQueue, setWizardQueue] = useState<WizardItem[]>([]);
-  const [validateQueue, setValidateQueue] = useState<number[]>([]); 
-  const [currentWizardIndex, setCurrentWizardIndex] = useState(0);
-  const [batchLoading, setBatchLoading] = useState(false);
-  
-  const [currentPhotoFile, setCurrentPhotoFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
-  const [isDragging, setIsDragging] = useState(false);
-  const dropzoneInputRef = useRef<HTMLInputElement>(null);
 
-  const formatPenalty = (val: number) => val === 0 ? '0 €' : `-${Math.abs(val).toLocaleString('fr-FR')} €`;
-
-  const fetchErreurs = () => {
-    if (user?.partenaireId) {
-      setLoading(true);
-      getErreurs(user.partenaireId, month, year)
-        .then(setErreurs)
-        .catch(console.error)
-        .finally(() => setLoading(false));
+  const fetchErreurs = useCallback(async () => {
+    if (!user) return;
+    if (!user.partenaireId) {
+      setLoading(false);
+      return;
     }
-  };
-
-  useEffect(() => { fetchErreurs(); }, [user, month, year]);
-  useEffect(() => { setCurrentPage(1); }, [month, year, searchQuery, statusFilter]);
-
-  const filteredErreurs = useMemo(() => {
-    let result = erreurs;
-    if (searchQuery.trim()) {
-      const searchTerms = searchQuery.toLowerCase().split(/[\s,]+/).filter(Boolean);
-      result = result.filter(row => {
-        if (!row.dossierReference) return false;
-        const ref = row.dossierReference.toLowerCase();
-        return searchTerms.some(term => ref.includes(term));
-      });
+    setLoading(true);
+    try {
+      setErreurs(await getErreurs(user.partenaireId, month, year));
+    } catch {
+      toast.error('Registre indisponible');
+    } finally {
+      setLoading(false);
     }
-    if (statusFilter !== 'ALL') {
-      result = result.filter(row => {
-        if (statusFilter === 'A_TRAITER') return row.statut === 'NOUVEAU' || row.statut === 'A_ANALYSER';
-        if (statusFilter === 'VALIDE') return row.statut === 'CONFIRME'; 
-        return row.statut === statusFilter;
-      });
-    }
-    return result;
-  }, [erreurs, searchQuery, statusFilter]);
+  }, [user, month, year, toast]);
 
-  const handleExport = () => {
-    const dataToExport = filteredErreurs.map(err => {
-      const row: any = { 'Dossier (EPS)': err.dossierReference }; 
-      if (selectedCols.includes('dateDetection')) row['Date Détection'] = new Date(err.dateDetection).toLocaleDateString();
-      if (selectedCols.includes('technicienNomComplet')) row['Technicien'] = err.technicienNomComplet;
-      if (selectedCols.includes('categorie')) row['Catégorie'] = err.categorie || 'N/A';
-      if (selectedCols.includes('regleDescription')) row['Sous Catégorie'] = err.regleDescription;
-      if (selectedCols.includes('impactEstime')) row['Impact (€)'] = -Math.abs(err.impactEstime);
-      if (selectedCols.includes('statut')) row['Statut'] = err.statut;
-      row['Décision (CONTESTER / VALIDER)'] = '';
-      row['Analyse (Votre réponse)'] = '';
-      row['Preuve Photo (Mettre X)'] = ''; 
-      return row;
+  useEffect(() => {
+    fetchErreurs();
+  }, [fetchErreurs]);
+
+  const filtered = useMemo(() => {
+    const terms = search.toLowerCase().split(/[\s,]+/).filter(Boolean);
+    return erreurs.filter((row) => {
+      if (terms.length > 0 && !terms.some((term) => row.dossierReference?.toLowerCase().includes(term))) return false;
+      if (statusFilter === 'ALL') return true;
+      if (statusFilter === 'A_TRAITER') return isOpen(row);
+      if (statusFilter === 'VALIDE') return row.statut === 'CONFIRME';
+      return row.statut === statusFilter;
     });
+  }, [erreurs, search, statusFilter]);
 
-    const ws = XLSX.utils.json_to_sheet(dataToExport);
-    const wb = XLSX.utils.book_new();
-    XLSX.utils.book_append_sheet(wb, ws, "Contestations");
-    XLSX.writeFile(wb, `Export_Erreurs_${month === 0 ? 'ALL' : month}_${year === 0 ? 'ALL' : year}.xlsx`);
-    setIsExportModalOpen(false);
-  };
+  const { page, setPage, pageSize, setPageSize, pageItems, totalItems } = usePagedList(filtered, 10, `${month}|${year}|${statusFilter}|${search}`);
 
-  const handleImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    const reader = new FileReader();
-    reader.onload = (evt) => {
-      const bstr = evt.target?.result;
-      const wb = XLSX.read(bstr, { type: 'binary' });
-      const ws = wb.Sheets[wb.SheetNames[0]];
-      const data = XLSX.utils.sheet_to_json(ws);
-
-      const cQueue: WizardItem[] = [];
-      const vQueue: number[] = [];
-
-      data.forEach((row: any) => {
-        const epsKey = Object.keys(row).find(k => k.toLowerCase().includes('dossier') || k.toLowerCase().includes('eps'));
-        const decisionKey = Object.keys(row).find(k => k.toLowerCase().includes('décision') || k.toLowerCase().includes('decision') || k.toLowerCase().includes('action') || k.toLowerCase().includes('statut'));
-        const analyseKey = Object.keys(row).find(k => k.toLowerCase().includes('analyse') || k.toLowerCase().includes('commentaire') || k.toLowerCase().includes('réponse'));
-        const photoKey = Object.keys(row).find(k => k.toLowerCase().includes('preuve') || k.toLowerCase().includes('photo'));
-
-        if (epsKey) {
-          const eps = row[epsKey];
-          const decisionStr = decisionKey ? String(row[decisionKey]).toLowerCase() : '';
-          const analyseStr = analyseKey ? String(row[analyseKey]).toLowerCase() : '';
-          
-          let intent = 'UNKNOWN';
-          if (/(conteste|contester|ko|non|faux|refus|injustifi|rejet|erreur)/i.test(decisionStr)) intent = 'CONTEST';
-          else if (/(valide|valider|ok|oui|vrai|accepte|justifi|confirm)/i.test(decisionStr)) intent = 'VALIDATE';
-          else if (/(conteste|contester|ko|non|faux|refus|injustifi|rejet|erreur)/i.test(analyseStr)) intent = 'CONTEST';
-          else if (/(valide|valider|ok|oui|vrai|accepte|justifi|confirm)/i.test(analyseStr)) intent = 'VALIDATE';
-
-          if (intent !== 'UNKNOWN') {
-            const matchedErreur = erreurs.find(e => e.dossierReference === eps);
-            if (matchedErreur && (matchedErreur.statut === 'NOUVEAU' || matchedErreur.statut === 'A_ANALYSER')) {
-              if (intent === 'VALIDATE') {
-                vQueue.push(matchedErreur.id);
-              } else if (intent === 'CONTEST') {
-                const photoVal = photoKey ? String(row[photoKey]).trim().toLowerCase() : '';
-                const needsPhoto = photoVal === 'x' || photoVal === 'oui' || photoVal === '1' || photoVal === 'true' || photoVal === 'vrai';
-                cQueue.push({
-                  erreurId: matchedErreur.id,
-                  eps: matchedErreur.dossierReference,
-                  categorie: matchedErreur.categorie || 'N/A',
-                  impact: Math.abs(matchedErreur.impactEstime),
-                  analyse: analyseStr || 'Contestation par lot',
-                  needsPhoto: needsPhoto,
-                  photoFile: null
-                });
-              }
-            }
-          }
-        }
-      });
-
-      if (cQueue.length > 0 || vQueue.length > 0) {
-        setWizardQueue(cQueue);
-        setValidateQueue(vQueue);
-        const firstPhotoIdx = cQueue.findIndex(q => q.needsPhoto);
-        if (firstPhotoIdx !== -1) {
-          setCurrentWizardIndex(firstPhotoIdx);
-          resetDropzone();
-          setIsWizardOpen(true);
-        } else {
-          submitBatch(cQueue, vQueue);
-        }
-      } else {
-        alert("Aucune action valide (Contester/Valider) trouvée dans le fichier, ou les dossiers sont déjà traités.");
-      }
+  const stats = useMemo(() => {
+    const now = Date.now();
+    const open = filtered.filter(isOpen);
+    return {
+      impact: filtered.reduce((sum, e) => sum + Math.abs(e.impactEstime || 0), 0),
+      open: open.length,
+      urgent: open.filter((e) => {
+        const left = new Date(e.echeanceContestation).getTime() - now;
+        return left > 0 && left < 2 * DAY;
+      }).length,
     };
-    reader.readAsBinaryString(file);
-    if (fileInputRef.current) fileInputRef.current.value = '';
-  };
+  }, [filtered]);
 
-  const resetDropzone = () => { setCurrentPhotoFile(null); setPreviewUrl(null); };
-
-  const handleFileSelect = (file: File) => {
-    if (file && file.type.startsWith('image/')) {
-      setCurrentPhotoFile(file);
-      setPreviewUrl(URL.createObjectURL(file));
-    } else {
-      alert("Veuillez sélectionner une image valide (JPG, PNG).");
-    }
-  };
-
-  const handleDrop = (e: React.DragEvent) => {
-    e.preventDefault();
-    setIsDragging(false);
-    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
-      handleFileSelect(e.dataTransfer.files[0]);
-    }
-  };
-
-  const handleWizardNext = () => {
-    const updatedQueue = [...wizardQueue];
-    updatedQueue[currentWizardIndex].photoFile = currentPhotoFile;
-    setWizardQueue(updatedQueue);
-
-    const nextIdx = updatedQueue.findIndex((q, idx) => idx > currentWizardIndex && q.needsPhoto);
-    
-    if (nextIdx !== -1) {
-      setCurrentWizardIndex(nextIdx);
-      resetDropzone();
-    } else {
-      setIsWizardOpen(false);
-      submitBatch(updatedQueue, validateQueue);
-    }
-  };
-
-  const submitBatch = async (contestQ: WizardItem[], validateQ: number[]) => {
-    setBatchLoading(true);
-    let successContest = 0, failedContest = 0;
-    let successValidate = 0, failedValidate = 0;
-
-    for (const id of validateQ) {
+  const submitBatch = async (contest: ContestQueueItem[], validate: number[]) => {
+    const total = contest.length + validate.length;
+    let done = 0;
+    let failed = 0;
+    setProgress({ done, total });
+    for (const id of validate) {
       try {
         await validerErreur(id);
-        successValidate++;
-      } catch (err) { failedValidate++; }
+      } catch {
+        failed++;
+      }
+      setProgress({ done: ++done, total });
     }
-
-    for (const item of contestQ) {
+    for (const item of contest) {
       try {
-        await deposerContestation(item.erreurId, "AUTRE", item.analyse, item.photoFile);
-        successContest++;
-      } catch (err) { failedContest++; }
+        await deposerContestation(item.erreurId, 'AUTRE', item.analyse, item.photoFile);
+      } catch {
+        failed++;
+      }
+      setProgress({ done: ++done, total });
     }
-
-    setBatchLoading(false);
-    alert(`Traitement terminé !\n\n✅ Contestations : ${successContest} soumises (${failedContest} échecs)\n✅ Validations : ${successValidate} confirmées (${failedValidate} échecs)`);
-    fetchErreurs(); 
+    setProgress(null);
+    if (failed === 0) toast.success('Traitement terminé', `${contest.length} contestation(s) et ${validate.length} validation(s) enregistrées.`);
+    else toast.error('Traitement partiel', `${total - failed} opération(s) réussie(s), ${failed} en échec.`);
+    fetchErreurs();
   };
 
-  const totalErreurs = filteredErreurs.length;
-  const impactGlobal = filteredErreurs.reduce((acc, err) => acc + Math.abs(err.impactEstime || 0), 0);
-  const contestables = filteredErreurs.filter(e => e.statut === 'NOUVEAU' || e.statut === 'A_ANALYSER').length;
+  const handleImport = async (file: File) => {
+    const parsed = await parseDecisionsFile(file, erreurs).catch(() => null);
+    if (!parsed) {
+      toast.error('Fichier illisible', "Utilisez le fichier généré par « Exporter l'analyse ».");
+      return;
+    }
+    const { contestQueue, validateQueue } = parsed;
+    if (contestQueue.length === 0 && validateQueue.length === 0) {
+      toast.info('Aucune action trouvée', 'Indiquez CONTESTER ou VALIDER pour des dossiers encore ouverts.');
+      return;
+    }
+    if (contestQueue.some((item) => item.needsPhoto)) setBatch({ contest: contestQueue, validate: validateQueue });
+    else submitBatch(contestQueue, validateQueue);
+  };
 
-  const totalPages = Math.ceil(totalErreurs / ITEMS_PER_PAGE);
-  const paginatedErreurs = useMemo(() => {
-    const start = (currentPage - 1) * ITEMS_PER_PAGE;
-    return filteredErreurs.slice(start, start + ITEMS_PER_PAGE);
-  }, [filteredErreurs, currentPage]);
-
-  const IconAlert = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>;
-  const IconMoney = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>;
-  const IconClock = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>;
-
-  const monthOptions = [{ value: 0, label: 'Tous les mois' }, ...[1,2,3,4,5,6,7,8,9,10,11,12].map(m => ({ value: m, label: `Mois ${m}` }))];
-  const yearOptions = [{ value: 0, label: 'Toutes les années' }, ...[2024, 2025, 2026, 2027].map(y => ({ value: y, label: y.toString() }))];
-  const statusOptions = [
-    { value: 'ALL', label: 'Tous les statuts' },
-    { value: 'A_TRAITER', label: 'À Traiter (Nouveau)' },
-    { value: 'CONTESTE', label: 'En cours d\'arbitrage' },
-    { value: 'VALIDE', label: 'Validé par vos soins' },
-    { value: 'ACCEPTE', label: 'Contestation Acceptée' },
-    { value: 'REFUSE', label: 'Contestation Refusée' }
-  ];
-
-  if (loading) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#706757' }}>Chargement sécurisé...</div></div>;
+  const proofItems = batch?.contest.filter((item) => item.needsPhoto) ?? [];
 
   return (
-    <div className={styles.pageWrapper}>
-      <div className={styles.bgBlob1}></div>
-      <div className={styles.bgBlob2}></div>
+    <PageFrame>
+      <BlockingOverlay open={progress !== null} title="Traitement par lot" message="Contestations et validations sont transmises une à une." progress={progress ?? undefined} />
 
-      {batchLoading && (
-        <div className={styles.loadingOverlay}>
-          <div className={styles.spinner}></div>
-          <h2>Traitement par lot en cours</h2>
-          <p>Le système injecte vos contestations et valide vos dossiers. Veuillez patienter...</p>
+      <PageHeader eyebrow="Portail qualité" title="Registre des erreurs" subtitle="Consultez, validez ou contestez les écarts détectés sur vos interventions.">
+        <div className={styles.headerActions}>
+          <LuxeButton variant="outline" icon="download" onClick={() => setExportOpen(true)} disabled={filtered.length === 0}>
+            Exporter l&apos;analyse
+          </LuxeButton>
+          <LuxeButton variant="onyx" icon="upload" onClick={() => fileInputRef.current?.click()}>
+            Importer mes réponses
+          </LuxeButton>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept=".xlsx,.xls"
+            hidden
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (file) handleImport(file);
+              e.target.value = '';
+            }}
+          />
         </div>
-      )}
+      </PageHeader>
 
-      <div className={styles.container}>
-        <header className={styles.header}>
-          <div>
-            <div className={styles.partnerBadge}>PORTAIL QUALITÉ</div>
-            <h1>Registre des Erreurs</h1>
-            <p>Consultez et contestez les écarts détectés sur vos interventions.</p>
-            
-            <div className={styles.actionHeaderGroup} style={{ marginTop: '20px' }}>
-              <button className={styles.btnExport} onClick={() => setIsExportModalOpen(true)}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                Générer Excel d'Analyse
-              </button>
-              <button className={styles.btnImport} onClick={() => fileInputRef.current?.click()}>
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                Importer les Contestations
-              </button>
-              <input type="file" accept=".xlsx,.xls" ref={fileInputRef} style={{ display: 'none' }} onChange={handleImport} />
-            </div>
-          </div>
-        </header>
-
-        <div className={styles.tableControls}>
-          <div className={styles.searchBox}>
-            <svg className={styles.searchIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-            <input 
-              type="text" 
-              className={styles.searchInput} 
-              placeholder="Rechercher EPS (ex: EPS-001, EPS-002...)" 
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-
-          <div className={styles.filtersWrapper}>
-            <div className={styles.filterLabel}>Filtres</div>
-            <GoldSelect value={statusFilter} options={statusOptions} onChange={setStatusFilter} width="200px" />
-            <GoldSelect value={month} options={monthOptions} onChange={setMonth} width="140px" />
-            <GoldSelect value={year} options={yearOptions} onChange={setYear} width="140px" />
-          </div>
-        </div>
-
-        <div className={styles.kpiGrid}>
-          <TiltHoverCard delayIndex={1}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
-                <h3 className={styles.kpiTitle}>Total Erreurs (Filtre)</h3>
-              </div>
-              <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-
-          <TiltHoverCard delayIndex={2}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>{IconMoney}</div>
-                <h3 className={styles.kpiTitle}>Impact Financier</h3>
-              </div>
-              <p className={`${styles.kpiValue} ${styles.valueRed}`}>{formatPenalty(impactGlobal)}</p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-
-          <TiltHoverCard delayIndex={3}><LuxeSurfaceCard>
-            <div className={styles.kpiCard}>
-              <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#fffbeb', color: '#f59e0b' }}>{IconClock}</div>
-                <h3 className={styles.kpiTitle}>À Traiter (Urgent)</h3>
-              </div>
-              <p className={styles.kpiValue} style={{ color: '#f59e0b' }}>{contestables}</p>
-            </div>
-          </LuxeSurfaceCard></TiltHoverCard>
-        </div>
-
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
-            <thead>
-              <tr>
-                <th>Dossier</th><th>Date</th><th>Technicien</th><th>Erreur</th><th>Impact</th><th>Échéance</th><th>Statut</th><th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {paginatedErreurs.map((erreur, index) => {
-                const isExpired = new Date() > new Date(erreur.echeanceContestation);
-                return (
-                  <tr key={`${erreur.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
-                    <td><span className={styles.reference}>{erreur.dossierReference}</span></td>
-                    <td style={{ fontWeight: '800', color: '#706757' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
-                    <td style={{ fontWeight: '800' }}>{erreur.technicienNomComplet}</td>
-                    <td style={{ color: '#554d40', fontWeight: '600' }}>{erreur.regleDescription}</td>
-                    <td className={styles.impact}>{formatPenalty(erreur.impactEstime)}</td>
-                    <td style={{ fontWeight: '700', color: isExpired ? '#ef4444' : '#10b981' }}>
-                      {new Date(erreur.echeanceContestation).toLocaleDateString()}
-                    </td>
-                    <td>
-                      <span className={`${styles.badge} ${styles[erreur.statut.toLowerCase()] || styles.badge_default}`}>
-                        {erreur.statut.replace('_', ' ')}
-                      </span>
-                    </td>
-                    <td>
-                      <Link href={`/erreurs/${erreur.id}`} className={styles.actionBtn}>Détails</Link>
-                    </td>
-                  </tr>
-                );
-              })}
-              {paginatedErreurs.length === 0 && <tr><td colSpan={8} className={styles.empty}>Aucune anomalie détectée pour le moment.</td></tr>}
-            </tbody>
-          </table>
-        </div>
-
-        {totalPages > 1 && (
-          <div className={styles.paginationWrapper}>
-            <span className={styles.pageInfo}>Affichage {((currentPage - 1) * ITEMS_PER_PAGE) + 1} à {Math.min(currentPage * ITEMS_PER_PAGE, totalErreurs)} sur {totalErreurs}</span>
-            <div className={styles.pageControls}>
-              <button className={styles.pageBtn} disabled={currentPage === 1} onClick={() => setCurrentPage(p => p - 1)}>&lt;</button>
-              {Array.from({ length: totalPages }).map((_, i) => {
-                const page = i + 1;
-                if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) {
-                  return <button key={page} className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`} onClick={() => setCurrentPage(page)}>{page}</button>;
-                }
-                if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
-                return null;
-              })}
-              <button className={styles.pageBtn} disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>&gt;</button>
-            </div>
-          </div>
-        )}
-
-        {/* 🚀 MODAL EXPORT EXCEL */}
-        {isExportModalOpen && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modalContent}>
-              <div className={styles.modalHeader}>
-                <h2>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-                  Configuration de l'Export
-                </h2>
-                <p style={{ color: '#706757', fontSize: '14px', marginTop: '10px' }}>
-                  Le fichier contiendra obligatoirement la colonne <strong>Dossier (EPS)</strong>, ainsi que les colonnes <strong>Décision</strong>, <strong>Analyse</strong> et <strong>Preuve Photo (Mettre X)</strong> pour vos réponses.
-                </p>
-              </div>
-              
-              <div className={styles.checkboxGrid}>
-                {EXPORT_COLUMNS.map(col => (
-                  <label key={col.id} className={styles.checkboxLabel}>
-                    <input 
-                      type="checkbox" 
-                      checked={selectedCols.includes(col.id)}
-                      onChange={(e) => {
-                        if (e.target.checked) setSelectedCols([...selectedCols, col.id]);
-                        else setSelectedCols(selectedCols.filter(id => id !== col.id));
-                      }}
-                    />
-                    {col.label}
-                  </label>
-                ))}
-              </div>
-
-              <div className={styles.modalActions}>
-                <button className={styles.btnCancel} onClick={() => setIsExportModalOpen(false)}>Annuler</button>
-                <button className={styles.btnSave} onClick={handleExport}>Générer le fichier Excel</button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* 🚀 WIZARD MODAL (DRAG AND DROP) */}
-        {isWizardOpen && wizardQueue[currentWizardIndex] && (
-          <div className={styles.modalOverlay}>
-            <div className={styles.modalContent}>
-              <div className={styles.modalHeader}>
-                <h2>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8862b" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
-                  Preuve Photographique Requise
-                </h2>
-                <p style={{ color: '#706757', fontSize: '13px', marginTop: '5px' }}>
-                  Vous avez mis "X" dans la colonne Preuve Photo pour ce dossier.
-                </p>
-              </div>
-
-              <div className={styles.wizardInfo}>
-                <p>Dossier EPS : <span>{wizardQueue[currentWizardIndex].eps}</span></p>
-                <p>Catégorie : <span style={{ color: '#1f1a14' }}>{wizardQueue[currentWizardIndex].categorie}</span></p>
-                <p>Impact : <span style={{ color: '#ef4444' }}>{formatPenalty(wizardQueue[currentWizardIndex].impact)}</span></p>
-              </div>
-
-              <div className={styles.formGroup}>
-                <label>Importer la preuve (Image) *</label>
-                
-                {previewUrl ? (
-                  <div className={styles.previewContainer}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={previewUrl} alt="Preview" className={styles.previewImage} />
-                    <button className={styles.removeBtn} onClick={resetDropzone} title="Supprimer l'image">✕</button>
-                  </div>
-                ) : (
-                  <div 
-                    className={`${styles.dropzone} ${isDragging ? styles.active : ''}`}
-                    onDragOver={(e) => { e.preventDefault(); setIsDragging(true); }}
-                    onDragLeave={() => setIsDragging(false)}
-                    onDrop={handleDrop}
-                    onClick={() => dropzoneInputRef.current?.click()}
-                  >
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a39a8a" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-                    <p>Glissez-déposez votre image ici</p>
-                    <span>ou cliquez pour parcourir vos fichiers</span>
-                    <input 
-                      type="file" 
-                      accept="image/png, image/jpeg, image/jpg" 
-                      ref={dropzoneInputRef} 
-                      style={{ display: 'none' }} 
-                      onChange={(e) => {
-                        if (e.target.files && e.target.files.length > 0) {
-                          handleFileSelect(e.target.files[0]);
-                        }
-                      }}
-                    />
-                  </div>
-                )}
-              </div>
-
-              <div className={styles.modalActions}>
-                <button className={styles.btnNext} onClick={handleWizardNext} disabled={!currentPhotoFile}>
-                  {wizardQueue.findIndex((q, idx) => idx > currentWizardIndex && q.needsPhoto) !== -1 
-                    ? "Suivant" 
-                    : "Terminer et Soumettre"}
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
-
+      <div className={styles.kpiGrid}>
+        <TiltHoverCard delayIndex={1}>
+          <OnyxSpotlightCard label="Impact financier" value={formatPenalty(stats.impact)} caption={`${filtered.length} erreur(s) dans la sélection`} icon={<LuxeIcon name="money" />} />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={2}>
+          <KpiStatCard label="À traiter" value={String(stats.open)} icon={<LuxeIcon name="clock" />} tone="amber" footnote="À valider ou contester" />
+        </TiltHoverCard>
+        <TiltHoverCard delayIndex={3}>
+          <KpiStatCard
+            label="Échéance < 48 h"
+            value={String(stats.urgent)}
+            icon={<LuxeIcon name="alert" />}
+            tone={stats.urgent > 0 ? 'ruby' : 'emerald'}
+            chip={stats.urgent > 0 ? 'Urgent' : undefined}
+            footnote="Délai de contestation bientôt écoulé"
+          />
+        </TiltHoverCard>
       </div>
-    </div>
+
+      <LuxeTableShell
+        loading={loading}
+        isEmpty={filtered.length === 0}
+        emptyIcon="checkShield"
+        emptyTitle="Aucune erreur"
+        emptyHint="Aucune anomalie ne correspond à ces filtres."
+        toolbar={
+          <>
+            <SearchField value={search} onChange={setSearch} label="Rechercher un dossier" placeholder="EPS-001, EPS-002…" width="300px" />
+            <FilterCluster>
+              <GoldSelect value={statusFilter} options={STATUS_OPTIONS} onChange={setStatusFilter} width="200px" label="Statut" />
+              <GoldSelect value={month} options={MONTH_OPTIONS_WITH_ALL} onChange={setMonth} width="150px" label="Mois" />
+              <GoldSelect value={year} options={YEAR_OPTIONS_WITH_ALL} onChange={setYear} width="150px" label="Année" />
+            </FilterCluster>
+          </>
+        }
+        footer={
+          <PaginationBar page={page} pageSize={pageSize} totalItems={totalItems} onPageChange={setPage} pageSizeOptions={[10, 25, 50]} onPageSizeChange={setPageSize} />
+        }
+      >
+        <table className={tableStyles.luxeTable}>
+          <thead>
+            <tr>
+              <th>Dossier</th>
+              <th>Détection</th>
+              <th>Technicien</th>
+              <th>Erreur</th>
+              <th>Impact</th>
+              <th>Échéance</th>
+              <th>Statut</th>
+              <th className={tableStyles.alignRight}>Fiche</th>
+            </tr>
+          </thead>
+          <tbody>
+            {pageItems.map((erreur) => {
+              const expired = Date.now() > new Date(erreur.echeanceContestation).getTime();
+              return (
+                <tr key={erreur.id}>
+                  <td><span className={tableStyles.cellReference}>{erreur.dossierReference}</span></td>
+                  <td className={tableStyles.cellMuted}>{formatDate(erreur.dateDetection)}</td>
+                  <td className={tableStyles.cellStrong}>{erreur.technicienNomComplet}</td>
+                  <td className={`${tableStyles.cellMuted} ${tableStyles.cellClamp}`} title={erreur.regleDescription}>{erreur.regleDescription}</td>
+                  <td className={tableStyles.cellAmount}>{formatPenalty(erreur.impactEstime)}</td>
+                  <td>
+                    <span className={`${styles.deadline} ${expired ? styles.deadlineExpired : ''}`}>
+                      <LuxeIcon name={expired ? 'lock' : 'clock'} size={13} />
+                      {formatDate(erreur.echeanceContestation)}
+                    </span>
+                  </td>
+                  <td><StatusPill status={erreur.statut} /></td>
+                  <td>
+                    <div className={tableStyles.actionGroup}>
+                      <LuxeButton size="sm" variant="quiet" iconRight="arrowRight" href={`/erreurs/${erreur.id}`}>
+                        Ouvrir
+                      </LuxeButton>
+                    </div>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </LuxeTableShell>
+
+      <ExportColumnsDialog
+        open={exportOpen}
+        rowCount={filtered.length}
+        onClose={() => setExportOpen(false)}
+        onExport={(columns) => {
+          exportErreurs(filtered, columns, month, year);
+          setExportOpen(false);
+        }}
+      />
+
+      <ProofWizardDialog
+        open={batch !== null}
+        items={proofItems}
+        onCancel={() => setBatch(null)}
+        onComplete={(photos) => {
+          if (!batch) return;
+          const contest = batch.contest.map((item) => ({ ...item, photoFile: photos.get(item.erreurId) ?? null }));
+          const validate = batch.validate;
+          setBatch(null);
+          submitBatch(contest, validate);
+        }}
+      />
+    </PageFrame>
   );
 }

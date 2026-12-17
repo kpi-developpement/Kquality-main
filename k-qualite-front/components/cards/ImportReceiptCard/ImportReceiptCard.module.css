@@ -1,0 +1,105 @@
+.importReceiptCard {
+  position: relative;
+  padding: 24px 28px 30px;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background: #fffdf8;
+  box-shadow: var(--shadow-lift), inset 0 0 0 1px rgba(31, 157, 116, 0.22);
+  animation: receiptPrint var(--dur-slow) var(--ease-spring) both;
+}
+
+/* Bord dentelé façon ticket */
+.importReceiptCard::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -10px;
+  height: 10px;
+  background: radial-gradient(circle at 10px 0, #fffdf8 9px, transparent 10px) repeat-x;
+  background-size: 20px 10px;
+}
+
+.receiptHeader {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.receiptSeal {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #ffffff;
+  background: radial-gradient(circle at 30% 25%, #5fd0a8, var(--emerald-500));
+  box-shadow: 0 0 0 4px var(--emerald-50);
+}
+
+.receiptEyebrow {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--emerald-500);
+}
+
+.receiptTitle:not(#kq) {
+  margin: 2px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.receiptSubtitle { margin: 4px 0 0; font-size: 12.5px; color: var(--ink-500); }
+
+.receiptClose {
+  margin-left: auto;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: 50%;
+  color: var(--ink-400);
+  background: var(--ivory-100);
+  cursor: pointer;
+}
+
+.receiptLines {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 13.5px;
+  color: var(--ink-600);
+}
+
+.receiptLine {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.receiptLeader {
+  flex: 1;
+  border-bottom: 1px dotted var(--ink-300);
+}
+
+.receiptLine strong {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  color: var(--ink-900);
+}
+
+.receiptLine strong.emerald { color: var(--emerald-500); }
+.receiptLine strong.ruby { color: var(--ruby-500); }
+
+@keyframes receiptPrint {
+  from { opacity: 0; transform: translateY(-16px) scaleY(0.94); }
+}
+
+@media (prefers-reduced-motion: reduce) { .importReceiptCard { animation: none; } }

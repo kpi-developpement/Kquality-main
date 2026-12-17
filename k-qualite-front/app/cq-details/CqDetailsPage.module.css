@@ -1,0 +1,24 @@
+.sheetGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.toolbarTitle {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.totalChip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ruby-500);
+  background: var(--ruby-50);
+  box-shadow: inset 0 0 0 1px rgba(194, 65, 59, 0.2);
+}

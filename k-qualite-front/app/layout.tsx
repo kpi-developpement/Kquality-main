@@ -6,6 +6,7 @@ import "./styles/hover-morph.css";
 import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
+import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
 import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
 import GoldOrbitSceneLoader from "@/components/backgrounds/GoldOrbitSceneLoader/GoldOrbitSceneLoader";
 import { uiFont, displayFont } from "./fonts";
@@ -28,12 +29,14 @@ export default function RootLayout({
         <GoldOrbitSceneLoader />
 
         <AuthProvider>
-          <div className="app-layout">
-            <Sidebar />
-            <main className="main-content">
-              {children}
-            </main>
-          </div>
+          <ToastProvider>
+            <div className="app-layout">
+              <Sidebar />
+              <main className="main-content">
+                {children}
+              </main>
+            </div>
+          </ToastProvider>
         </AuthProvider>
 
       </body>
