@@ -5,8 +5,7 @@ import "./styles/hover-morph.css";
 import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
-import MeshGlowBg from "@/components/backgrounds/MeshGlowBg/MeshGlowBg";
-import ConstellationFieldLoader from "@/components/backgrounds/ConstellationFieldLoader/ConstellationFieldLoader";
+import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
 import MorphCursorReticle from "@/components/animations/MorphCursorReticle/MorphCursorReticle";
 
 export const metadata: Metadata = {
@@ -22,9 +21,8 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
-        {/* Fond : CSS pur instantané + canvas interactif chargé en différé */}
-        <MeshGlowBg />
-        <ConstellationFieldLoader />
+        {/* Fond global blanc & bleu, animé uniquement en transform/opacity */}
+        <LuxeAuroraBg />
 
         <AuthProvider>
           <div className="app-layout">

@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { useState, useEffect, useRef } from 'react';
+import { useState } from 'react';
 import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
@@ -11,28 +11,6 @@ export default function Sidebar() {
   const { user, logoutUser, isAuthenticated } = useAuth();
   
   const [isExpanded, setIsExpanded] = useState(false);
-  const sidebarRef = useRef<HTMLElement>(null);
-
-  // 🚀 L'EFFET AURA INTERACTIVE (Mouse Tracking)
-  useEffect(() => {
-    const sidebar = sidebarRef.current;
-    if (!sidebar) return;
-
-    const handleMouseMove = (e: MouseEvent) => {
-      requestAnimationFrame(() => {
-        const rect = sidebar.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        
-        // Kan-injektiw les coordonnées dyal la souris direct f l'CSS
-        sidebar.style.setProperty('--mouse-x', `${x}px`);
-        sidebar.style.setProperty('--mouse-y', `${y}px`);
-      });
-    };
-
-    sidebar.addEventListener('mousemove', handleMouseMove);
-    return () => sidebar.removeEventListener('mousemove', handleMouseMove);
-  }, []);
 
   if (!isAuthenticated || pathname === '/login') return null;
 
@@ -56,12 +34,18 @@ export default function Sidebar() {
   );
 
   return (
-    <aside 
-      ref={sidebarRef}
+    <div className={styles.sidebarRail}>
+    <aside
       className={`${styles.sidebar} ${isExpanded ? styles.expanded : ''}`}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
+      onFocus={() => setIsExpanded(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setIsExpanded(false);
+      }}
     >
+      {/* Fond du panneau : s'élargit en scaleX (GPU) au lieu d'animer la largeur */}
+      <span className={styles.sidebarSurface} aria-hidden="true" />
       <div className={styles.logoSection}>
         <div className={styles.logoBadge}>K</div>
         <div className={styles.logoTextWrapper}>
@@ -71,6 +55,7 @@ export default function Sidebar() {
       </div>
 
       <div className={styles.navLinks}>
+        <span className={styles.sectionLabel}>Navigation</span>
         {/* Menu PARTENAIRE */}
         {!user?.mustChangePassword && user?.role === 'PARTENAIRE' && (
           <>
@@ -119,5 +104,6 @@ export default function Sidebar() {
         </button>
       </div>
     </aside>
+    </div>
   );
 }
