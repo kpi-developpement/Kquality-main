@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 14:56 · 49 files · ~13,669 tokens_
+_llm_extractor v3.0 · 2026-12-17 15:06 · 49 files · ~13,641 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 88, css 37, tsx 36, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** java 88, css 36, tsx 35, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -51,7 +51,7 @@ Kquality-main/
       globals.css [omitted]
       page.module.css [omitted]
       template.tsx [omitted]
-    components/ (11 files omitted)
+    components/ (9 files omitted)
     context/ (1 files omitted)
     services/
       api.ts [sig]
@@ -179,7 +179,6 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
-import MorphCursorReticle from "@/components/animations/MorphCursorReticle/MorphCursorReticle";
 
 export const metadata: Metadata = {
   title: "K-Qualité | Portail Partenaires",
@@ -1501,4 +1500,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 128 files — see `[omitted]` in Structure
+- omitted (budget): 126 files — see `[omitted]` in Structure
