@@ -8,9 +8,9 @@ import InteractiveCard from '../vue-globale/components/InteractiveCard/Interacti
 import styles from './AdminCqData.module.css';
 
 const TABS_CONFIG = [
-  { id: "Audits tech", title: "Audits Tech", color: "#3b82f6", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg> },
+  { id: "Audits tech", title: "Audits Tech", color: "#b8862b", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg> },
   { id: "Check-voisinage", title: "Voisinage", color: "#f59e0b", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg> },
-  { id: "Expertises SAV", title: "Expertises SAV", color: "#8b5cf6", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg> },
+  { id: "Expertises SAV", title: "Expertises SAV", color: "#a67c2e", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg> },
   { id: "Taux de coupures", title: "Coupures", color: "#10b981", icon: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> }
 ];
 
@@ -169,7 +169,7 @@ export default function AdminCqDataPage() {
 
             <div className={styles.tableWrapper}>
               {loading ? (
-                <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Récupération des anomalies...</div>
+                <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Récupération des anomalies...</div>
               ) : (
                 <table className={styles.table}>
                   <thead>
@@ -186,11 +186,11 @@ export default function AdminCqDataPage() {
                       const montantToDisplay = Math.abs(visionMode === 'ADMIN' ? (row.montant || 0) : (row.mtSst || 0));
                       return (
                         <tr key={`${row.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.04}s` }}>
-                          <td className={styles.partenaireName}><span style={{ width:'10px', height:'10px', borderRadius:'50%', background:'#3b82f6', display:'inline-block', boxShadow: '0 0 8px rgba(59,130,246,0.5)' }}></span>{row.partenaireNom}</td>
-                          {activeTab === "Audits tech" && <><td style={{fontWeight:'900', color:'#334155'}}>{row.reference}</td><td>DPT {row.departement}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
-                          {activeTab === "Check-voisinage" && <><td style={{fontWeight:'900', color:'#334155'}}>{row.reference}</td><td>{row.valeurMetrique}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
-                          {activeTab === "Expertises SAV" && <><td style={{fontWeight:'900', color:'#334155'}}>{row.reference}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
-                          {activeTab === "Taux de coupures" && <><td style={{fontWeight:'900', color:'#334155'}}>{row.reference}</td><td>{row.valeurMetrique}</td><td>DPT {row.departement}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
+                          <td className={styles.partenaireName}><span style={{ width:'10px', height:'10px', borderRadius:'50%', background:'#b8862b', display:'inline-block', boxShadow: '0 0 8px rgba(184, 134, 43,0.5)' }}></span>{row.partenaireNom}</td>
+                          {activeTab === "Audits tech" && <><td style={{fontWeight:'900', color:'#423a2f'}}>{row.reference}</td><td>DPT {row.departement}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
+                          {activeTab === "Check-voisinage" && <><td style={{fontWeight:'900', color:'#423a2f'}}>{row.reference}</td><td>{row.valeurMetrique}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
+                          {activeTab === "Expertises SAV" && <><td style={{fontWeight:'900', color:'#423a2f'}}>{row.reference}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
+                          {activeTab === "Taux de coupures" && <><td style={{fontWeight:'900', color:'#423a2f'}}>{row.reference}</td><td>{row.valeurMetrique}</td><td>DPT {row.departement}</td><td><span className={styles.badgeSst}>{formatPenalty(montantToDisplay)}</span></td><td><span className={styles.kynBadge}>{row.kyn}</span></td></>}
                         </tr>
                       );
                     })}
@@ -214,7 +214,7 @@ export default function AdminCqDataPage() {
                     {Array.from({ length: totalPages }).map((_, i) => {
                       const page = i + 1;
                       if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) return <button key={page} className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`} onClick={() => setCurrentPage(page)}>{page}</button>;
-                      if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#94a3b8', padding: '0 5px' }}>...</span>;
+                      if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
                       return null;
                     })}
                     <button className={styles.pageBtn} disabled={currentPage === totalPages} onClick={() => setCurrentPage(prev => prev + 1)}>&gt;</button>

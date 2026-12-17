@@ -31,7 +31,7 @@ export default function DashboardPage() {
     }
   }, [user]);
 
-  if (loading || !data) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#64748b' }}>Chargement sécurisé du Dashboard...</div></div>;
+  if (loading || !data) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#706757' }}>Chargement sécurisé du Dashboard...</div></div>;
 
   const IconTarget = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>;
   const IconAlert = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>;
@@ -101,13 +101,13 @@ export default function DashboardPage() {
             <div className={styles.kpiCard}>
               <div>
                 <div className={styles.kpiHeader}>
-                  <div className={styles.kpiIcon} style={{ background: '#eff6ff', color: '#3b82f6' }}>{IconTarget}</div>
+                  <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconTarget}</div>
                   <h3 className={styles.kpiTitle}>CQ Prévisionnel</h3>
                 </div>
-                <p className={styles.kpiValue} style={{ color: '#3b82f6', marginTop: '15px' }}>{data.cqPrevisionnel}%</p>
+                <p className={styles.kpiValue} style={{ color: '#b8862b', marginTop: '15px' }}>{data.cqPrevisionnel}%</p>
                 <div className={styles.energyTrack}>
-                  <div className={styles.energyFill} style={{ width: `${Math.min(data.cqPrevisionnel, 100)}%`, backgroundColor: '#3b82f6', boxShadow: `0 0 15px rgba(59,130,246,0.6)` }}>
-                    <div className={styles.energySpark} style={{ color: '#3b82f6' }}></div>
+                  <div className={styles.energyFill} style={{ width: `${Math.min(data.cqPrevisionnel, 100)}%`, backgroundColor: '#b8862b', boxShadow: `0 0 15px rgba(184, 134, 43,0.6)` }}>
+                    <div className={styles.energySpark} style={{ color: '#b8862b' }}></div>
                   </div>
                 </div>
                 <span className={styles.badgeInfo}>Objectif: {data.objectifCq}% (Écart: {data.ecartCq})</span>

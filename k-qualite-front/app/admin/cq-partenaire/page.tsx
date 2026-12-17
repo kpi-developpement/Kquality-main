@@ -187,7 +187,7 @@ export default function AdminCqPartenairePage() {
           <InteractiveCard delayIndex={1}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#eff6ff', color: '#3b82f6' }}>{IconData}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconData}</div>
                 <h3 className={styles.kpiTitle}>Métriques Traitées</h3>
               </div>
               <p className={`${styles.kpiValue} ${styles.valueBlue}`}>{totalLignes.toLocaleString('fr-FR')}</p>
@@ -207,7 +207,7 @@ export default function AdminCqPartenairePage() {
           <InteractiveCard delayIndex={3}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#f8fafc', color: '#475569' }}>{IconTarget}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconTarget}</div>
                 <h3 className={styles.kpiTitle}>Entité Cible</h3>
               </div>
               <p className={styles.kpiValue} style={{ fontSize: selectedPartenaire === "ALL" ? '24px' : '32px' }}>
@@ -219,7 +219,7 @@ export default function AdminCqPartenairePage() {
 
         {/* 🚀 SCORECARD ARBORESCENTE */}
         {loading ? (
-          <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Agrégation mathématique en cours...</div>
+          <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Agrégation mathématique en cours...</div>
         ) : (
           <>
             {/* 🔴 TABLEAU RACC */}
@@ -257,15 +257,15 @@ export default function AdminCqPartenairePage() {
                             ) : (
                                <span className={styles.partenaireDot}></span>
                             )}
-                            <span style={{ color: row.partenaireNom.includes("GLOBALE") ? '#ef4444' : '#0f172a' }}>
+                            <span style={{ color: row.partenaireNom.includes("GLOBALE") ? '#ef4444' : '#1f1a14' }}>
                               {row.partenaireNom}
                             </span>
                           </td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
                           <td>
                             {row.isLocked 
                               ? <span title="Nécessite l'import du Fichier 2" style={{ filter: 'grayscale(1)', opacity: 0.6 }}>🔒</span> 
-                              : <span style={{ fontWeight: '900', color: '#0f172a' }}>{row.denum.toLocaleString()}</span>
+                              : <span style={{ fontWeight: '900', color: '#1f1a14' }}>{row.denum.toLocaleString()}</span>
                             }
                           </td>
                           <td>
@@ -327,12 +327,12 @@ export default function AdminCqPartenairePage() {
                             ) : (
                                <span className={styles.partenaireDot}></span>
                             )}
-                            <span style={{ color: row.partenaireNom.includes("GLOBALE") ? '#ef4444' : '#0f172a' }}>
+                            <span style={{ color: row.partenaireNom.includes("GLOBALE") ? '#ef4444' : '#1f1a14' }}>
                               {row.partenaireNom}
                             </span>
                           </td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.denum.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.denum.toLocaleString()}</td>
                           <td>
                             <div className={styles.gaugeContainer}>
                               <div className={styles.gaugeTrack}>

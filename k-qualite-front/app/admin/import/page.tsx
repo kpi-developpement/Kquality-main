@@ -162,7 +162,7 @@ export default function ImportErreursPage() {
             <div className={styles.spinner}></div>
             <h2>Opération en cours</h2>
             <p>{loadingMsg}</p>
-            <p style={{ fontSize: '12px', color: '#94a3b8', marginTop: '10px' }}>Le système Kyntus traite votre demande.</p>
+            <p style={{ fontSize: '12px', color: '#a39a8a', marginTop: '10px' }}>Le système Kyntus traite votre demande.</p>
           </div>
         )}
 
@@ -254,7 +254,7 @@ export default function ImportErreursPage() {
 
         {/* GROUP 1: GLOBAL */}
         <h2 className={styles.sectionTitle}>
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#3b82f6" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#b8862b" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
           Sources Principales & Agrégeurs
         </h2>
         <div className={styles.grid}>
@@ -298,7 +298,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
               </div>
-              <h3 style={{ color: '#3b82f6' }}>Indicateurs SAV</h3>
+              <h3 style={{ color: '#b8862b' }}>Indicateurs SAV</h3>
               <p>SATCLI, SECU, TNH SAV, CCR, PERF</p>
             </div>
           </InteractiveCard>
@@ -318,7 +318,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="9" y1="3" x2="9" y2="21"></line></svg>
               </div>
-              <h3 style={{ color: '#3b82f6' }}>Audits Techniques</h3>
+              <h3 style={{ color: '#b8862b' }}>Audits Techniques</h3>
               <p>Import isolé de la feuille Audits</p>
             </div>
           </InteractiveCard>
@@ -340,7 +340,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path></svg>
               </div>
-              <h3 style={{ color: '#8b5cf6' }}>Expertises SAV</h3>
+              <h3 style={{ color: '#a67c2e' }}>Expertises SAV</h3>
               <p>Import isolé de la feuille Expertises</p>
             </div>
           </InteractiveCard>
@@ -360,7 +360,7 @@ export default function ImportErreursPage() {
 
         {/* GROUP 3: RACC ISOLES */}
         <h2 className={styles.sectionTitle}>
-          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#8b5cf6" strokeWidth="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="#a67c2e" strokeWidth="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
           Indicateurs Isolés (RACC)
         </h2>
         <div className={styles.grid}>
@@ -371,7 +371,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="m9 12 2 2 4-4"></path></svg>
               </div>
-              <h3 style={{ color: '#8b5cf6' }}>SACLI (Positif)</h3>
+              <h3 style={{ color: '#a67c2e' }}>SACLI (Positif)</h3>
               <p>Valeurs de notes globales = 5</p>
             </div>
           </InteractiveCard>
@@ -393,7 +393,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
               </div>
-              <h3 style={{ color: '#ec4899' }}>Fraudes PTO</h3>
+              <h3 style={{ color: '#a67c2e' }}>Fraudes PTO</h3>
               <p>Calculs et détections des Incohérences PTO</p>
             </div>
           </InteractiveCard>
@@ -426,7 +426,7 @@ export default function ImportErreursPage() {
               <div className={styles.iconWrapper}>
                 <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" strokeWidth="2.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
               </div>
-              <h3 style={{ color: '#3b82f6' }}>Taux de Plainte</h3>
+              <h3 style={{ color: '#b8862b' }}>Taux de Plainte</h3>
               <p>Calculs Volumes Tickets Qualité</p>
             </div>
           </InteractiveCard>

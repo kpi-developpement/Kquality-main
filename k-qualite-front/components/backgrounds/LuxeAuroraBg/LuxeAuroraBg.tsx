@@ -2,7 +2,7 @@ import PointerParallaxDriver from '@/components/animations/PointerParallaxDriver
 import styles from './LuxeAuroraBg.module.css';
 
 /**
- * Fond global blanc & bleu (Server Component).
+ * Fond global blanc & or (Server Component).
  * Tout est animé en transform/opacity (GPU) ; seul PointerParallaxDriver
  * (client, ~1 KB) écrit la position de la souris dans deux variables CSS.
  */

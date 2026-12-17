@@ -30,7 +30,7 @@
   position: absolute;
   inset: -2px;
   border-radius: 26px;
-  background: conic-gradient(from 0deg, transparent 70%, #3b82f6 80%, #0ea5e9 90%, #8b5cf6 100%);
+  background: conic-gradient(from 0deg, transparent 70%, #b8862b 80%, #b8862b 90%, #a67c2e 100%);
   animation: spinBorder 3s linear infinite;
   opacity: 0;
   transition: opacity 0.4s ease;
@@ -51,7 +51,7 @@
 .cardWrapper:hover .cardInner::before { opacity: 1; }
 
 .cardWrapper:hover .cardInner {
-  box-shadow: 0 30px 60px -15px rgba(59, 130, 246, 0.25), inset 0 0 20px rgba(255, 255, 255, 1);
+  box-shadow: 0 30px 60px -15px rgba(184, 134, 43, 0.25), inset 0 0 20px rgba(255, 255, 255, 1);
   border-color: transparent;
 }
 

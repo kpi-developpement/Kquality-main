@@ -118,7 +118,7 @@ export default function UtilisateursPage() {
 
         <div className={styles.tableWrapper}>
           {loading ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Chargement des accès en cours...</div>
+            <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Chargement des accès en cours...</div>
           ) : (
             <table className={styles.table}>
               <thead>
@@ -134,9 +134,9 @@ export default function UtilisateursPage() {
               <tbody>
                 {paginatedUsers.map((u, index) => (
                   <tr key={`${u.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
-                    <td style={{ fontWeight: '900', color: '#0f172a' }}>{u.email}</td>
+                    <td style={{ fontWeight: '900', color: '#1f1a14' }}>{u.email}</td>
                     <td><span className={`${styles.roleBadge} ${styles['role' + u.role]}`}>{u.role.replace('_', ' ')}</span></td>
-                    <td style={{ fontWeight: '700', color: '#475569' }}>{u.partenaireNom || 'Non Affilié (Interne)'}</td>
+                    <td style={{ fontWeight: '700', color: '#554d40' }}>{u.partenaireNom || 'Non Affilié (Interne)'}</td>
                     <td>
                       {u.actif 
                         ? <span style={{color:'#10b981', fontWeight: '900', display: 'flex', alignItems: 'center', gap: '5px'}}><span style={{width:'8px',height:'8px',background:'#10b981',borderRadius:'50%',boxShadow:'0 0 8px #10b981'}}></span> Actif</span> 
@@ -158,7 +158,7 @@ export default function UtilisateursPage() {
                 ))}
                 {paginatedUsers.length === 0 && (
                   <tr>
-                    <td colSpan={6} style={{ textAlign: 'center', padding: '60px', color: '#94a3b8', fontStyle: 'italic', fontWeight: '800' }}>Aucun utilisateur configuré.</td>
+                    <td colSpan={6} style={{ textAlign: 'center', padding: '60px', color: '#a39a8a', fontStyle: 'italic', fontWeight: '800' }}>Aucun utilisateur configuré.</td>
                   </tr>
                 )}
               </tbody>
@@ -195,7 +195,7 @@ export default function UtilisateursPage() {
                   );
                 }
                 if (page === currentPage - 2 || page === currentPage + 2) {
-                  return <span key={page} style={{ color: '#94a3b8', padding: '0 5px' }}>...</span>;
+                  return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
                 }
                 return null;
               })}
@@ -225,7 +225,7 @@ export default function UtilisateursPage() {
                 </div>
                 
                 <div className={styles.formGroup}>
-                  <label>Clé de Sécurité {editingId && <span style={{textTransform:'none', fontWeight:'600', color:'#94a3b8'}}>(Laisser vide pour conserver l'actuelle)</span>}</label>
+                  <label>Clé de Sécurité {editingId && <span style={{textTransform:'none', fontWeight:'600', color:'#a39a8a'}}>(Laisser vide pour conserver l'actuelle)</span>}</label>
                   <input type="password" placeholder="••••••••" required={!editingId} value={formData.motDePasse} onChange={e => setFormData({...formData, motDePasse: e.target.value})} />
                 </div>
 

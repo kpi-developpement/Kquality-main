@@ -240,7 +240,7 @@ export default function AdminContestationsPage() {
 
         <div className={styles.tableWrapper}>
           {loading ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Chargement de l'espace d'arbitrage...</div>
+            <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Chargement de l'espace d'arbitrage...</div>
           ) : (
             <table className={styles.table}>
               <thead>
@@ -259,7 +259,7 @@ export default function AdminContestationsPage() {
                 {paginatedContestations.map((c, index) => (
                   <tr key={`${c.type}-${c.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
                     <td className={styles.bold}>
-                       <span style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#3b82f6', display:'inline-block', marginRight:'8px' }}></span>
+                       <span style={{ width:'8px', height:'8px', borderRadius:'50%', background:'#b8862b', display:'inline-block', marginRight:'8px' }}></span>
                        {c.partenaireNom}
                     </td>
                     <td>
@@ -317,7 +317,7 @@ export default function AdminContestationsPage() {
                 if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) {
                   return <button key={page} className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`} onClick={() => setCurrentPage(page)}>{page}</button>;
                 }
-                if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#94a3b8', padding: '0 5px' }}>...</span>;
+                if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
                 return null;
               })}
 

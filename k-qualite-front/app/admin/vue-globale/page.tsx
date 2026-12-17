@@ -257,7 +257,7 @@ export default function VueGlobalePage() {
             <StatCard title="Nombre de Contestations" value={contestationsCount.toString()} icon={IconAlert} colorBg="#fffbeb" colorIcon="#d97706" />
           </InteractiveCard>
           <InteractiveCard delayIndex={4}>
-            <StatCard title={`Penalty (Estimatif)`} value={`${totalCqPenalties.toLocaleString('fr-FR')} €`} icon={IconMoney} colorBg="#eff6ff" colorIcon="#3b82f6" />
+            <StatCard title={`Penalty (Estimatif)`} value={`${totalCqPenalties.toLocaleString('fr-FR')} €`} icon={IconMoney} colorBg="#fcf8ee" colorIcon="#b8862b" />
           </InteractiveCard>
         </div>
 
@@ -277,7 +277,7 @@ export default function VueGlobalePage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Chargement des données en temps réel...</div>
+          <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Chargement des données en temps réel...</div>
         ) : (
           <>
             {/* 🔴 TABLEAU RACC */}
@@ -309,8 +309,8 @@ export default function VueGlobalePage() {
                           {row.nivSpan > 0 && <td rowSpan={row.nivSpan} className={styles.groupCellNiv}>{row.niv}</td>}
                           {row.indSpan > 0 && <td rowSpan={row.indSpan} className={styles.groupCellInd}>{row.ind}</td>}
                           <td><span className={styles.zoneBadge}>{row.zone}</span></td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.denum.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.denum.toLocaleString()}</td>
                           <td>
                             <div className={styles.gaugeContainer}>
                               <div className={styles.gaugeTrack}>
@@ -365,8 +365,8 @@ export default function VueGlobalePage() {
                           {row.nivSpan > 0 && <td rowSpan={row.nivSpan} className={styles.groupCellNiv}>{row.niv}</td>}
                           {row.indSpan > 0 && <td rowSpan={row.indSpan} className={styles.groupCellInd}>{row.ind}</td>}
                           <td><span className={styles.zoneBadge}>{row.zone}</span></td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.denum.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.denum.toLocaleString()}</td>
                           <td>
                             <div className={styles.gaugeContainer}>
                               <div className={styles.gaugeTrack}>

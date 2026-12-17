@@ -9,8 +9,8 @@
   border: 1px solid rgba(255, 255, 255, 0.95);
   box-shadow:
     0 1px 0 rgba(255, 255, 255, 0.9) inset,
-    0 30px 70px -28px rgba(15, 45, 110, 0.35),
-    0 0 0 1px rgba(37, 99, 235, 0.06);
+    0 30px 70px -28px rgba(60, 45, 20, 0.35),
+    0 0 0 1px rgba(154, 111, 31, 0.06);
   animation: cardRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
@@ -22,7 +22,7 @@
   right: 28px;
   height: 2px;
   border-radius: 2px;
-  background: linear-gradient(90deg, transparent, #3b82f6, #60a5fa, transparent);
+  background: linear-gradient(90deg, transparent, #b8862b, #d4a548, transparent);
 }
 
 .formHeader { text-align: center; margin-bottom: 26px; }
@@ -35,14 +35,14 @@
   margin-bottom: 16px;
   border-radius: 16px;
   color: #ffffff;
-  background: linear-gradient(145deg, #2563eb, #1e40af);
-  box-shadow: 0 14px 30px -10px rgba(37, 99, 235, 0.6);
+  background: linear-gradient(145deg, #9a6f1f, #6b4c14);
+  box-shadow: 0 14px 30px -10px rgba(154, 111, 31, 0.6);
 }
 
 .formBadge svg { width: 22px; height: 22px; }
 
-.formTitle { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #0b1d4a; letter-spacing: -0.6px; }
-.formSubtitle { margin: 0; font-size: 14px; color: #64748b; }
+.formTitle { margin: 0 0 6px; font-size: 26px; font-weight: 800; color: #1f1a14; letter-spacing: -0.6px; }
+.formSubtitle { margin: 0; font-size: 14px; color: #706757; }
 
 .errorBanner {
   display: flex;
@@ -65,7 +65,7 @@
 
 .field { display: grid; gap: 8px; }
 
-.fieldLabel { font-size: 13px; font-weight: 700; color: #1e293b; }
+.fieldLabel { font-size: 13px; font-weight: 700; color: #2b251d; }
 
 .inputShell { position: relative; display: flex; align-items: center; }
 
@@ -74,7 +74,7 @@
   left: 14px;
   width: 18px;
   height: 18px;
-  color: #94a3b8;
+  color: #a39a8a;
   pointer-events: none;
   transition: color 0.2s ease;
 }
@@ -84,25 +84,25 @@
   height: 50px;
   padding: 0 46px 0 44px;
   border-radius: 14px;
-  border: 1px solid #dbe3f0;
-  background: #f8fafd;
+  border: 1px solid #ece3d0;
+  background: #fdfbf6;
   font-size: 15px;
-  color: #0f172a;
+  color: #1f1a14;
   outline: none;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
-.input::placeholder { color: #a3b1c6; }
+.input::placeholder { color: #b5aa95; }
 
-.input:hover { border-color: #bfd0ea; }
+.input:hover { border-color: #e6d3a8; }
 
 .input:focus {
   background: #ffffff;
-  border-color: #3b82f6;
-  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+  border-color: #b8862b;
+  box-shadow: 0 0 0 4px rgba(184, 134, 43, 0.14);
 }
 
-.inputShell:focus-within .inputIcon { color: #2563eb; }
+.inputShell:focus-within .inputIcon { color: #9a6f1f; }
 
 .revealToggle {
   position: absolute;
@@ -114,11 +114,11 @@
   border: 0;
   border-radius: 10px;
   background: transparent;
-  color: #94a3b8;
+  color: #a39a8a;
   cursor: pointer;
 }
 
-.revealToggle:hover { color: #2563eb; background: #eff6ff; }
+.revealToggle:hover { color: #9a6f1f; background: #fcf8ee; }
 .revealToggle svg { width: 18px; height: 18px; }
 
 .submitButton {
@@ -134,13 +134,13 @@
   font-weight: 700;
   color: #ffffff;
   cursor: pointer;
-  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #1e3a8a 100%);
-  box-shadow: 0 16px 32px -14px rgba(29, 78, 216, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: linear-gradient(135deg, #9a6f1f 0%, #7a5716 55%, #5a3f10 100%);
+  box-shadow: 0 16px 32px -14px rgba(122, 87, 22, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .submitButton svg { width: 18px; height: 18px; }
 
-.submitButton:hover { box-shadow: 0 22px 40px -14px rgba(29, 78, 216, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
+.submitButton:hover { box-shadow: 0 22px 40px -14px rgba(122, 87, 22, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.25); }
 
 .submitButton:disabled { cursor: progress; opacity: 0.85; }
 
@@ -153,7 +153,7 @@
   animation: spin 0.8s linear infinite;
 }
 
-.helpText { margin: 22px 0 0; text-align: center; font-size: 12.5px; color: #8492a6; }
+.helpText { margin: 22px 0 0; text-align: center; font-size: 12.5px; color: #958a78; }
 
 @keyframes cardRise { from { opacity: 0; transform: translateY(18px) scale(0.98); } }
 @keyframes spin { to { transform: rotate(360deg); } }

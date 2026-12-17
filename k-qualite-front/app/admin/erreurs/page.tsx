@@ -89,7 +89,7 @@ export default function AdminErreursPage() {
           <InteractiveCard delayIndex={1}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#eff6ff', color: '#3b82f6' }}>{IconAlert}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
                 <h3 className={styles.kpiTitle}>Total Erreurs Détectées</h3>
               </div>
               <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
@@ -109,7 +109,7 @@ export default function AdminErreursPage() {
           <InteractiveCard delayIndex={3}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#f8fafc', color: '#475569' }}>{IconUser}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconUser}</div>
                 <h3 className={styles.kpiTitle}>Filtre Actif</h3>
               </div>
               <p className={styles.kpiValue} style={{ fontSize: selectedPartenaire === "ALL" ? '24px' : '32px' }}>
@@ -121,7 +121,7 @@ export default function AdminErreursPage() {
 
         <div className={styles.tableWrapper}>
           {loading ? (
-            <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Récupération du registre des erreurs...</div>
+            <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Récupération du registre des erreurs...</div>
           ) : (
             <table className={styles.table}>
               <thead>
@@ -145,14 +145,14 @@ export default function AdminErreursPage() {
                       {erreur.partenaireNom}
                     </td>
                     <td className={styles.reference}>{erreur.dossierReference}</td>
-                    <td style={{ fontWeight: '800', color: '#64748b' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
+                    <td style={{ fontWeight: '800', color: '#706757' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
                     <td style={{ fontWeight: '800' }}>{erreur.technicienNomComplet}</td>
                     <td>
                       <span className={styles.categorieBadge}>
                         {erreur.categorie || 'Non Catégorisée'}
                       </span>
                     </td>
-                    <td style={{ color: '#475569', fontWeight: '700' }}>{erreur.regleDescription}</td>
+                    <td style={{ color: '#554d40', fontWeight: '700' }}>{erreur.regleDescription}</td>
                     <td className={styles.impact}>{formatPenalty(erreur.impactEstime)}</td>
                     <td>
                       <span className={`${styles.badge} ${styles[erreur.statut.toLowerCase()] || styles.badge_default}`}>
@@ -204,7 +204,7 @@ export default function AdminErreursPage() {
                   );
                 }
                 if (page === currentPage - 2 || page === currentPage + 2) {
-                  return <span key={page} style={{ color: '#94a3b8', padding: '0 5px' }}>...</span>;
+                  return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
                 }
                 return null;
               })}

@@ -1,47 +1,76 @@
 /* =====================================================================
- * HOVER MORPH — chaque élément interactif change de forme au survol.
- * On utilise les propriétés individuelles `translate`, `scale`, `rotate`
- * (composées par le GPU) : elles s'ajoutent au `transform` des CSS Modules
- * existants sans l'écraser.
- * `:not(#kq)` augmente la spécificité pour passer devant les modules.
+ * HOVER MORPH (blanc & or) — au survol, chaque élément change de design :
+ * sa silhouette (border-radius), son contour doré et sa lumière.
+ * - `translate` / `scale` / `rotate` individuels : s'ajoutent au transform
+ *   des CSS Modules sans l'écraser (GPU).
+ * - border-radius / outline / box-shadow : repeint local d'un seul élément,
+ *   uniquement au survol.
+ * `:not(#kq)` donne une spécificité supérieure aux CSS Modules.
  * ===================================================================== */
 
 :root {
+  --kq-gold-50: #fcf8ee;
+  --kq-gold-100: #f8eed3;
+  --kq-gold-300: #e6c47a;
+  --kq-gold-400: #d4a548;
+  --kq-gold-500: #b8862b;
+  --kq-gold-600: #9a6f1f;
+  --kq-gold-700: #7a5716;
+  --kq-accent: var(--kq-gold-500);
   --kq-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --kq-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --kq-morph-duration: 0.45s;
-  --kq-accent: #2563eb;
+  --kq-morph: 0.5s;
 }
 
-/* Anneau de focus clavier visible partout */
 :focus-visible {
-  outline: 2px solid var(--kq-accent);
+  outline: 2px solid var(--kq-gold-500);
   outline-offset: 3px;
 }
 
+/* ---------- Cartes : liseré doré permanent (outline ne touche pas aux bordures des modules) ---------- */
+:is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq) {
+  outline: 1px solid rgba(184, 134, 43, 0.12);
+  outline-offset: -1px;
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  /* ---------- Boutons : effet "gelée" qui déforme la silhouette ---------- */
+  /* ================= BOUTONS : deviennent une pilule cerclée d'or ================= */
   :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq) {
-    transition-property: translate, scale, rotate, transform, background-color, color, border-color, box-shadow, opacity, filter;
-    transition-duration: var(--kq-morph-duration);
+    outline: 1.5px solid transparent;
+    outline-offset: 0;
+    transition-property: border-radius, outline-color, outline-offset, box-shadow, translate, scale, background-color, color, border-color, opacity, transform;
+    transition-duration: var(--kq-morph);
     transition-timing-function: var(--kq-ease-spring);
   }
 
   :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):hover {
-    scale: 1.03;
-    animation: kqJellyMorph 0.6s var(--kq-ease-out);
+    border-radius: 999px;
+    outline-color: rgba(184, 134, 43, 0.55);
+    outline-offset: 4px;
+    translate: 0 -2px;
+    box-shadow: 0 14px 28px -14px rgba(122, 87, 22, 0.55);
   }
 
   :is(button, [role='button'], input[type='submit'], input[type='button']):not(:disabled):not(#kq):active {
-    scale: 0.93 0.97;
-    rotate: 0deg;
+    scale: 0.96;
+    outline-offset: 1px;
     transition-duration: 0.12s;
   }
 
-  /* ---------- Liens stylés (menu, cartes cliquables...) ---------- */
+  /* Icônes dans les boutons / liens */
+  :is(button, a, [role='button']) svg {
+    transition: rotate 0.5s var(--kq-ease-spring), scale 0.5s var(--kq-ease-spring);
+  }
+
+  :is(button, a, [role='button']):hover svg {
+    scale: 1.12;
+    rotate: -8deg;
+  }
+
+  /* ================= LIENS stylés ================= */
   a[class]:not(#kq) {
-    transition-property: translate, scale, rotate, transform, background-color, color, border-color, box-shadow, opacity;
-    transition-duration: var(--kq-morph-duration);
+    transition-property: translate, color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: var(--kq-morph);
     transition-timing-function: var(--kq-ease-spring);
   }
 
@@ -49,84 +78,115 @@
     translate: 3px 0;
   }
 
-  a[class]:not(#kq):active {
-    scale: 0.96;
-  }
-
-  /* ---------- Icônes : rotation + pop ---------- */
-  :is(button, a, [role='button']) svg {
-    transition: rotate 0.5s var(--kq-ease-spring), scale 0.5s var(--kq-ease-spring);
-  }
-
-  :is(button, a, [role='button']):hover svg {
-    scale: 1.12;
-  }
-
-  /* ---------- Champs de saisie ---------- */
-  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq) {
-    transition-property: translate, scale, background-color, border-color, box-shadow, color;
-    transition-duration: 0.35s;
+  /* ================= CARTES : coupe asymétrique + lueur dorée ================= */
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq) {
+    transition-property: border-radius, outline-color, box-shadow, translate, scale, transform, background-color, border-color, opacity;
+    transition-duration: 0.6s;
     transition-timing-function: var(--kq-ease-spring);
   }
 
-  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq):hover {
-    translate: 0 -2px;
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq):hover {
+    border-radius: 30px 8px 30px 8px;
+    outline-color: rgba(184, 134, 43, 0.5);
+    translate: 0 -6px;
+    box-shadow:
+      0 28px 56px -26px rgba(122, 87, 22, 0.45),
+      0 0 0 4px rgba(230, 196, 122, 0.18);
   }
 
-  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']), select, textarea):not(#kq):focus {
-    scale: 1.015;
-    translate: 0 -2px;
+  /* Éléments À L'INTÉRIEUR des cartes */
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='icon' i], [class*='Icon']):not(svg):not(#kq) {
+    transition: border-radius 0.6s var(--kq-ease-spring), rotate 0.6s var(--kq-ease-spring), scale 0.6s var(--kq-ease-spring), box-shadow 0.4s ease;
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is([class*='icon' i], [class*='Icon']):not(svg):not(#kq) {
+    border-radius: 50%;
+    rotate: -10deg;
+    scale: 1.1;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.9), 0 0 0 4.5px rgba(184, 134, 43, 0.45);
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is(h2, h3, h4, [class*='title' i], [class*='label' i]):not(#kq) {
+    transition: translate 0.5s var(--kq-ease-spring), letter-spacing 0.5s var(--kq-ease-out), color 0.3s ease;
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is(h2, h3, h4, [class*='title' i], [class*='label' i]):not(#kq) {
+    translate: 4px 0;
+    color: var(--kq-gold-700);
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='value' i], [class*='number' i], [class*='amount' i]):not(#kq) {
+    transition: scale 0.5s var(--kq-ease-spring);
+    transform-origin: 0 50%;
+  }
+
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is([class*='value' i], [class*='number' i], [class*='amount' i]):not(#kq) {
+    scale: 1.06;
+  }
+
+  /* ================= CHAMPS : deviennent une pilule dorée ================= */
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='file']), select):not(#kq) {
+    transition-property: border-radius, border-color, box-shadow, background-color, translate;
+    transition-duration: 0.45s;
+    transition-timing-function: var(--kq-ease-spring);
+  }
+
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='file']), select):not(#kq):hover {
+    border-color: var(--kq-gold-300);
+  }
+
+  :is(input:not([type='checkbox']):not([type='radio']):not([type='submit']):not([type='button']):not([type='file']), select):not(#kq):focus {
+    border-radius: 999px;
+    border-color: var(--kq-gold-500);
+    background-color: #ffffff;
+    box-shadow: 0 0 0 4px rgba(212, 165, 72, 0.18);
+  }
+
+  textarea:not(#kq):focus {
+    border-color: var(--kq-gold-500);
+    box-shadow: 0 0 0 4px rgba(212, 165, 72, 0.18);
   }
 
   :is(input[type='checkbox'], input[type='radio']):hover {
     scale: 1.15;
   }
 
-  /* ---------- Lignes de tableau : glissement + accent ---------- */
+  /* ================= LIGNES DE TABLEAU : bande dorée + teinte ivoire ================= */
   tbody tr:not(#kq) {
-    transition: translate 0.4s var(--kq-ease-spring), scale 0.4s var(--kq-ease-spring), background-color 0.25s ease;
+    transition: translate 0.45s var(--kq-ease-spring);
+  }
+
+  tbody tr > td {
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
   }
 
   tbody tr:not(#kq):hover {
     translate: 4px 0;
   }
 
+  tbody tr:hover > td {
+    background-color: rgba(248, 238, 211, 0.55);
+  }
+
   tbody tr:hover > td:first-child {
-    box-shadow: inset 3px 0 0 var(--kq-accent);
+    box-shadow: inset 3px 0 0 var(--kq-gold-500);
+    border-top-left-radius: 10px;
+    border-bottom-left-radius: 10px;
   }
 
-  /* ---------- Cartes : lévitation + légère torsion ----------
-   * Les noms CSS Modules (Turbopack) finissent par le nom local : `...__kpiCard`.
-   * On cible donc les classes qui SE TERMINENT par "Card" ou valent "card",
-   * pas les sous-parties (cardTitle, cardBody, cardWrapper...). */
-  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq) {
-    transition-property: translate, scale, rotate, transform, box-shadow, border-color, background-color, opacity;
-    transition-duration: 0.55s;
-    transition-timing-function: var(--kq-ease-spring);
+  tbody tr:hover > td:last-child {
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
   }
 
-  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):not(tr):not(#kq):hover {
-    translate: 0 -5px;
-    box-shadow:
-      0 24px 48px -22px rgba(30, 64, 175, 0.35),
-      0 0 0 1px rgba(37, 99, 235, 0.14);
+  /* ================= BADGES : la pilule devient une plaque ciselée ================= */
+  :is([class*='badge' i], [class*='pill' i], [class*='status' i]):not(div):not(#kq) {
+    transition: border-radius 0.45s var(--kq-ease-spring), scale 0.45s var(--kq-ease-spring), box-shadow 0.3s ease;
   }
 
-  /* ---------- Badges / pastilles ---------- */
-  :is([class*='badge' i], [class*='pill' i]):not(#kq) {
-    transition: scale 0.4s var(--kq-ease-spring), rotate 0.4s var(--kq-ease-spring);
-  }
-
-  :is([class*='badge' i], [class*='pill' i]):not(#kq):hover {
+  :is([class*='badge' i], [class*='pill' i], [class*='status' i]):not(div):not(#kq):hover {
+    border-radius: 4px;
     scale: 1.06;
+    box-shadow: 0 0 0 1.5px rgba(184, 134, 43, 0.45);
   }
-}
-
-/* La silhouette se déforme (squash & stretch) puis se stabilise */
-@keyframes kqJellyMorph {
-  0%   { scale: 1 1; }
-  30%  { scale: 1.06 0.95; }
-  55%  { scale: 0.99 1.04; }
-  80%  { scale: 1.035 1.01; }
-  100% { scale: 1.03; }
 }

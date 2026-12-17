@@ -36,7 +36,7 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
   useEffect(() => { fetchErreurDetails(); }, [user, urlId]);
   const handleSuccess = () => { fetchErreurDetails(); };
 
-  if (loading) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#64748b' }}>Analyse du dossier en cours...</div></div>;
+  if (loading) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#706757' }}>Analyse du dossier en cours...</div></div>;
   if (notFound || !erreur) return <div className={styles.pageWrapper}><div className={styles.container}><h1>Dossier introuvable ou accès refusé.</h1></div></div>;
 
   const isExpired = new Date() > new Date(erreur.echeanceContestation);
@@ -75,11 +75,11 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
         <div className={styles.detailsGrid}>
           <div className={styles.infoCard}>
             <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b8862b" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
               Métadonnées de l'Intervention
             </h3>
             <ul>
-              {user?.role === 'ADMIN' && <li><strong>Partenaire</strong> <span style={{color:'#2563eb'}}>{erreur.partenaireNom}</span></li>}
+              {user?.role === 'ADMIN' && <li><strong>Partenaire</strong> <span style={{color:'#9a6f1f'}}>{erreur.partenaireNom}</span></li>}
               <li><strong>Technicien Assigné</strong> {erreur.technicienNomComplet} ({erreur.technicienMatricule})</li>
               <li><strong>Catégorie Primaire</strong> {erreur.categorie || 'N/A'}</li>
               <li><strong>Date d'intervention</strong> {new Date(erreur.dossierDateIntervention).toLocaleDateString('fr-FR', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</li>
@@ -93,7 +93,7 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
           
           <div className={styles.infoCard}>
             <h3>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#a67c2e" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
               Preuve Photographique
             </h3>
             {erreur.preuveUrl ? (
@@ -110,7 +110,7 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
         {/* 🚀 TIMELINE DU CYCLE DE VIE */}
         <div className={styles.timelineCard}>
           <h3>
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a67c2e" strokeWidth="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
             Cycle de vie de l'anomalie
           </h3>
           
@@ -138,7 +138,7 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
                     {new Date(erreur.dateContestation).toLocaleString('fr-FR')}
                   </div>
                   <strong>Contestation Soumise par le Partenaire</strong>
-                  <p style={{ color: '#0f172a', marginBottom: '5px' }}>Motif : {erreur.motifContestation?.replace(/_/g, ' ') || 'Non spécifié'}</p>
+                  <p style={{ color: '#1f1a14', marginBottom: '5px' }}>Motif : {erreur.motifContestation?.replace(/_/g, ' ') || 'Non spécifié'}</p>
                   <p>"{erreur.commentaireContestation || 'Aucun commentaire fourni.'}"</p>
                 </div>
               </div>
@@ -168,7 +168,7 @@ export default function ErreurDetailPage({ params }: { params: Promise<{ id: str
         {canContest ? (
           <ContestationForm erreurId={erreur.id} onSuccess={handleSuccess} />
         ) : user?.role === 'PARTENAIRE' ? (
-          <div className={styles.lockedMessage} style={{ borderColor: isExpired ? '#ef4444' : '#64748b' }}>
+          <div className={styles.lockedMessage} style={{ borderColor: isExpired ? '#ef4444' : '#706757' }}>
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
             {isExpired 
               ? "Le délai légal de 15 jours pour contester cette erreur est dépassé. L'action est verrouillée par le système." 

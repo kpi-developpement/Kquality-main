@@ -49,13 +49,13 @@
   box-shadow: 0 4px 10px rgba(0,0,0,0.03);
 }
 .trendPositive { background: linear-gradient(135deg, #ecfdf5, #d1fae5); color: #059669; border: 1px solid rgba(167, 243, 208, 0.5); }
-.trendNeutral { background: linear-gradient(135deg, #f8fafc, #f1f5f9); color: #475569; border: 1px solid rgba(226, 232, 240, 0.8); }
+.trendNeutral { background: linear-gradient(135deg, #fbf9f4, #f6f2ea); color: #554d40; border: 1px solid rgba(236, 230, 218, 0.8); }
 
 .textArea { display: flex; flex-direction: column; gap: 6px; }
 
 .title { 
   font-size: 13px; 
-  color: #64748b; 
+  color: #706757; 
   font-weight: 800; 
   margin: 0; 
   text-transform: uppercase; 
@@ -67,7 +67,7 @@
   font-weight: 900; 
   margin: 0; 
   letter-spacing: -1px; 
-  background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+  background: linear-gradient(135deg, #1f1a14 0%, #423a2f 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

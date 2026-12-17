@@ -58,7 +58,7 @@ export default function ContestationForm({ erreurId, onSuccess }: ContestationFo
   return (
     <form className={styles.formContainer} onSubmit={handleSubmit}>
       <h3 className={styles.title}>
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#b8862b" strokeWidth="3"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
         Dépôt de Contestation Sécurisé
       </h3>
       {error && <div className={styles.errorMessage}>{error}</div>}
@@ -101,7 +101,7 @@ export default function ContestationForm({ erreurId, onSuccess }: ContestationFo
             onDrop={handleDrop}
             onClick={() => dropzoneInputRef.current?.click()}
           >
-            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a39a8a" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
             <p>Glissez-déposez votre image ici</p>
             <span>ou cliquez pour parcourir vos fichiers</span>
             <input 

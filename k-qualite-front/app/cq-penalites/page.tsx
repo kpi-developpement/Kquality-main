@@ -145,7 +145,7 @@ export default function CqPenalitesPage() {
             <h2>Registre Unifié des Pénalités</h2>
             <div className={styles.tableWrapper}>
               {loading ? (
-                <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Calcul des impacts en cours...</div>
+                <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Calcul des impacts en cours...</div>
               ) : (
                 <table className={styles.table}>
                   <thead>
@@ -156,7 +156,7 @@ export default function CqPenalitesPage() {
                       <tr key={item.id} className={styles.tableRow} style={{ animationDelay: `${index * 0.03}s` }}>
                         <td><span className={`${styles.typeBadge} ${item.source === 'ERREUR' ? styles.typeErreur : styles.typeCq}`}>{item.type}</span></td>
                         <td className={styles.reference}>{item.reference}</td>
-                        <td style={{ color: '#475569', fontWeight: '700' }}>{item.description}</td>
+                        <td style={{ color: '#554d40', fontWeight: '700' }}>{item.description}</td>
                         <td className={styles.amount}>{formatPenalty(item.impact)}</td>
                         <td>
                           <span className={`${styles.statutBadge} ${item.statut === 'NON_CONTESTE' ? styles.statutNonConteste : item.statut === 'EN_ATTENTE' ? styles.statutEnAttente : item.statut === 'ACCEPTE' ? styles.statutAccepte : styles.statutRefuse}`}>

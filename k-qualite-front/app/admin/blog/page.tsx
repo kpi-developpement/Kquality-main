@@ -171,7 +171,7 @@ export default function AdminBlogPage() {
                     <span>{new Date(v.dateVue).toLocaleString()}</span>
                   </li>
                 ))}
-                {views.length === 0 && <p style={{textAlign:'center', color:'#94a3b8'}}>Aucune vue pour le moment.</p>}
+                {views.length === 0 && <p style={{textAlign:'center', color:'#a39a8a'}}>Aucune vue pour le moment.</p>}
               </ul>
               <div className={styles.modalActions}>
                 <button className={styles.btnCancel} onClick={() => setIsViewsModalOpen(false)}>Fermer</button>

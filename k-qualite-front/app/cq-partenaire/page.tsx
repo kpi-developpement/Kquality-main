@@ -151,10 +151,10 @@ export default function CqPartenairePage() {
           <InteractiveCard delayIndex={1}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#eff6ff', color: '#3b82f6' }}>{IconData}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconData}</div>
                 <h3 className={styles.kpiTitle}>Métriques Traitées</h3>
               </div>
-              <p className={styles.kpiValue} style={{ color: '#3b82f6' }}>{totalLignes.toLocaleString('fr-FR')}</p>
+              <p className={styles.kpiValue} style={{ color: '#b8862b' }}>{totalLignes.toLocaleString('fr-FR')}</p>
             </div>
           </InteractiveCard>
 
@@ -171,7 +171,7 @@ export default function CqPartenairePage() {
           <InteractiveCard delayIndex={3}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#f8fafc', color: '#475569' }}>{IconTarget}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fbf9f4', color: '#554d40' }}>{IconTarget}</div>
                 <h3 className={styles.kpiTitle}>Entité</h3>
               </div>
               <p className={styles.kpiValue} style={{ fontSize: '24px' }}>
@@ -182,7 +182,7 @@ export default function CqPartenairePage() {
         </div>
 
         {loading ? (
-          <div style={{ padding: '60px', textAlign: 'center', color: '#64748b', fontWeight: 'bold' }}>Agrégation mathématique en cours...</div>
+          <div style={{ padding: '60px', textAlign: 'center', color: '#706757', fontWeight: 'bold' }}>Agrégation mathématique en cours...</div>
         ) : (
           <>
             {/* 🔴 TABLEAU RACC */}
@@ -213,12 +213,12 @@ export default function CqPartenairePage() {
                           {row.nivSpan > 0 && <td rowSpan={row.nivSpan} className={styles.groupCellNiv}>{row.niv}</td>}
                           {row.indSpan > 0 && <td rowSpan={row.indSpan} className={styles.groupCellInd}>{row.ind}</td>}
                           <td><span className={styles.zoneBadge}>{row.zone}</span></td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
                           
                           <td>
                             {row.isLocked 
                               ? <span title="Nécessite l'import du Fichier 2" style={{ filter: 'grayscale(1)', opacity: 0.6 }}>🔒</span> 
-                              : <span style={{ fontWeight: '900', color: '#0f172a' }}>{row.denum.toLocaleString()}</span>
+                              : <span style={{ fontWeight: '900', color: '#1f1a14' }}>{row.denum.toLocaleString()}</span>
                             }
                           </td>
                           
@@ -274,8 +274,8 @@ export default function CqPartenairePage() {
                           {row.nivSpan > 0 && <td rowSpan={row.nivSpan} className={styles.groupCellNiv}>{row.niv}</td>}
                           {row.indSpan > 0 && <td rowSpan={row.indSpan} className={styles.groupCellInd}>{row.ind}</td>}
                           <td><span className={styles.zoneBadge}>{row.zone}</span></td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.num.toLocaleString()}</td>
-                          <td style={{fontWeight: '900', color: '#0f172a'}}>{row.denum.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.num.toLocaleString()}</td>
+                          <td style={{fontWeight: '900', color: '#1f1a14'}}>{row.denum.toLocaleString()}</td>
                           <td>
                             <div className={styles.gaugeContainer}>
                               <div className={styles.gaugeTrack}>

@@ -6,7 +6,6 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import LuxeAuroraBg from "@/components/backgrounds/LuxeAuroraBg/LuxeAuroraBg";
-import MorphCursorReticle from "@/components/animations/MorphCursorReticle/MorphCursorReticle";
 
 export const metadata: Metadata = {
   title: "K-Qualité | Portail Partenaires",
@@ -21,7 +20,7 @@ export default function RootLayout({
   return (
     <html lang="fr">
       <body>
-        {/* Fond global blanc & bleu, animé uniquement en transform/opacity */}
+        {/* Fond global blanc & or, animé uniquement en transform/opacity */}
         <LuxeAuroraBg />
 
         <AuthProvider>
@@ -33,7 +32,6 @@ export default function RootLayout({
           </div>
         </AuthProvider>
 
-        <MorphCursorReticle />
       </body>
     </html>
   );

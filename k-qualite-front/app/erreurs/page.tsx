@@ -271,7 +271,7 @@ export default function ErreursPage() {
     { value: 'REFUSE', label: 'Contestation Refusée' }
   ];
 
-  if (loading) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#64748b' }}>Chargement sécurisé...</div></div>;
+  if (loading) return <div className={styles.pageWrapper}><div style={{ textAlign: 'center', padding: '100px', fontWeight: 'bold', color: '#706757' }}>Chargement sécurisé...</div></div>;
 
   return (
     <div className={styles.pageWrapper}>
@@ -334,7 +334,7 @@ export default function ErreursPage() {
           <InteractiveCard delayIndex={1}>
             <div className={styles.kpiCard}>
               <div className={styles.kpiHeader}>
-                <div className={styles.kpiIcon} style={{ background: '#eff6ff', color: '#3b82f6' }}>{IconAlert}</div>
+                <div className={styles.kpiIcon} style={{ background: '#fcf8ee', color: '#b8862b' }}>{IconAlert}</div>
                 <h3 className={styles.kpiTitle}>Total Erreurs (Filtre)</h3>
               </div>
               <p className={styles.kpiValue}>{totalErreurs.toLocaleString('fr-FR')}</p>
@@ -375,9 +375,9 @@ export default function ErreursPage() {
                 return (
                   <tr key={`${erreur.id}-${currentPage}`} className={styles.tableRow} style={{ animationDelay: `${index * 0.05}s` }}>
                     <td><span className={styles.reference}>{erreur.dossierReference}</span></td>
-                    <td style={{ fontWeight: '800', color: '#64748b' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
+                    <td style={{ fontWeight: '800', color: '#706757' }}>{new Date(erreur.dateDetection).toLocaleDateString()}</td>
                     <td style={{ fontWeight: '800' }}>{erreur.technicienNomComplet}</td>
-                    <td style={{ color: '#475569', fontWeight: '600' }}>{erreur.regleDescription}</td>
+                    <td style={{ color: '#554d40', fontWeight: '600' }}>{erreur.regleDescription}</td>
                     <td className={styles.impact}>{formatPenalty(erreur.impactEstime)}</td>
                     <td style={{ fontWeight: '700', color: isExpired ? '#ef4444' : '#10b981' }}>
                       {new Date(erreur.echeanceContestation).toLocaleDateString()}
@@ -408,7 +408,7 @@ export default function ErreursPage() {
                 if (page === 1 || page === totalPages || (page >= currentPage - 1 && page <= currentPage + 1)) {
                   return <button key={page} className={`${styles.pageBtn} ${currentPage === page ? styles.activePage : ''}`} onClick={() => setCurrentPage(page)}>{page}</button>;
                 }
-                if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#94a3b8', padding: '0 5px' }}>...</span>;
+                if (page === currentPage - 2 || page === currentPage + 2) return <span key={page} style={{ color: '#a39a8a', padding: '0 5px' }}>...</span>;
                 return null;
               })}
               <button className={styles.pageBtn} disabled={currentPage === totalPages} onClick={() => setCurrentPage(p => p + 1)}>&gt;</button>
@@ -425,7 +425,7 @@ export default function ErreursPage() {
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" strokeWidth="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
                   Configuration de l'Export
                 </h2>
-                <p style={{ color: '#64748b', fontSize: '14px', marginTop: '10px' }}>
+                <p style={{ color: '#706757', fontSize: '14px', marginTop: '10px' }}>
                   Le fichier contiendra obligatoirement la colonne <strong>Dossier (EPS)</strong>, ainsi que les colonnes <strong>Décision</strong>, <strong>Analyse</strong> et <strong>Preuve Photo (Mettre X)</strong> pour vos réponses.
                 </p>
               </div>
@@ -460,17 +460,17 @@ export default function ErreursPage() {
             <div className={styles.modalContent}>
               <div className={styles.modalHeader}>
                 <h2>
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#b8862b" strokeWidth="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><polyline points="21 15 16 10 5 21"></polyline></svg>
                   Preuve Photographique Requise
                 </h2>
-                <p style={{ color: '#64748b', fontSize: '13px', marginTop: '5px' }}>
+                <p style={{ color: '#706757', fontSize: '13px', marginTop: '5px' }}>
                   Vous avez mis "X" dans la colonne Preuve Photo pour ce dossier.
                 </p>
               </div>
 
               <div className={styles.wizardInfo}>
                 <p>Dossier EPS : <span>{wizardQueue[currentWizardIndex].eps}</span></p>
-                <p>Catégorie : <span style={{ color: '#0f172a' }}>{wizardQueue[currentWizardIndex].categorie}</span></p>
+                <p>Catégorie : <span style={{ color: '#1f1a14' }}>{wizardQueue[currentWizardIndex].categorie}</span></p>
                 <p>Impact : <span style={{ color: '#ef4444' }}>{formatPenalty(wizardQueue[currentWizardIndex].impact)}</span></p>
               </div>
 
@@ -491,7 +491,7 @@ export default function ErreursPage() {
                     onDrop={handleDrop}
                     onClick={() => dropzoneInputRef.current?.click()}
                   >
-                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#a39a8a" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
                     <p>Glissez-déposez votre image ici</p>
                     <span>ou cliquez pour parcourir vos fichiers</span>
                     <input 
