@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 14:40 · 49 files · ~13,573 tokens_
+_llm_extractor v3.0 · 2026-12-17 13:55 · 49 files · ~13,700 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 88, css 29, tsx 29, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** java 88, css 36, tsx 35, ts 4, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -35,26 +35,28 @@ Article, ArticleMedia, ArticleView, Contestation, CqData, CqLigneDetail, CqParte
 Kquality-main/
   .github/workflows/ (1 files omitted)
   k-qualite-front/
-    src/
-      app/
-        admin/ (26 files omitted)
-        cq-details/ (2 files omitted)
-        cq-partenaire/ (3 files omitted)
-        cq-penalites/ (2 files omitted)
-        dashboard/ (4 files omitted)
-        erreurs/ (6 files omitted)
-        force-password-change/ (2 files omitted)
-        login/ (2 files omitted)
-        layout.tsx [sig]
-        page.tsx [sig]
-        globals.css [omitted]
-        page.module.css [omitted]
-      components/ui/ (6 files omitted)
-      context/ (1 files omitted)
-      services/
-        api.ts [sig]
-        apiService.ts [omitted]
-      types/ (1 files omitted)
+    app/
+      _components/PageEnterStage/ (2 files omitted)
+      admin/ (26 files omitted)
+      cq-details/ (2 files omitted)
+      cq-partenaire/ (3 files omitted)
+      cq-penalites/ (2 files omitted)
+      dashboard/ (4 files omitted)
+      erreurs/ (6 files omitted)
+      force-password-change/ (2 files omitted)
+      login/ (2 files omitted)
+      styles/ (3 files omitted)
+      layout.tsx [sig]
+      page.tsx [sig]
+      globals.css [omitted]
+      page.module.css [omitted]
+      template.tsx [omitted]
+    components/ (13 files omitted)
+    context/ (1 files omitted)
+    services/
+      api.ts [sig]
+      apiService.ts [omitted]
+    types/ (1 files omitted)
     README.md
     … +5 files omitted
   kqualite/
@@ -167,12 +169,18 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 ````
 
-### k-qualite-front/src/app/layout.tsx · signatures only
+### k-qualite-front/app/layout.tsx · signatures only
 ```tsx
 import type { Metadata } from "next";
 import "./globals.css";
+import "./styles/page-surface.css";
+import "./styles/hover-morph.css";
+import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
+import MeshGlowBg from "@/components/backgrounds/MeshGlowBg/MeshGlowBg";
+import ConstellationFieldLoader from "@/components/backgrounds/ConstellationFieldLoader/ConstellationFieldLoader";
+import MorphCursorReticle from "@/components/animations/MorphCursorReticle/MorphCursorReticle";
 
 export const metadata: Metadata = {
   title: "K-Qualité | Portail Partenaires",
@@ -186,7 +194,7 @@ export default function RootLayout({
 }>) { … }
 ```
 
-### k-qualite-front/src/app/page.tsx · signatures only
+### k-qualite-front/app/page.tsx · signatures only
 ```tsx
 import Image from "next/image";
 import styles from "./page.module.css";
@@ -194,7 +202,7 @@ import styles from "./page.module.css";
 export default function Home() { … }
 ```
 
-### k-qualite-front/src/services/api.ts · signatures only
+### k-qualite-front/services/api.ts · signatures only
 ```ts
 const BASE_URL = 'http://localhost:8256/api/v1';
 
@@ -1494,4 +1502,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 113 files — see `[omitted]` in Structure
+- omitted (budget): 126 files — see `[omitted]` in Structure
