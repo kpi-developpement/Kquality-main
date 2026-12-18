@@ -51,6 +51,12 @@
   margin-bottom: 20px;
 }
 
+.viewFilters {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .stateBlock {
   padding: 30px;
   border-radius: var(--radius-xl);

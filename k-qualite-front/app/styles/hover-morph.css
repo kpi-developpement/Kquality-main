@@ -116,12 +116,12 @@
     color: var(--kq-gold-700);
   }
 
-  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='value' i], [class*='number' i], [class*='amount' i]):not(#kq) {
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='value' i], [class*='number' i], [class*='amount' i]):not([class*='RollingNumber-module']):not(#kq) {
     transition: scale 0.5s var(--kq-ease-spring);
     transform-origin: 0 50%;
   }
 
-  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is([class*='value' i], [class*='number' i], [class*='amount' i]):not(#kq) {
+  :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is([class*='value' i], [class*='number' i], [class*='amount' i]):not([class*='RollingNumber-module']):not(#kq) {
     scale: 1.06;
   }
 

@@ -6,11 +6,11 @@ import styles from './SpotlightCard.module.css';
 interface SpotlightCardProps {
   children: React.ReactNode;
   delayIndex?: number;
-  /** Inclinaison maximale en degrés (plafonnée à 3.5). */
+  /** Inclinaison maximale en degrés (plafonnée à 6). */
   maxTilt?: number;
 }
 
-const TILT_CEILING = 3.5;
+const TILT_CEILING = 6;
 
 /**
  * Enveloppe client minuscule « carte de métal » : reflet de feuille champagne et
@@ -44,7 +44,7 @@ export default function SpotlightCard({ children, delayIndex = 0, maxTilt = TILT
         const cy = py - 0.5;
         surface.style.setProperty('--px', cx.toFixed(3));
         surface.style.setProperty('--py', cy.toFixed(3));
-        surface.style.transform = `perspective(1100px) rotateX(${(-cy * tilt * 2).toFixed(2)}deg) rotateY(${(cx * tilt * 2).toFixed(2)}deg)`;
+        surface.style.transform = `perspective(1000px) translate3d(0, -6px, 0) rotateX(${(-cy * tilt * 2).toFixed(2)}deg) rotateY(${(cx * tilt * 2).toFixed(2)}deg)`;
       }
     });
   };
@@ -67,6 +67,7 @@ export default function SpotlightCard({ children, delayIndex = 0, maxTilt = TILT
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
     >
+      <span className={styles.liftShadow} aria-hidden="true" />
       <div ref={surfaceRef} className={styles.spotlightSurface}>
         {children}
         <span className={styles.foilSheen} aria-hidden="true" />

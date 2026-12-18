@@ -1,4 +1,5 @@
 .spotlightStage {
+  position: relative;
   height: 100%;
   animation: spotlightRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
@@ -15,8 +16,26 @@
 }
 
 .spotlightStage:hover .spotlightSurface {
-  transition-duration: 0.14s;
+  transform: translate3d(0, -6px, 0);
+  transition-duration: 0.18s;
   will-change: transform;
+}
+
+/* Ombre bleu nuit qui s'étire sous la carte soulevée (opacité + transform seulement) */
+.liftShadow {
+  position: absolute;
+  inset: 14% 6% -4%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13, 27, 52, 0.32), rgba(13, 27, 52, 0.08) 60%, transparent);
+  opacity: 0;
+  transform: translate3d(0, 0, 0) scale(0.92);
+  transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.spotlightStage:hover .liftShadow {
+  opacity: 1;
+  transform: translate3d(0, 14px, 0) scale(1);
 }
 
 /* Reflet de feuille champagne qui suit le curseur */
@@ -25,7 +44,7 @@
   inset: 0;
   border-radius: inherit;
   pointer-events: none;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(242, 214, 150, 0.26), transparent 60%);
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(242, 214, 150, 0.42), transparent 60%);
   mix-blend-mode: soft-light;
   opacity: 0;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -51,7 +70,7 @@
 
 /* Parallaxe interne : icônes et valeurs flottent légèrement au-dessus de la carte */
 .spotlightSurface :is([class*='Icon'], [class*='icon'], [class*='Value'], [class*='value'], [class*='medallion']):not(table *) {
-  translate: calc(var(--px) * 7px) calc(var(--py) * 7px);
+  translate: calc(var(--px) * 12px) calc(var(--py) * 12px);
   transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -65,6 +84,7 @@
 @media (prefers-reduced-motion: reduce) {
   .spotlightStage { animation: none; }
   .spotlightSurface { transition: none; }
+  .liftShadow { display: none; }
 }
 
 @media (hover: none) {

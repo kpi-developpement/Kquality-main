@@ -1,0 +1,247 @@
+/* Fond « cadran guilloché » : ivoire, or, saphir, émeraude. Seuls transform et opacity bougent. */
+
+.guillocheDialBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 85% 10%, #fffdf8 0%, transparent 60%),
+    linear-gradient(160deg, #fbf9f4 0%, #f6f1e6 55%, #f1ece2 100%);
+  contain: strict;
+}
+
+
+/* ---------- Lavis de couleur ---------- */
+.washLayer {
+  position: absolute;
+  inset: 0;
+}
+
+.colorWash {
+  position: absolute;
+  border-radius: 50%;
+}
+
+.washSapphire {
+  top: -18%;
+  right: -10%;
+  width: 62vw;
+  height: 62vw;
+  background: radial-gradient(closest-side, rgba(44, 93, 143, 0.2), rgba(44, 93, 143, 0.06) 55%, transparent);
+}
+
+.washEmerald {
+  bottom: -26%;
+  left: -6%;
+  width: 52vw;
+  height: 52vw;
+  background: radial-gradient(closest-side, rgba(15, 90, 73, 0.16), rgba(15, 90, 73, 0.04) 55%, transparent);
+}
+
+.washChampagne {
+  top: 22%;
+  left: 26%;
+  width: 46vw;
+  height: 46vw;
+  background: radial-gradient(closest-side, rgba(230, 196, 122, 0.26), transparent);
+}
+
+/* Rayons « soleillé » d'un cadran, centrés sur le cadran principal */
+.sunburst {
+  position: absolute;
+  top: -330px;
+  right: -260px;
+  width: 1100px;
+  height: 1100px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, rgba(184, 134, 43, 0.045) 0deg 1.2deg, transparent 1.2deg 3deg);
+  mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 30%, transparent 100%);
+}
+
+/* ---------- Cadrans en strates 3D ---------- */
+.dialDefs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+/* Scène en perspective : même taille que le viewport, partagée par le décor et la loupe */
+.dialStage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  perspective: 1500px;
+  perspective-origin: 62% 30%;
+}
+
+.dialRig {
+  position: absolute;
+  transform-style: preserve-3d;
+  transform: rotateX(var(--dial-rest-x)) rotateY(var(--dial-rest-y));
+  will-change: transform;
+}
+
+.mainDial {
+  --dial-rest-x: 22deg;
+  --dial-rest-y: -14deg;
+  top: -300px;
+  right: -240px;
+  width: 1100px;
+  height: 1100px;
+}
+
+.secondaryDial {
+  --dial-rest-x: 16deg;
+  --dial-rest-y: 18deg;
+  bottom: -220px;
+  left: -90px;
+  width: 640px;
+  height: 640px;
+}
+
+.dialLayer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+}
+
+/* Profondeur des strates : la tête de la rosace flotte au-dessus des anneaux */
+.depthBase { transform: translateZ(0); }
+.depthLow { transform: translateZ(45px); }
+.depthMid { transform: translateZ(95px); }
+.depthHigh { transform: translateZ(150px); }
+
+/* Ombre portée du cadran sur le papier, sous toutes les strates */
+.dialDepthShadow {
+  position: absolute;
+  inset: 6%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(13, 27, 52, 0.12), rgba(13, 27, 52, 0.04) 70%, transparent);
+  transform: translateZ(-60px);
+}
+
+/* Lunette polie : anneau métallique au sommet qui accroche la lumière */
+.polishedBezel {
+  position: absolute;
+  inset: 3.5%;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 210deg,
+    rgba(230, 196, 122, 0.05),
+    rgba(255, 240, 200, 0.55),
+    rgba(201, 150, 47, 0.12),
+    rgba(44, 93, 143, 0.18),
+    rgba(255, 240, 200, 0.45),
+    rgba(230, 196, 122, 0.05)
+  );
+  mask: radial-gradient(closest-side, transparent 96.2%, #000 96.8%, #000 99.2%, transparent 100%);
+  -webkit-mask: radial-gradient(closest-side, transparent 96.2%, #000 96.8%, #000 99.2%, transparent 100%);
+  transform: translateZ(185px);
+}
+
+/* Rubis/joyau central à la plus haute strate */
+.centerJewel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  margin: -13px 0 0 -13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4d6, #d4af37 45%, #7a5716 100%);
+  box-shadow: 0 0 0 6px rgba(212, 175, 55, 0.12), 0 8px 18px -6px rgba(13, 27, 52, 0.45);
+  transform: translateZ(220px);
+}
+
+.engravedInk { stroke-width: 0.7; }
+.engravedGold { stroke: rgba(154, 111, 31, 0.17); }
+.engravedSapphire { stroke: rgba(44, 93, 143, 0.15); }
+.engravedEmerald { stroke: rgba(15, 90, 73, 0.15); }
+
+.litInk { stroke-width: 1.1; }
+.litGold { stroke: #c9962f; }
+.litSapphire { stroke: #2c5d8f; }
+.litEmerald { stroke: #13806a; }
+
+/* ---------- Loupe de lumière ---------- */
+.lightLens {
+  --lens-size: 380px;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--lens-size);
+  height: var(--lens-size);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  will-change: transform, opacity;
+  /* le masque (sans répétition) découpe et adoucit la loupe : pas de clip arrondi coûteux */
+  mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%) 0 0 / 100% 100% no-repeat;
+  -webkit-mask: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.7) 40%, transparent 100%) 0 0 / 100% 100% no-repeat;
+}
+
+.guillocheDialBg[data-pointer='on'] .lightLens { opacity: 1; }
+
+.lensGlow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 560px;
+  height: 560px;
+  margin: -280px 0 0 -280px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 244, 214, 0.75), rgba(230, 196, 122, 0.2) 55%, transparent);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease-out);
+  will-change: transform;
+}
+
+.guillocheDialBg[data-pointer='on'] .lensGlow { opacity: 1; }
+
+.lensCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  will-change: transform;
+}
+
+/* ---------- Grain & onde au clic ---------- */
+.paperGrain {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: radial-gradient(rgba(122, 87, 22, 0.16) 0.6px, transparent 0.7px);
+  background-size: 4px 4px;
+}
+
+.clickRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 160px;
+  height: 160px;
+  margin: -80px 0 0 -80px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(201, 150, 47, 0.7), 0 0 0 1px rgba(44, 93, 143, 0.25);
+  animation: clickRingOut 0.9s var(--ease-out) forwards;
+}
+
+@keyframes clickRingOut {
+  from { opacity: 1; transform: var(--ring-at) scale(0.1); }
+  to { opacity: 0; transform: var(--ring-at) scale(1.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightLens, .lensGlow { display: none; }
+  .dialRig { will-change: auto; }
+}

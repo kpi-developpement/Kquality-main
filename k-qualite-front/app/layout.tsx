@@ -7,7 +7,7 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
-import SilkTopographyBg from "@/components/backgrounds/SilkTopographyBg/SilkTopographyBg";
+import GuillocheDialBg from "@/components/backgrounds/GuillocheDialBg/GuillocheDialBg";
 import MotionRuntime from "@/components/animations/MotionRuntime/MotionRuntime";
 import ScrollProgressLine from "@/components/animations/ScrollProgressLine/ScrollProgressLine";
 import RouteScrollReset from "@/components/animations/RouteScrollReset/RouteScrollReset";
@@ -28,7 +28,7 @@ export default function RootLayout({
     <html lang="fr" className={`${uiFont.variable} ${displayFont.variable}`}>
       <body>
         {/* Fond : soie topographique ivoire en WebGL (repli CSS instantané) */}
-        <SilkTopographyBg />
+        <GuillocheDialBg />
         <ScrollProgressLine />
         <FloatingTooltipHost />
 

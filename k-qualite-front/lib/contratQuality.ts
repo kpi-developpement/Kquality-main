@@ -1,4 +1,4 @@
-import type { CqGroup, CqIndicatorScore, CqIndicatorStatus } from '@/types/contratQuality';
+import type { CqBalance, CqGroup, CqIndicatorScore, CqIndicatorStatus } from '@/types/contratQuality';
 import { MONTH_NAMES } from '@/lib/format';
 
 /** "2026-03" → "Mars 2026". */
@@ -83,4 +83,62 @@ export function partnerMonogram(name: string): string {
   if (words.length === 0) return '—';
   if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
   return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+/* ===================== Filtre d'indicateurs (avant le tableau) ===================== */
+
+export const INDICATOR_FILTER_ALL = 'all';
+
+/**
+ * Clés de filtre : `all`, `domain:RACC|SAV`, `group:<chapitre>`, `status:BONUS|MALUS`
+ * ou `id:<indicateur>` pour un indicateur précis.
+ */
+export function indicatorFilterOptions(indicators: CqIndicatorScore[]): { value: string; label: string }[] {
+  const options = [
+    { value: INDICATOR_FILTER_ALL, label: 'Tous les indicateurs' },
+    { value: 'domain:RACC', label: 'Raccordement · tous' },
+    { value: 'domain:SAV', label: 'SAV · tous' },
+    { value: 'status:BONUS', label: 'Seulement en bonus' },
+    { value: 'status:MALUS', label: 'Seulement en malus' },
+  ];
+  for (const chapter of CHAPTERS) {
+    if (indicators.some((i) => i.group === chapter.group)) {
+      options.push({ value: `group:${chapter.group}`, label: `${chapter.numeral} · ${chapter.title}` });
+    }
+  }
+  for (const indicator of indicators) {
+    options.push({ value: `id:${indicator.id}`, label: indicator.shortLabel });
+  }
+  return options;
+}
+
+export function filterIndicators(indicators: CqIndicatorScore[], key: string): CqIndicatorScore[] {
+  if (!key || key === INDICATOR_FILTER_ALL) return indicators;
+  const [kind, value] = key.split(':');
+  switch (kind) {
+    case 'domain':
+      return indicators.filter((i) => i.domain === value);
+    case 'group':
+      return indicators.filter((i) => i.group === value);
+    case 'status':
+      return indicators.filter((i) => i.status === value);
+    case 'id':
+      return indicators.filter((i) => i.id === value);
+    default:
+      return indicators;
+  }
+}
+
+/** Bilan bonus / malus recalculé sur une sélection d'indicateurs. */
+export function balanceOf(indicators: CqIndicatorScore[]): CqBalance {
+  const bonusPct = indicators.reduce((s, i) => s + (i.bonusPct > 0 ? i.bonusPct : 0), 0);
+  const malusPct = indicators.reduce((s, i) => s + (i.bonusPct < 0 ? i.bonusPct : 0), 0);
+  return {
+    bonusPct,
+    malusPct,
+    netPct: bonusPct + malusPct,
+    bonusCount: indicators.filter((i) => i.bonusPct > 0).length,
+    malusCount: indicators.filter((i) => i.bonusPct < 0).length,
+    measuredCount: indicators.filter((i) => i.status !== 'NO_DATA').length,
+  };
 }

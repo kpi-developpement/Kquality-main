@@ -24,7 +24,7 @@ import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
 import PartnerLeaderboardTable from '@/components/tables/PartnerLeaderboardTable/PartnerLeaderboardTable';
 import IndicatorLedgerTable from '@/components/tables/IndicatorLedgerTable/IndicatorLedgerTable';
 import TechnicianRosterTable from '@/components/tables/TechnicianRosterTable/TechnicianRosterTable';
-import { formatCount, periodLabel } from '@/lib/contratQuality';
+import { balanceOf, filterIndicators, formatCount, INDICATOR_FILTER_ALL, indicatorFilterOptions, periodLabel } from '@/lib/contratQuality';
 import styles from './ContratQualityWorkspace.module.css';
 
 type WorkspaceView = 'classement' | 'indicateurs' | 'techniciens';
@@ -48,6 +48,7 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
 
   const [view, setView] = useState<WorkspaceView>(isAdmin ? 'classement' : 'indicateurs');
   const [selected, setSelected] = useState<string>(GLOBAL_KEY);
+  const [indicatorFilter, setIndicatorFilter] = useState<string>(INDICATOR_FILTER_ALL);
 
   const [technicians, setTechnicians] = useState<CqTechnicianScore[]>([]);
   const [techLoading, setTechLoading] = useState(false);
@@ -96,6 +97,18 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
   }, [data, isAdmin, selected]);
 
   const partnerScoped = card !== null && card.kind !== 'GLOBAL';
+
+  // Filtre d'indicateurs appliqué avant le tableau ; le bilan du pied suit la sélection.
+  const indicatorOptions = useMemo(() => (card ? indicatorFilterOptions(card.indicators) : []), [card]);
+  const activeIndicatorFilter = indicatorOptions.some((o) => o.value === indicatorFilter) ? indicatorFilter : INDICATOR_FILTER_ALL;
+  const visibleIndicators = useMemo(
+    () => (card ? filterIndicators(card.indicators, activeIndicatorFilter) : []),
+    [card, activeIndicatorFilter],
+  );
+  const visibleTotal = useMemo(
+    () => (card && activeIndicatorFilter === INDICATOR_FILTER_ALL ? card.total : balanceOf(visibleIndicators)),
+    [card, activeIndicatorFilter, visibleIndicators],
+  );
 
   useEffect(() => {
     if (view !== 'techniciens' || !period || !card || !partnerScoped) return;
@@ -249,9 +262,20 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
 
           <div className={styles.viewBar}>
             <SegmentedControl value={view} options={viewOptions} onChange={setView} label="Vue ContratQuality" />
-            {isAdmin && view !== 'classement' && (
-              <GoldSelect value={selected} options={entityOptions} onChange={(v: string) => setSelected(v)} width="260px" label="Fiche" />
-            )}
+            <div className={styles.viewFilters}>
+              {isAdmin && view !== 'classement' && (
+                <GoldSelect value={selected} options={entityOptions} onChange={(v: string) => setSelected(v)} width="250px" label="Global ou partenaire" />
+              )}
+              {view === 'indicateurs' && (
+                <GoldSelect
+                  value={activeIndicatorFilter}
+                  options={indicatorOptions}
+                  onChange={(v: string) => setIndicatorFilter(v)}
+                  width="270px"
+                  label="Filtrer les indicateurs"
+                />
+              )}
+            </div>
           </div>
 
           {view === 'classement' && isAdmin && data && (
@@ -265,16 +289,22 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
           )}
 
           {view === 'indicateurs' && (
-            <IndicatorLedgerTable
-              indicators={card.indicators}
-              total={card.total}
-              entityName={entityName}
-              caption={
-                card.kind === 'GLOBAL'
-                  ? 'Agrégat de tous les partenaires sur la période.'
-                  : `${formatCount(card.rdvVolume)} RDV · ${formatCount(card.savVolume)} interventions SAV`
-              }
-            />
+            visibleIndicators.length === 0 ? (
+              <div className={styles.stateBlock}>
+                <EmptyState icon="filter" title="Aucun indicateur pour ce filtre" hint="Choisissez un autre filtre ou revenez à « Tous les indicateurs »." />
+              </div>
+            ) : (
+              <IndicatorLedgerTable
+                indicators={visibleIndicators}
+                total={visibleTotal}
+                entityName={entityName}
+                caption={
+                  card.kind === 'GLOBAL'
+                    ? 'Agrégat de tous les partenaires sur la période.'
+                    : `${formatCount(card.rdvVolume)} RDV · ${formatCount(card.savVolume)} interventions SAV`
+                }
+              />
+            )
           )}
 
           {view === 'techniciens' &&
