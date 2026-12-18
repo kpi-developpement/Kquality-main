@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-18 14:09 · 48 files · ~14,185 tokens_
+_llm_extractor v3.0 · 2026-12-18 14:17 · 51 files · ~14,628 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript, Framer Motion
-**Files:** tsx 99, java 92, css 90, ts 27, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** tsx 100, java 92, css 91, ts 27, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, framer-motion@15.0.3, lenis@1.3.31, lucide-react@1.94.0, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -54,10 +54,12 @@ Kquality-main/
       fonts.ts [omitted]
       globals.css [omitted]
       template.tsx [omitted]
-    components/ (125 files omitted)
+    components/ (127 files omitted)
     context/ (1 files omitted)
     lib/ (14 files omitted)
-    services/ (2 files omitted)
+    services/
+      api.ts [sig]
+      apiService.ts [omitted]
     types/ (3 files omitted)
     README.md
     … +5 files omitted
@@ -83,6 +85,8 @@ Kquality-main/
             FileController.java [sig]
             PenaliteInterventionController.java [sig]
           domain/
+            Article.java
+            ArticleMedia.java
             ArticleView.java
             Contestation.java
             CqData.java
@@ -100,8 +104,6 @@ Kquality-main/
             StatutPenalite.java
             Technicien.java
             Utilisateur.java
-            Article.java [omitted]
-            ArticleMedia.java [omitted]
           dto/ (20 files omitted)
           exception/
             GlobalExceptionHandler.java [sig]
@@ -212,6 +214,15 @@ import { redirect } from 'next/navigation';
 export default function RootPage() {
   redirect('/login');
 }
+```
+
+### k-qualite-front/services/api.ts · signatures only
+```ts
+const BASE_URL = 'http://localhost:8256/api/v1';
+
+export const fetchDashboardData = async (partenaireId: number) => { … };
+
+export const fetchErreurs = async (partenaireId: number) => { … };
 ```
 
 ### kqualite/src/main/java/com/kyntus/kqualite/KqualiteApplication.java
@@ -650,6 +661,61 @@ public class PenaliteInterventionController {
     private static Utilisateur currentUser() { … }
 
     public record PenaltyPeriodDto(String entreprise, String mois, List<String> moisDisponibles, List<PenaltyLine> lignes) {}
+}
+```
+
+### kqualite/src/main/java/com/kyntus/kqualite/domain/Article.java
+```java
+@Entity
+@Table(name = "articles")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class Article {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String titre;
+
+    @Column(columnDefinition = "TEXT", nullable = false)
+    private String contenu;
+
+    @Column(name = "date_creation", nullable = false)
+    private LocalDateTime dateCreation;
+
+    @OneToMany(mappedBy = "article", cascade = CascadeType.ALL, orphanRemoval = true)
+    @Builder.Default
+    private List<ArticleMedia> medias = new ArrayList<>();
+}
+```
+
+### kqualite/src/main/java/com/kyntus/kqualite/domain/ArticleMedia.java
+```java
+@Entity
+@Table(name = "article_medias")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class ArticleMedia {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(name = "media_url", nullable = false)
+    private String mediaUrl;
+
+    @Column(name = "media_type", nullable = false)
+    private String mediaType;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "article_id", nullable = false)
+    private Article article;
 }
 ```
 
@@ -1512,4 +1578,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 272 files — see `[omitted]` in Structure
+- omitted (budget): 271 files — see `[omitted]` in Structure
