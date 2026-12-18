@@ -1,5 +1,6 @@
 'use client';
 
+import { LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
@@ -38,19 +39,47 @@ const ADMIN_STOPS: DockStop[] = [
   { href: '/admin/import', icon: 'upload', label: 'Data Dispatcher', match: exact('/admin/import') },
 ];
 
-const LOGOUT_ICON = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-    <polyline points="16 17 21 12 16 7" />
-    <line x1="21" y1="12" x2="9" y2="12" />
-  </svg>
-);
+const LOGOUT_ICON = <LogOut strokeWidth={1.8} aria-hidden="true" />;
 
 /**
  * « Dock en laque saphir » : capsule flottante, fil d'or vertical et perle dorée
  * qui glisse jusqu'à la page active. Les libellés sortent en étiquettes gravées
  * (chiffres romains) au survol ou au focus : le contenu n'est jamais poussé.
  */
+const MAGNET_RANGE = 4;
+let magnetFrame = 0;
+let magnetTarget: HTMLElement | null = null;
+
+/** Attire l'icône survolée vers le curseur (±4px) : variables CSS, une écriture par frame, aucun état. */
+function pullMagneticIcon(e: React.PointerEvent<HTMLUListElement>) {
+  if (e.pointerType !== 'mouse') return;
+  const stop = (e.target as HTMLElement).closest<HTMLElement>('a');
+  const { clientX, clientY } = e;
+  if (magnetTarget && magnetTarget !== stop) {
+    magnetTarget.style.removeProperty('--magnet-x');
+    magnetTarget.style.removeProperty('--magnet-y');
+  }
+  magnetTarget = stop;
+  if (!stop || magnetFrame) return;
+  magnetFrame = requestAnimationFrame(() => {
+    magnetFrame = 0;
+    const rect = stop.getBoundingClientRect();
+    const dx = (clientX - (rect.left + rect.width / 2)) / (rect.width / 2);
+    const dy = (clientY - (rect.top + rect.height / 2)) / (rect.height / 2);
+    const clamp = (v: number) => Math.max(-1, Math.min(1, v)) * MAGNET_RANGE;
+    stop.style.setProperty('--magnet-x', `${clamp(dx).toFixed(2)}px`);
+    stop.style.setProperty('--magnet-y', `${clamp(dy).toFixed(2)}px`);
+  });
+}
+
+function releaseMagneticIcon() {
+  cancelAnimationFrame(magnetFrame);
+  magnetFrame = 0;
+  magnetTarget?.style.removeProperty('--magnet-x');
+  magnetTarget?.style.removeProperty('--magnet-y');
+  magnetTarget = null;
+}
+
 export default function Sidebar() {
   const pathname = usePathname();
   const { user, logoutUser, isAuthenticated } = useAuth();
@@ -87,6 +116,8 @@ export default function Sidebar() {
             className={styles.stopTrack}
             style={{ '--stop-count': stops.length, '--active-index': Math.max(activeIndex, 0) } as React.CSSProperties}
             data-has-active={activeIndex >= 0}
+            onPointerMove={pullMagneticIcon}
+            onPointerLeave={releaseMagneticIcon}
           >
             <span className={styles.goldThread} aria-hidden="true" />
             <span className={styles.goldBead} aria-hidden="true" />

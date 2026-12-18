@@ -11,7 +11,7 @@ import LuxeDialog from '@/components/ui/LuxeDialog/LuxeDialog';
 import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import EmptyState from '@/components/ui/EmptyState/EmptyState';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import ArticleAdminCard from '@/components/cards/ArticleAdminCard/ArticleAdminCard';
 import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
@@ -101,13 +101,13 @@ export default function AdminBlogPage() {
       </PageHeader>
 
       <div className={styles.kpiGrid}>
-        <TiltHoverCard delayIndex={1}>
+        <SpotlightCard delayIndex={1}>
           <FoilRibbonCard label="Publications" value={String(articles.length)} icon={<LuxeIcon name="file" />} footnote="En ligne actuellement" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={2}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={2}>
           <EngravedMedallionCard label="Lectures cumulées" value={totalViews.toLocaleString('fr-FR')} icon={<LuxeIcon name="eye" />} tone="emerald" footnote="Tous partenaires" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={3}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={3}>
           <TicketStubCard
             label="Moyenne par article"
             value={articles.length ? (totalViews / articles.length).toFixed(1) : '0'}
@@ -115,7 +115,7 @@ export default function AdminBlogPage() {
             tone="ink"
             footnote="Lectures / publication"
           />
-        </TiltHoverCard>
+        </SpotlightCard>
       </div>
 
       {loading ? (
@@ -136,7 +136,7 @@ export default function AdminBlogPage() {
       ) : (
         <div className={styles.articleGrid}>
           {articles.map((article, index) => (
-            <TiltHoverCard key={article.id} delayIndex={index + 1} maxTilt={4}>
+            <SpotlightCard key={article.id} delayIndex={index + 1} maxTilt={4}>
               <ArticleAdminCard
                 title={article.titre}
                 date={formatDate(article.dateCreation, { day: 'numeric', month: 'long', year: 'numeric' })}
@@ -146,7 +146,7 @@ export default function AdminBlogPage() {
                 onShowViews={() => openReaders(article)}
                 onDelete={() => setArticleToDelete(article)}
               />
-            </TiltHoverCard>
+            </SpotlightCard>
           ))}
         </div>
       )}

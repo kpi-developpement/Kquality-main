@@ -1,4 +1,5 @@
 "use client";
+import { Activity, CircleAlert, DollarSign, Wrench } from 'lucide-react';
 
 import { useEffect, useMemo, useState } from 'react';
 import { getKpiGlobalAdmin, getAdminCqData, getContestationsCount } from '@/services/apiService';
@@ -6,7 +7,7 @@ import type { KpiArchiveDTO } from '@/types/api';
 import PageHeader from '@/components/ui/PageHeader/PageHeader';
 import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import SegmentedControl from '@/components/ui/SegmentedControl/SegmentedControl';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
 import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
@@ -19,10 +20,10 @@ import styles from './VueGlobale.module.css';
 const CQ_TABS = ['Audits tech', 'Check-voisinage', 'Expertises SAV', 'Taux de coupures'];
 type VisionMode = 'ADMIN' | 'PARTENAIRE';
 
-const ICON_RACC = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12" /></svg>;
-const ICON_SAV = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" /></svg>;
-const ICON_ALERT = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="12" r="10" /><path d="M12 8v4M12 16h.01" /></svg>;
-const ICON_MONEY = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" /></svg>;
+const ICON_RACC = <Activity strokeWidth={2.2} />;
+const ICON_SAV = <Wrench strokeWidth={2.2} />;
+const ICON_ALERT = <CircleAlert strokeWidth={2.2} />;
+const ICON_MONEY = <DollarSign strokeWidth={2.2} />;
 
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
   value: i + 1,
@@ -142,37 +143,37 @@ export default function VueGlobalePage() {
         </PageHeader>
 
         <div className={styles.kpiGrid}>
-          <TiltHoverCard delayIndex={1}>
+          <SpotlightCard delayIndex={1}>
             <ProgressRingCard label="Résultat CQ RACC" percent={racc.score} caption={`Bonus cumulé +${racc.bonus.toFixed(2)} %`} tone="gold" />
-          </TiltHoverCard>
-          <TiltHoverCard delayIndex={2}>
+          </SpotlightCard>
+          <SpotlightCard delayIndex={2}>
             <ProgressRingCard label="Résultat CQ SAV" percent={sav.score} caption={`Bonus cumulé +${sav.bonus.toFixed(2)} %`} tone="ink" />
-          </TiltHoverCard>
-          <TiltHoverCard delayIndex={3}>
+          </SpotlightCard>
+          <SpotlightCard delayIndex={3}>
             <PorcelainSapphireCard label="Contestations" value={contestationsCount.toLocaleString('fr-FR')} icon={ICON_ALERT} tone="amber" footnote={periodLabel} />
-          </TiltHoverCard>
-          <TiltHoverCard delayIndex={4}>
+          </SpotlightCard>
+          <SpotlightCard delayIndex={4}>
             <OnyxSpotlightCard
               label={visionMode === 'ADMIN' ? 'Pénalités estimées' : 'Pénalités MT SST'}
               value={`${totalCqPenalties.toLocaleString('fr-FR')} €`}
               caption={`Total CQ · ${periodLabel}`}
               icon={ICON_MONEY}
             />
-          </TiltHoverCard>
+          </SpotlightCard>
         </div>
 
         <div className={styles.insightGrid}>
-          <TiltHoverCard delayIndex={5} maxTilt={2}>
+          <SpotlightCard delayIndex={5} maxTilt={2}>
             <CqTrendChart dataRacc={trend.racc} dataSav={trend.sav} labels={trend.labels} isLoading={trendLoading} />
-          </TiltHoverCard>
-          <TiltHoverCard delayIndex={6} maxTilt={3}>
+          </SpotlightCard>
+          <SpotlightCard delayIndex={6} maxTilt={3}>
             <PenaltyLedgerCard
               detectees={totalCqPenalties}
               contestees={Math.floor(totalCqPenalties * 0.4)}
               validees={Math.floor(totalCqPenalties * 0.25)}
               vision={visionMode}
             />
-          </TiltHoverCard>
+          </SpotlightCard>
         </div>
 
         {loading ? (

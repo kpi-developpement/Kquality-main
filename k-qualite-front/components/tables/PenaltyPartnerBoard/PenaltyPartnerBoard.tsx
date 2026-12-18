@@ -61,7 +61,8 @@ export default function PenaltyPartnerBoard({ partners, sheets, selected, onSele
                         <span
                           key={s.key}
                           className={styles.segment}
-                          title={`${s.label} : ${formatAmount(v)}`}
+                          data-tip={formatAmount(v)}
+                          data-tip-title={s.label}
                           style={{ flexGrow: v, background: SEGMENT_TONES[i % SEGMENT_TONES.length] }}
                         />
                       ) : null;

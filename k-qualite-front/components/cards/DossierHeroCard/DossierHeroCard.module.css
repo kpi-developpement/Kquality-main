@@ -82,7 +82,7 @@
     radial-gradient(90% 70% at 100% 0%, rgba(212, 165, 72, 0.25), transparent 60%),
     var(--lacquer-gradient);
   box-shadow: 0 0 0 1px rgba(212, 165, 72, 0.4), 0 24px 44px -26px rgba(10, 21, 38, 0.9);
-  transition: transform var(--dur-med) var(--ease-spring), border-radius var(--dur-med) var(--ease-out);
+  transition: transform var(--dur-med) var(--ease-spring);
 }
 
 .dossierHeroCard:hover .impactMedallion { transform: rotate(-1.5deg) translateY(-4px); border-radius: 40px 12px 40px 12px; }

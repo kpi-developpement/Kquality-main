@@ -19,7 +19,7 @@
   cursor: pointer;
   background: var(--surface-card);
   box-shadow: inset 0 0 0 1px var(--hairline), 0 6px 16px -12px rgba(90, 63, 16, 0.4);
-  transition: box-shadow var(--dur-fast) ease;
+  transition: none;
 }
 
 .selectTrigger:hover,
@@ -51,7 +51,6 @@
   list-style: none;
   border-radius: 16px;
   background: rgba(255, 255, 255, 0.97);
-  backdrop-filter: blur(18px);
   box-shadow: inset 0 0 0 1px var(--hairline), 0 24px 48px -20px rgba(90, 63, 16, 0.45);
   opacity: 0;
   transform: translate3d(0, -8px, 0) scale(0.98);

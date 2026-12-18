@@ -17,7 +17,7 @@ import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import SegmentedControl from '@/components/ui/SegmentedControl/SegmentedControl';
 import EmptyState from '@/components/ui/EmptyState/EmptyState';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import NetBalanceCard from '@/components/cards/NetBalanceCard/NetBalanceCard';
 import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
@@ -208,16 +208,16 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
           </div>
 
           <div className={styles.statDeck}>
-            <TiltHoverCard delayIndex={1}>
+            <SpotlightCard delayIndex={1}>
               <NetBalanceCard label="Raccordement" balance={card.racc} />
-            </TiltHoverCard>
-            <TiltHoverCard delayIndex={2}>
+            </SpotlightCard>
+            <SpotlightCard delayIndex={2}>
               <NetBalanceCard label="SAV" balance={card.sav} />
-            </TiltHoverCard>
-            <TiltHoverCard delayIndex={3}>
+            </SpotlightCard>
+            <SpotlightCard delayIndex={3}>
               <NetBalanceCard label="Net total" balance={card.total} variant="lacquer" />
-            </TiltHoverCard>
-            <TiltHoverCard delayIndex={4}>
+            </SpotlightCard>
+            <SpotlightCard delayIndex={4}>
               {card.kind === 'GLOBAL' ? (
                 <EngravedMedallionCard
                   label="Partenaires classés"
@@ -234,8 +234,8 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
                   footnote={card.rank ? `sur ${formatCount(data?.partnerCount)} partenaires` : 'Hors classement'}
                 />
               )}
-            </TiltHoverCard>
-            <TiltHoverCard delayIndex={5}>
+            </SpotlightCard>
+            <SpotlightCard delayIndex={5}>
               <TicketStubCard
                 label="Volume RDV"
                 value={formatCount(card.rdvVolume)}
@@ -244,7 +244,7 @@ export default function ContratQualityWorkspace({ mode }: { mode: 'admin' | 'par
                 chip={`${formatCount(card.savVolume)} SAV`}
                 footnote="Rendez-vous raccordement"
               />
-            </TiltHoverCard>
+            </SpotlightCard>
           </div>
 
           <div className={styles.viewBar}>

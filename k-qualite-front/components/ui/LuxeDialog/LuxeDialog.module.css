@@ -10,8 +10,7 @@
 .dialogScrim {
   position: absolute;
   inset: 0;
-  background: rgba(20, 17, 13, 0.42);
-  backdrop-filter: blur(6px);
+  background: rgba(9, 18, 36, 0.5);
   animation: scrimFade var(--dur-med) var(--ease-out) both;
 }
 

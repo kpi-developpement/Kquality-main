@@ -1,4 +1,4 @@
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import type { StatCardProps } from '@/components/cards/statCardProps';
 import styles from './EngravedMedallionCard.module.css';
 
@@ -13,7 +13,7 @@ export default function EngravedMedallionCard({ label, value, icon, tone = 'gold
       </div>
       <div className={styles.medallionText}>
         <p className={styles.medallionLabel}>{label}</p>
-        <p className={styles.medallionValue}><RollingValue value={value} /></p>
+        <p className={styles.medallionValue}><RollingNumber value={value} /></p>
         {footnote && <p className={styles.medallionNote}>{footnote}</p>}
       </div>
       {chip && <span className={styles.medallionChip}>{chip}</span>}

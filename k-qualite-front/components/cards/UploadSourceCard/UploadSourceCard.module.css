@@ -14,9 +14,7 @@
   box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
   cursor: pointer;
   transition:
-    transform var(--dur-med) var(--ease-spring),
-    border-radius var(--dur-med) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out);
+    transform var(--dur-med) var(--ease-spring);
 }
 
 .gold { --tone: var(--gold-500); }
@@ -48,7 +46,7 @@
   color: var(--tone);
   background: linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--tone) 12%, white));
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent), 0 12px 22px -14px var(--tone);
-  transition: transform var(--dur-med) var(--ease-spring), border-radius var(--dur-med) var(--ease-out);
+  transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-med);
 }
 
 .sourceTitle {
@@ -88,7 +86,7 @@
   border-radius: 50%;
   color: var(--tone);
   background: color-mix(in srgb, var(--tone) 10%, white);
-  transition: transform var(--dur-med) var(--ease-spring), background-color var(--dur-med);
+  transition: transform var(--dur-med) var(--ease-spring);
 }
 
 @media (hover: hover) {

@@ -1,4 +1,4 @@
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import type { StatCardProps } from '@/components/cards/statCardProps';
 import styles from './FoilRibbonCard.module.css';
 
@@ -12,7 +12,7 @@ export default function FoilRibbonCard({ label, value, icon, tone = 'gold', chip
         <p className={styles.ribbonLabel}>{label}</p>
         <span className={styles.ribbonGlyph}>{icon}</span>
       </header>
-      <p className={styles.ribbonValue}><RollingValue value={value} /></p>
+      <p className={styles.ribbonValue}><RollingNumber value={value} /></p>
       <footer className={styles.ribbonFooter}>
         {footnote && <span className={styles.ribbonNote}>{footnote}</span>}
         {chip && <span className={styles.ribbonChip}>{chip}</span>}

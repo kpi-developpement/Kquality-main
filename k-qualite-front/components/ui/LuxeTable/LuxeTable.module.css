@@ -3,7 +3,6 @@
   position: relative;
   border-radius: var(--radius-xl);
   background: var(--surface-glass);
-  backdrop-filter: blur(16px);
   box-shadow: var(--shadow-soft);
   outline: 1px solid var(--hairline);
   outline-offset: -1px;
@@ -44,7 +43,6 @@
   padding: 16px 14px;
   text-align: left;
   white-space: nowrap;
-  backdrop-filter: blur(10px);
 }
 
 .luxeTable td {
@@ -172,4 +170,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .luxeTable tbody tr, .skeletonLine { animation: none; }
+}
+
+/* Rendu différé hors écran : les longs tableaux ne coûtent rien tant qu'on n'y défile pas */
+.tableShell {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 720px;
 }

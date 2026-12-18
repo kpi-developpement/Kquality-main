@@ -1,4 +1,4 @@
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import type { StatCardProps } from '@/components/cards/statCardProps';
 import styles from './TicketStubCard.module.css';
 
@@ -9,7 +9,7 @@ export default function TicketStubCard({ label, value, icon, tone = 'gold', chip
       <div className={styles.ticketBody}>
       <div className={styles.ticketMain}>
         <p className={styles.ticketLabel}>{label}</p>
-        <p className={styles.ticketValue}><RollingValue value={value} /></p>
+        <p className={styles.ticketValue}><RollingNumber value={value} /></p>
         {footnote && <p className={styles.ticketNote}>{footnote}</p>}
       </div>
       <div className={styles.ticketStub}>

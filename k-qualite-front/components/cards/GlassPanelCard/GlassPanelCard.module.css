@@ -4,7 +4,6 @@
   flex-direction: column;
   border-radius: var(--radius-lg);
   background: var(--surface-glass);
-  backdrop-filter: blur(16px) saturate(1.2);
   box-shadow: var(--shadow-soft);
   outline: 1px solid var(--hairline);
   outline-offset: -1px;

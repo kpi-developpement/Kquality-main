@@ -15,7 +15,7 @@ import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
 import TicketStubCard from '@/components/cards/TicketStubCard/TicketStubCard';
@@ -167,18 +167,18 @@ export default function AdminArbitragePage() {
       </PageHeader>
 
       <div className={styles.kpiGrid}>
-        <TiltHoverCard delayIndex={1}>
+        <SpotlightCard delayIndex={1}>
           <OnyxSpotlightCard label="Impact financier bloqué" value={formatEuro(stats.blocked)} caption="Montant des dossiers en attente" icon={<LuxeIcon name="lock" />} />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={2}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={2}>
           <TicketStubCard label="En attente" value={String(stats.pending)} icon={<LuxeIcon name="clock" />} tone="amber" chip={stats.pending > 0 ? 'À traiter' : undefined} footnote="Dossiers à arbitrer" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={3}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={3}>
           <EngravedMedallionCard label="Acceptées" value={String(stats.accepted)} icon={<LuxeIcon name="checkCircle" />} tone="emerald" footnote="Pénalités annulées" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={4}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={4}>
           <FoilRibbonCard label="Refusées" value={String(stats.refused)} icon={<LuxeIcon name="octagonX" />} tone="ruby" footnote="Pénalités maintenues" />
-        </TiltHoverCard>
+        </SpotlightCard>
       </div>
 
       <LuxeTableShell

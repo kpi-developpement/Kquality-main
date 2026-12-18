@@ -1,5 +1,6 @@
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { CqBalance } from '@/types/contratQuality';
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import { formatSignedPct, netTone } from '@/lib/contratQuality';
 import styles from './NetBalanceCard.module.css';
 
@@ -21,17 +22,17 @@ export default function NetBalanceCard({ label, balance, variant = 'ivory' }: Ne
         <p className={styles.balanceLabel}>{label}</p>
         <span className={styles.balanceMeasured}>{balance.measuredCount} mesurés</span>
       </header>
-      <p className={styles.balanceNet}><RollingValue value={formatSignedPct(balance.netPct)} /></p>
+      <p className={styles.balanceNet}><RollingNumber value={formatSignedPct(balance.netPct)} /></p>
       <div className={styles.balanceBeams}>
         <div className={styles.beamRow}>
-          <span className={styles.beamLabel}>▲ {balance.bonusCount}</span>
+          <span className={styles.beamLabel}><ArrowUp size={12} strokeWidth={2.6} aria-hidden="true" /> {balance.bonusCount}</span>
           <span className={styles.beamTrack}>
             <span className={`${styles.beamFill} ${styles.beamBonus}`} style={{ ['--ratio' as string]: Math.abs(balance.bonusPct) / scale }} />
           </span>
           <span className={styles.beamValue}>{formatSignedPct(balance.bonusPct)}</span>
         </div>
         <div className={styles.beamRow}>
-          <span className={styles.beamLabel}>▼ {balance.malusCount}</span>
+          <span className={styles.beamLabel}><ArrowDown size={12} strokeWidth={2.6} aria-hidden="true" /> {balance.malusCount}</span>
           <span className={styles.beamTrack}>
             <span className={`${styles.beamFill} ${styles.beamMalus}`} style={{ ['--ratio' as string]: Math.abs(balance.malusPct) / scale }} />
           </span>

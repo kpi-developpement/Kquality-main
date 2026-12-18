@@ -1,4 +1,4 @@
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import type { StatCardProps } from '@/components/cards/statCardProps';
 import styles from './PorcelainSapphireCard.module.css';
 
@@ -12,7 +12,7 @@ export default function PorcelainSapphireCard({ label, value, icon, tone = 'ink'
         <span className={styles.porcelainIcon}>{icon}</span>
         {chip && <span className={styles.porcelainChip}>{chip}</span>}
       </header>
-      <p className={styles.porcelainValue}><RollingValue value={value} /></p>
+      <p className={styles.porcelainValue}><RollingNumber value={value} /></p>
       <p className={styles.porcelainLabel}>{label}</p>
       {footnote && <p className={styles.porcelainNote}>{footnote}</p>}
     </article>

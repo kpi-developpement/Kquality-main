@@ -42,3 +42,41 @@
     transform: none;
   }
 }
+
+/* =====================================================================
+ * VAGUE DE RÉVÉLATION (lib/motion/revealDirector.ts)
+ * Sections et cartes montent de 14px en cascade de 45ms, une seule fois.
+ * La propriété `translate` est animée (pas `transform`) pour ne jamais
+ * entrer en conflit avec l'inclinaison 3D des cartes.
+ * ===================================================================== */
+html[data-reveal-ready] [data-reveal]:not([data-revealed]) {
+  opacity: 0;
+}
+
+/* Jauges, anneaux et courbes attendent l'entrée dans le viewport pour s'animer */
+html[data-reveal-ready] [data-reveal]:not([data-revealed]) * {
+  animation-play-state: paused;
+}
+
+html[data-reveal-ready] [data-reveal][data-revealed] {
+  animation: kqStaggerRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(var(--reveal-i, 0) * 45ms);
+}
+
+@keyframes kqStaggerRise {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-reveal-ready] [data-reveal]:not([data-revealed]) { opacity: 1; }
+  html[data-reveal-ready] [data-reveal][data-revealed] { animation: none; }
+}
+
+/* Au-delà de 40 lignes, aucune animation d'entrée : le changement de filtre reste instantané */
+.main-content tbody tr:nth-child(n + 41),
+.main-content tbody tr:nth-child(n + 41) > td * {
+  animation: none !important;
+}

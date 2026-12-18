@@ -24,7 +24,7 @@
   color: var(--ink-900);
   background: rgba(255, 255, 255, 0.9);
   box-shadow: inset 0 0 0 1px var(--hairline), 0 10px 24px -20px rgba(90, 63, 16, 0.6);
-  transition: border-radius var(--dur-med) var(--ease-out), box-shadow var(--dur-fast);
+  transition: none;
 }
 
 .searchInput::placeholder { color: var(--ink-400); }

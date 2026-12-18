@@ -1,0 +1,27 @@
+.chapterFoldToggle:not(#kq) {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: var(--gold-300);
+  background: rgba(212, 175, 55, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(212, 175, 55, 0.35);
+  cursor: pointer;
+  translate: none;
+}
+
+.chapterFoldToggle svg {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chapterFoldToggle[aria-expanded='false'] svg { transform: rotate(-90deg); }
+
+.chapterFoldToggle:not(#kq):focus-visible { outline: 2px solid var(--gold-400); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chapterFoldToggle svg { transition: none; }
+}

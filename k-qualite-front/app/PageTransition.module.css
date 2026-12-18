@@ -1,0 +1,16 @@
+.pageTransition {
+  /* backwards (pas both) : aucune transformation ne reste après l’entrée, sinon les éléments fixed seraient piégés */
+  animation: pageEnter 220ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transform-origin: 50% 0;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.992);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pageTransition { animation: none; }
+}

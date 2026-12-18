@@ -1,0 +1,72 @@
+.spotlightStage {
+  height: 100%;
+  animation: spotlightRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.spotlightSurface {
+  --mx: 50%;
+  --my: 0%;
+  --px: 0;
+  --py: 0;
+  position: relative;
+  height: 100%;
+  border-radius: var(--radius-lg);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlightStage:hover .spotlightSurface {
+  transition-duration: 0.14s;
+  will-change: transform;
+}
+
+/* Reflet de feuille champagne qui suit le curseur */
+.foilSheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(242, 214, 150, 0.26), transparent 60%);
+  mix-blend-mode: soft-light;
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Liseré de 1px illuminé à l'endroit du curseur */
+.foilEdge {
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(220px circle at var(--mx) var(--my), rgba(212, 175, 55, 0.95), rgba(212, 175, 55, 0) 70%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlightStage:hover .foilSheen,
+.spotlightStage:hover .foilEdge { opacity: 1; }
+
+/* Parallaxe interne : icônes et valeurs flottent légèrement au-dessus de la carte */
+.spotlightSurface :is([class*='Icon'], [class*='icon'], [class*='Value'], [class*='value'], [class*='medallion']):not(table *) {
+  translate: calc(var(--px) * 7px) calc(var(--py) * 7px);
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes spotlightRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+}
+
+:global(html[data-perf='low']) .foilSheen,
+:global(html[data-perf='low']) .foilEdge { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlightStage { animation: none; }
+  .spotlightSurface { transition: none; }
+}
+
+@media (hover: none) {
+  .foilSheen, .foilEdge { display: none; }
+}

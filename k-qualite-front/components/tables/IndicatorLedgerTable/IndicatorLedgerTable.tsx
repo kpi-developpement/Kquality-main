@@ -1,4 +1,6 @@
+import { ArrowDown, ArrowUp, Diamond } from 'lucide-react';
 import type { CqBalance, CqIndicatorScore } from '@/types/contratQuality';
+import ChapterFoldToggle from '@/components/animations/ChapterFoldToggle/ChapterFoldToggle';
 import ObjectiveTrack from '@/components/ui/ObjectiveTrack/ObjectiveTrack';
 import BonusImpactPill from '@/components/ui/BonusImpactPill/BonusImpactPill';
 import { formatCount, formatIndicatorValue, formatSignedPct, groupIndicators, netTone } from '@/lib/contratQuality';
@@ -22,6 +24,17 @@ interface IndicatorLedgerTableProps {
  * Grand livre des indicateurs : un chapitre par famille (Rang 1, Rang 2, Qualité, SAV),
  * chaque ligne montre volume, résultat, rail d'objectif, part de marché et impact bonus / malus.
  */
+/** Contenu de cellule repliable : grid-template-rows 1fr → 0fr quand le chapitre est replié. */
+function CellFold({ children }: { children: React.ReactNode }) {
+  return (
+    <div className={styles.cellFold}>
+      <div className={styles.cellFoldInner}>
+        <div className={styles.cellPad}>{children}</div>
+      </div>
+    </div>
+  );
+}
+
 export default function IndicatorLedgerTable({ indicators, total, entityName, caption }: IndicatorLedgerTableProps) {
   const chapters = groupIndicators(indicators);
 
@@ -34,9 +47,9 @@ export default function IndicatorLedgerTable({ indicators, total, entityName, ca
           {caption && <p className={styles.ledgerCaption}>{caption}</p>}
         </div>
         <dl className={styles.ledgerLegend}>
-          <div><dt className={styles.legendBonus}>▲</dt><dd>Bonus</dd></div>
-          <div><dt className={styles.legendMalus}>▼</dt><dd>Malus</dd></div>
-          <div><dt className={styles.legendNeutral}>◆</dt><dd>Neutre</dd></div>
+          <div><dt className={styles.legendBonus}><ArrowUp size={12} strokeWidth={2.4} aria-hidden="true" /></dt><dd>Bonus</dd></div>
+          <div><dt className={styles.legendMalus}><ArrowDown size={12} strokeWidth={2.4} aria-hidden="true" /></dt><dd>Malus</dd></div>
+          <div><dt className={styles.legendNeutral}><Diamond size={11} strokeWidth={2.4} aria-hidden="true" /></dt><dd>Neutre</dd></div>
         </dl>
       </header>
 
@@ -69,6 +82,7 @@ export default function IndicatorLedgerTable({ indicators, total, entityName, ca
                       <span className={styles.totalMalus}>{formatSignedPct(chapter.malusPct)}</span>
                       <span className={`${styles.totalNet} ${styles[netTone(chapter.netPct)]}`}>Net {formatSignedPct(chapter.netPct)}</span>
                     </span>
+                    <ChapterFoldToggle label={chapter.title} />
                   </div>
                 </th>
               </tr>
@@ -80,37 +94,54 @@ export default function IndicatorLedgerTable({ indicators, total, entityName, ca
                   style={{ ['--row-index' as string]: rowIndex }}
                 >
                   <td>
-                    <div className={styles.indicatorName}>
-                      <span className={styles.indicatorShort}>{indicator.shortLabel}</span>
-                      <span className={styles.indicatorLabel}>{indicator.label}</span>
-                      <span className={styles.indicatorFormula} role="note">ƒ {indicator.formula}</span>
-                    </div>
+                    <CellFold>
+                      <div
+                        className={styles.indicatorName}
+                        data-tip={`ƒ ${indicator.formula}\nRésultat : ${formatIndicatorValue(indicator)}`}
+                        data-tip-title={indicator.shortLabel}
+                      >
+                        <span className={styles.indicatorShort}>{indicator.shortLabel}</span>
+                        <span className={styles.indicatorLabel}>{indicator.label}</span>
+                      </div>
+                    </CellFold>
                   </td>
                   <td className={styles.center}>
-                    {indicator.zone ? <span className={styles.zoneGem}>{indicator.zone}</span> : <span className={styles.muted}>—</span>}
+                    <CellFold>
+                      {indicator.zone ? <span className={styles.zoneGem}>{indicator.zone}</span> : <span className={styles.muted}>—</span>}
+                    </CellFold>
                   </td>
                   <td className={styles.numeric}>
-                    <span className={styles.volumePair}>
-                      <span>{formatCount(indicator.num)}</span>
-                      <span className={styles.volumeSlash}>/</span>
-                      <span className={styles.volumeDen}>{formatCount(indicator.denum)}</span>
-                    </span>
+                    <CellFold>
+                      <span className={styles.volumePair}>
+                        <span>{formatCount(indicator.num)}</span>
+                        <span className={styles.volumeSlash}>/</span>
+                        <span className={styles.volumeDen}>{formatCount(indicator.denum)}</span>
+                      </span>
+                    </CellFold>
                   </td>
                   <td className={styles.numeric}>
-                    <span className={styles.resultFigure}>{formatIndicatorValue(indicator)}</span>
+                    <CellFold>
+                      <span className={styles.resultFigure}>{formatIndicatorValue(indicator)}</span>
+                    </CellFold>
                   </td>
                   <td>
-                    <ObjectiveTrack indicator={indicator} />
+                    <CellFold>
+                      <ObjectiveTrack indicator={indicator} />
+                    </CellFold>
                   </td>
                   <td className={styles.numeric}>
-                    {indicator.pdm > 0 ? (
-                      <span className={styles.pdmValue}>{(indicator.pdm * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</span>
-                    ) : (
-                      <span className={styles.muted}>—</span>
-                    )}
+                    <CellFold>
+                      {indicator.pdm > 0 ? (
+                        <span className={styles.pdmValue}>{(indicator.pdm * 100).toLocaleString('fr-FR', { maximumFractionDigits: 1 })} %</span>
+                      ) : (
+                        <span className={styles.muted}>—</span>
+                      )}
+                    </CellFold>
                   </td>
                   <td className={styles.numeric}>
-                    <BonusImpactPill status={indicator.status} pct={indicator.bonusPct} />
+                    <CellFold>
+                      <BonusImpactPill status={indicator.status} pct={indicator.bonusPct} />
+                    </CellFold>
                   </td>
                 </tr>
               ))}

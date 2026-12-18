@@ -1,4 +1,5 @@
 import LuxeIcon, { type LuxeIconName } from '@/components/ui/LuxeIcon/LuxeIcon';
+import MorphingActiveHalo from '@/components/animations/MorphingActiveHalo/MorphingActiveHalo';
 import type { CardTone } from '@/components/cards/cardTones';
 import styles from './SheetSelectorCard.module.css';
 
@@ -24,10 +25,12 @@ interface SheetSelectorCardProps {
   active: boolean;
   finish?: SheetFinish;
   onSelect: () => void;
+  /** Groupe du liseré d'or qui glisse vers la carte active. */
+  haloGroup?: string;
 }
 
 /** Carte-onglet : sélectionne une feuille de données. Active = écrin onyx et liseré d'or. */
-export default function SheetSelectorCard({ icon, title, value, caption, share, tone = 'gold', active, finish = 'enamel', onSelect }: SheetSelectorCardProps) {
+export default function SheetSelectorCard({ icon, title, value, caption, share, tone = 'gold', active, finish = 'enamel', onSelect, haloGroup = 'sheet-selector' }: SheetSelectorCardProps) {
   return (
     <button
       type="button"
@@ -37,6 +40,7 @@ export default function SheetSelectorCard({ icon, title, value, caption, share, 
       className={`${styles.sheetSelectorCard} ${styles[tone]} ${FINISH_CLASS[finish]} ${active ? styles.isActive : ''}`}
       onClick={onSelect}
     >
+      {active && <MorphingActiveHalo group={haloGroup} />}
       <span className={styles.selectorTop}>
         <span className={styles.selectorGlyph}>
           <LuxeIcon name={icon} size={19} />

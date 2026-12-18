@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, CircleSlash, Diamond } from 'lucide-react';
 import type { CqIndicatorStatus } from '@/types/contratQuality';
 import { formatSignedPct, STATUS_LABEL } from '@/lib/contratQuality';
 import styles from './BonusImpactPill.module.css';
@@ -8,7 +9,15 @@ export default function BonusImpactPill({ status, pct }: { status: CqIndicatorSt
   return (
     <span className={`${styles.bonusImpactPill} ${cls}`} data-no-morph>
       <span className={styles.impactGlyph} aria-hidden="true">
-        {status === 'BONUS' ? '▲' : status === 'MALUS' ? '▼' : status === 'NO_DATA' ? '∅' : '◆'}
+        {status === 'BONUS' ? (
+          <ArrowUp size={11} strokeWidth={2.6} />
+        ) : status === 'MALUS' ? (
+          <ArrowDown size={11} strokeWidth={2.6} />
+        ) : status === 'NO_DATA' ? (
+          <CircleSlash size={11} strokeWidth={2.4} />
+        ) : (
+          <Diamond size={10} strokeWidth={2.6} />
+        )}
       </span>
       <span className={styles.impactValue}>{status === 'NO_DATA' ? STATUS_LABEL.NO_DATA : formatSignedPct(pct)}</span>
     </span>

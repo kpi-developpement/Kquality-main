@@ -121,7 +121,7 @@
   background: var(--gold-gradient);
   box-shadow: 0 0 0 4px rgba(212, 165, 72, 0.16), 0 10px 22px -8px rgba(212, 165, 72, 0.8);
   transform: translate3d(0, calc(var(--active-index) * var(--stop-size)), 0);
-  transition: transform 0.6s var(--ease-spring), opacity var(--dur-fast);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity var(--dur-fast);
 }
 
 .stopTrack[data-has-active='false'] .goldBead { opacity: 0; }
@@ -284,4 +284,14 @@
 @media (prefers-reduced-motion: reduce) {
   .lacquerDock, .sealEngraving { animation: none; }
   .goldBead { transition: none; }
+}
+
+/* Icônes magnétiques : attirées de ±4px vers le curseur (translate uniquement) */
+.dockStop svg {
+  translate: var(--magnet-x, 0px) var(--magnet-y, 0px);
+  transition: translate 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dockStop svg { transition: none; translate: none; }
 }

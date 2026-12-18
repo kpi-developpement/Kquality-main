@@ -18,7 +18,7 @@
   --kq-gold-600: #9a6f1f;
   --kq-gold-700: #7a5716;
   --kq-accent: var(--kq-gold-500);
-  --kq-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --kq-ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
   --kq-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --kq-morph: 0.5s;
 }
@@ -97,7 +97,7 @@
 
   /* Éléments À L'INTÉRIEUR des cartes */
   :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='icon' i], [class*='Icon']):not(svg):not(#kq) {
-    transition: border-radius 0.6s var(--kq-ease-spring), rotate 0.6s var(--kq-ease-spring), scale 0.6s var(--kq-ease-spring), box-shadow 0.4s ease;
+    transition: rotate 0.6s var(--kq-ease-spring), scale 0.6s var(--kq-ease-spring);
   }
 
   :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is([class*='icon' i], [class*='Icon']):not(svg):not(#kq) {
@@ -152,37 +152,55 @@
     scale: 1.15;
   }
 
-  /* ================= LIGNES DE TABLEAU : bande dorée + teinte ivoire ================= */
+  /* ================= LIGNES DE TABLEAU : projecteur exécutif (CSS pur) =================
+   * Barre d'or de 3px qui se déploie depuis le centre (scaleY), teinte ivoire,
+   * et les lignes voisines s'effacent doucement. Uniquement transform / opacity. */
   tbody tr:not(#kq) {
-    transition: translate 0.45s var(--kq-ease-spring);
+    transition: translate 0.45s var(--kq-ease-spring), opacity 0.35s ease;
   }
 
   tbody tr > td {
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    transition: background-color 0.3s ease;
+  }
+
+  tbody tr > td:first-child {
+    position: relative;
+  }
+
+  tbody tr > td:first-child::after {
+    content: '';
+    position: absolute;
+    top: 18%;
+    bottom: 18%;
+    left: 0;
+    width: 3px;
+    border-radius: 3px;
+    background: linear-gradient(180deg, #e6c47a, #d4af37 55%, #b8862b);
+    transform: scaleY(0);
+    transform-origin: 50% 50%;
+    transition: transform 0.45s var(--kq-ease-spring);
+    pointer-events: none;
   }
 
   tbody tr:not(#kq):hover {
-    translate: 4px 0;
+    translate: 3px 0;
   }
 
   tbody tr:hover > td {
-    background-color: rgba(248, 238, 211, 0.55);
+    background-color: rgba(248, 238, 211, 0.5);
   }
 
-  tbody tr:hover > td:first-child {
-    box-shadow: inset 3px 0 0 var(--kq-gold-500);
-    border-top-left-radius: 10px;
-    border-bottom-left-radius: 10px;
+  tbody tr:hover > td:first-child::after {
+    transform: scaleY(1);
   }
 
-  tbody tr:hover > td:last-child {
-    border-top-right-radius: 10px;
-    border-bottom-right-radius: 10px;
+  tbody:hover > tr:not(:hover):not(#kq) {
+    opacity: 0.72;
   }
 
   /* ================= BADGES : la pilule devient une plaque ciselée ================= */
   :is([class*='badge' i], [class*='pill' i], [class*='status' i]):not(div):not(#kq) {
-    transition: border-radius 0.45s var(--kq-ease-spring), scale 0.45s var(--kq-ease-spring), box-shadow 0.3s ease;
+    transition: scale 0.45s var(--kq-ease-spring);
   }
 
   :is([class*='badge' i], [class*='pill' i], [class*='status' i]):not(div):not(#kq):hover {

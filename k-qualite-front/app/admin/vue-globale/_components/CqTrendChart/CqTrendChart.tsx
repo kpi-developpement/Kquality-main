@@ -1,3 +1,4 @@
+import { ChartLine } from 'lucide-react';
 import GlassPanelCard from '@/components/cards/GlassPanelCard/GlassPanelCard';
 import styles from './CqTrendChart.module.css';
 
@@ -34,12 +35,7 @@ function smoothPath(data: number[]) {
   return path;
 }
 
-const CHART_ICON = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 3v18h18" />
-    <path d="M7 15l4-4 3 3 5-6" />
-  </svg>
-);
+const CHART_ICON = <ChartLine strokeWidth={2} aria-hidden="true" />;
 
 /** Graphique d'évolution du CQ (RACC en or, SAV en onyx) sur 6 mois. */
 export default function CqTrendChart({ dataRacc, dataSav, labels, isLoading }: CqTrendChartProps) {
@@ -107,6 +103,16 @@ export default function CqTrendChart({ dataRacc, dataSav, labels, isLoading }: C
             <title>{`RACC ${labels[i]} : ${val.toFixed(2)} %`}</title>
           </circle>
         ))}
+        {dataRacc.length > 0 && (
+          <g
+            className={styles.latestPulse}
+            style={{ transform: `translate(${getX(dataRacc.length - 1, dataRacc.length)}px, ${getY(dataRacc[dataRacc.length - 1])}px)` }}
+            aria-hidden="true"
+          >
+            <circle r="6" className={styles.pulseHalo} />
+            <circle r="6" className={`${styles.pulseHalo} ${styles.pulseHaloLate}`} />
+          </g>
+        )}
 
         {labels.map((label, i) => (
           <text key={label + i} x={getX(i, labels.length)} y={HEIGHT + 30} textAnchor="middle" className={styles.axisText}>{label}</text>

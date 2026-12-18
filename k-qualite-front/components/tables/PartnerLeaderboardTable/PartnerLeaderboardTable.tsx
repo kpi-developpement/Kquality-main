@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp } from 'lucide-react';
 import type { CqPartnerScorecard } from '@/types/contratQuality';
 import DivergingNetBar from '@/components/ui/DivergingNetBar/DivergingNetBar';
 import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
@@ -72,8 +73,8 @@ export default function PartnerLeaderboardTable({ partners, selected, onSelect }
                   <td><DivergingNetBar value={partner.sav.netPct} scale={scale} /></td>
                   <td className={styles.center}>
                     <span className={styles.tally}>
-                      <span className={styles.tallyBonus}>▲ {partner.total.bonusCount}</span>
-                      <span className={styles.tallyMalus}>▼ {partner.total.malusCount}</span>
+                      <span className={styles.tallyBonus}><ArrowUp size={12} strokeWidth={2.6} aria-hidden="true" /> {partner.total.bonusCount}</span>
+                      <span className={styles.tallyMalus}><ArrowDown size={12} strokeWidth={2.6} aria-hidden="true" /> {partner.total.malusCount}</span>
                     </span>
                   </td>
                   <td className={styles.numeric}>

@@ -13,7 +13,7 @@ import SearchField from '@/components/ui/SearchField/SearchField';
 import SegmentedControl from '@/components/ui/SegmentedControl/SegmentedControl';
 import EmptyState from '@/components/ui/EmptyState/EmptyState';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import ImpactBreakdownCard from '@/components/cards/ImpactBreakdownCard/ImpactBreakdownCard';
 import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
@@ -152,7 +152,7 @@ export default function PenaltyWorkspace({ mode }: { mode: 'admin' | 'partner' }
       ) : (
         <div className={`${styles.workspaceBody} ${loading ? styles.isRefreshing : ''}`}>
           <div className={styles.overviewGrid}>
-            <TiltHoverCard delayIndex={1} maxTilt={3}>
+            <SpotlightCard delayIndex={1} maxTilt={3}>
               <ImpactBreakdownCard
                 eyebrow={`Montant total · ${entityName}`}
                 total={formatAmount(summary.amount)}
@@ -168,9 +168,9 @@ export default function PenaltyWorkspace({ mode }: { mode: 'admin' | 'partner' }
                   </LuxeButton>
                 }
               />
-            </TiltHoverCard>
+            </SpotlightCard>
             <div className={styles.kpiStack}>
-              <TiltHoverCard delayIndex={2}>
+              <SpotlightCard delayIndex={2}>
                 <EngravedMedallionCard
                   label="Interventions pénalisées"
                   value={summary.penalized.toLocaleString('fr-FR')}
@@ -178,8 +178,8 @@ export default function PenaltyWorkspace({ mode }: { mode: 'admin' | 'partner' }
                   tone="ruby"
                   footnote={`sur ${summary.lines.toLocaleString('fr-FR')} contrôlée(s) · ${summary.lines > 0 ? Math.round((summary.penalized / summary.lines) * 100) : 0} %`}
                 />
-              </TiltHoverCard>
-              <TiltHoverCard delayIndex={3}>
+              </SpotlightCard>
+              <SpotlightCard delayIndex={3}>
                 <FoilRibbonCard
                   label="Montant moyen"
                   value={formatAmount(Math.round(summary.average * 100) / 100)}
@@ -187,8 +187,8 @@ export default function PenaltyWorkspace({ mode }: { mode: 'admin' | 'partner' }
                   tone="amber"
                   footnote="Par intervention pénalisée"
                 />
-              </TiltHoverCard>
-              <TiltHoverCard delayIndex={4}>
+              </SpotlightCard>
+              <SpotlightCard delayIndex={4}>
                 <TicketStubCard
                   label="Pénalité maximale"
                   value={formatAmount(summary.maxAmount)}
@@ -197,7 +197,7 @@ export default function PenaltyWorkspace({ mode }: { mode: 'admin' | 'partner' }
                   chip={`${summary.sheets.length} feuille(s)`}
                   footnote="Montant le plus élevé du mois"
                 />
-              </TiltHoverCard>
+              </SpotlightCard>
             </div>
           </div>
 

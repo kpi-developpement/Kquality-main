@@ -3,7 +3,6 @@
   margin-bottom: 32px;
   border-radius: var(--radius-xl);
   background: var(--surface-glass);
-  backdrop-filter: blur(16px);
   box-shadow: var(--shadow-soft);
   outline: 1px solid var(--hairline);
   outline-offset: -1px;
@@ -82,7 +81,6 @@
   z-index: 2;
   padding: 16px 14px;
   text-align: left;
-  backdrop-filter: blur(10px);
 }
 
 .ledgerTable td {

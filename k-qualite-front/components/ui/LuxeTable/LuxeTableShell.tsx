@@ -38,7 +38,7 @@ export default function LuxeTableShell({
       ) : isEmpty ? (
         <EmptyState icon={emptyIcon} title={emptyTitle} hint={emptyHint} />
       ) : (
-        <div className={styles.tableScroller} style={maxHeight ? { maxHeight } : undefined}>
+        <div className={styles.tableScroller} style={maxHeight ? { maxHeight } : undefined} data-lenis-prevent={maxHeight ? true : undefined}>
           {children}
         </div>
       )}

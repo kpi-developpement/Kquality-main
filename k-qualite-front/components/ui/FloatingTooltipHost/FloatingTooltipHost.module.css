@@ -1,0 +1,35 @@
+/* L'une des deux seules surfaces autorisées à utiliser backdrop-filter. */
+.floatingTooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  display: grid;
+  gap: 3px;
+  max-width: 320px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ivory-50);
+  background: rgba(14, 27, 52, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 18px 36px -18px rgba(10, 22, 48, 0.7), inset 0 1px 0 rgba(212, 175, 55, 0.28);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.floatingTooltip[data-visible='true'] { opacity: 1; }
+
+.tipTitle {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.tipBody { font-weight: 600; white-space: pre-line; }

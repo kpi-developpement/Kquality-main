@@ -16,7 +16,7 @@ import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
 import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
 import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
@@ -171,13 +171,13 @@ export default function ErreursPage() {
       </PageHeader>
 
       <div className={styles.kpiGrid}>
-        <TiltHoverCard delayIndex={1}>
+        <SpotlightCard delayIndex={1}>
           <OnyxSpotlightCard label="Impact financier" value={formatPenalty(stats.impact)} caption={`${filtered.length} erreur(s) dans la sélection`} icon={<LuxeIcon name="money" />} />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={2}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={2}>
           <FoilRibbonCard label="À traiter" value={String(stats.open)} icon={<LuxeIcon name="clock" />} tone="amber" footnote="À valider ou contester" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={3}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={3}>
           <PorcelainSapphireCard
             label="Échéance < 48 h"
             value={String(stats.urgent)}
@@ -186,7 +186,7 @@ export default function ErreursPage() {
             chip={stats.urgent > 0 ? 'Urgent' : undefined}
             footnote="Délai de contestation bientôt écoulé"
           />
-        </TiltHoverCard>
+        </SpotlightCard>
       </div>
 
       <LuxeTableShell

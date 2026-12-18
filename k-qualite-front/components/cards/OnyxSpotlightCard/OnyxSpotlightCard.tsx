@@ -1,4 +1,4 @@
-import RollingValue from '@/components/animations/RollingValue/RollingValue';
+import RollingNumber from '@/components/animations/RollingNumber/RollingNumber';
 import styles from './OnyxSpotlightCard.module.css';
 
 interface OnyxSpotlightCardProps {
@@ -17,7 +17,7 @@ export default function OnyxSpotlightCard({ label, value, caption, icon }: OnyxS
         {icon && <span className={styles.onyxIcon}>{icon}</span>}
         <p className={styles.onyxLabel}>{label}</p>
       </header>
-      <p className={styles.onyxValue}><RollingValue value={value} /></p>
+      <p className={styles.onyxValue}><RollingNumber value={value} /></p>
       {caption && <p className={styles.onyxCaption}>{caption}</p>}
     </article>
   );

@@ -9,7 +9,7 @@
   border-radius: var(--radius-lg);
   background: linear-gradient(160deg, #ffffff, var(--ivory-50));
   box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
-  transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-med) ease;
+  transition: transform var(--dur-med) var(--ease-spring);
 }
 
 .netBalanceCard::after {
@@ -89,7 +89,7 @@
   font-variant-numeric: tabular-nums;
 }
 
-.beamLabel { color: var(--ink-500); }
+.beamLabel { display: inline-flex; align-items: center; gap: 3px; color: var(--ink-500); }
 .lacquer .beamLabel { color: rgba(255, 255, 255, 0.7); }
 
 .beamTrack {

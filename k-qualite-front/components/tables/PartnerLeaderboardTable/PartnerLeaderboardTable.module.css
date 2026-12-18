@@ -111,7 +111,7 @@
   letter-spacing: 0.04em;
   color: var(--gold-300);
   background: var(--lacquer-gradient);
-  transition: transform var(--dur-med) var(--ease-spring), border-radius var(--dur-med) ease;
+  transition: transform var(--dur-med) var(--ease-spring);
 }
 
 .leaderRow:hover .partnerMonogram { transform: rotate(8deg) scale(1.06); border-radius: 50%; }
@@ -153,6 +153,7 @@
   font-variant-numeric: tabular-nums;
 }
 
+.tallyBonus, .tallyMalus { display: inline-flex; align-items: center; gap: 3px; }
 .tallyBonus { color: var(--emerald-deep); }
 .tallyMalus { color: var(--ruby-500); }
 

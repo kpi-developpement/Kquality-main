@@ -9,7 +9,7 @@ interface PageFrameProps {
 export default function PageFrame({ children, width = 'wide' }: PageFrameProps) {
   return (
     <div className={styles.pageFrame}>
-      <div className={`${styles.frameContainer} ${styles[width]}`}>{children}</div>
+      <div className={`${styles.frameContainer} ${styles[width]}`} data-page-frame="">{children}</div>
     </div>
   );
 }

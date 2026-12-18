@@ -61,3 +61,8 @@ a {
 .main-content::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* Défilement inertiel (Lenis) sur la zone principale */
+.main-content.lenis-smooth { scroll-behavior: auto !important; }
+.main-content.lenis-stopped { overflow: hidden; }
+[data-lenis-prevent] { overscroll-behavior: contain; }

@@ -13,7 +13,7 @@ import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
 import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import LuxeTableShell from '@/components/ui/LuxeTable/LuxeTableShell';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import EngravedMedallionCard from '@/components/cards/EngravedMedallionCard/EngravedMedallionCard';
 import KpiStatCard from '@/components/cards/KpiStatCard/KpiStatCard';
 import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
@@ -116,18 +116,18 @@ export default function UtilisateursPage() {
       </PageHeader>
 
       <div className={styles.kpiGrid}>
-        <TiltHoverCard delayIndex={1}>
+        <SpotlightCard delayIndex={1}>
           <KpiStatCard label="Comptes" value={String(users.length)} icon={<LuxeIcon name="users" />} footnote="Tous rôles confondus" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={2}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={2}>
           <EngravedMedallionCard label="Actifs" value={String(stats.active)} icon={<LuxeIcon name="checkShield" />} tone="emerald" footnote={`${users.length - stats.active} désactivé(s)`} />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={3}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={3}>
           <PorcelainSapphireCard label="Administrateurs" value={String(stats.admins)} icon={<LuxeIcon name="key" />} tone="ink" footnote="Contrôle total" />
-        </TiltHoverCard>
-        <TiltHoverCard delayIndex={4}>
+        </SpotlightCard>
+        <SpotlightCard delayIndex={4}>
           <TicketStubCard label="Partenaires" value={String(stats.partners)} icon={<LuxeIcon name="target" />} tone="amber" footnote="Comptes externes" />
-        </TiltHoverCard>
+        </SpotlightCard>
       </div>
 
       <LuxeTableShell

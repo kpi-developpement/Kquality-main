@@ -22,10 +22,21 @@
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px var(--btn-ring), var(--btn-shadow);
   cursor: pointer;
   transition:
-    border-radius var(--dur-med) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out),
-    box-shadow var(--dur-med) var(--ease-out),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
     opacity var(--dur-fast);
+}
+
+/* Halo champagne au survol : opacité d'une couche, jamais box-shadow animé */
+.luxeButton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1.5px rgba(255, 236, 190, 0.75), inset 0 -10px 18px -12px rgba(255, 236, 190, 0.6);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
 }
 
 .sm { min-height: 34px; padding: 0 14px; font-size: 12.5px; border-radius: 11px; }
@@ -73,9 +84,9 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
-  transform: translateX(-120%);
-  transition: transform 0.7s var(--ease-out);
+  background: linear-gradient(90deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-130%) skewX(-25deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
 }
 
@@ -83,20 +94,19 @@
 .quiet .sheen { background: linear-gradient(110deg, transparent 30%, rgba(230, 196, 122, 0.35) 50%, transparent 70%); }
 
 .label { position: relative; }
-.trailingIcon { transition: transform var(--dur-med) var(--ease-spring); }
+.trailingIcon { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
 
 @media (hover: hover) {
   .luxeButton:not(:disabled):hover {
-    border-radius: 999px;
     transform: translateY(-2px);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 0 0 1px var(--btn-ring), 0 0 0 5px rgba(230, 196, 122, 0.18), var(--btn-shadow);
   }
-  .luxeButton:not(:disabled):hover .sheen { transform: translateX(120%); }
+  .luxeButton:not(:disabled):hover::after { opacity: 1; }
+  .luxeButton:not(:disabled):hover .sheen { transform: translateX(130%) skewX(-25deg); }
   .luxeButton:not(:disabled):hover .trailingIcon { transform: translateX(4px); }
   .quiet:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--hairline-strong); background: var(--gold-50); }
 }
 
-.luxeButton:not(:disabled):active { transform: translateY(0) scale(0.98); }
+.luxeButton:not(:disabled):active { transform: translateY(0) scale(0.98); transition-duration: 0.12s; }
 
 .luxeButton:focus-visible {
   outline: 2px solid var(--gold-500);

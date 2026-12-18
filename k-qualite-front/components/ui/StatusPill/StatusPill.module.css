@@ -13,7 +13,7 @@
   color: var(--pill);
   background: var(--pill-soft);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--pill) 22%, transparent);
-  transition: border-radius var(--dur-med) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  transition: transform var(--dur-fast) var(--ease-out);
 }
 
 .statusDot {
@@ -33,4 +33,25 @@
 
 @media (hover: hover) {
   .statusPill:hover { border-radius: 6px; transform: translateY(-1px); }
+}
+
+/* Lueur tactile quand la ligne parente est survolée : couche d'opacité, rien d'autre */
+.statusPill { position: relative; isolation: isolate; }
+
+.statusPill::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, rgba(230, 196, 122, 0.45), transparent);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+:global(tbody tr:hover) .statusPill::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .statusPill::after { transition: none; }
 }

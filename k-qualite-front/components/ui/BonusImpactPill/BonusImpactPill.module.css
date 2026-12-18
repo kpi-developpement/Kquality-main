@@ -37,3 +37,24 @@
 :global(tr):hover .impactGlyph { transform: rotate(360deg); }
 
 .noData .impactGlyph { color: var(--ink-500); background: #ffffff; box-shadow: inset 0 0 0 1px var(--hairline-strong); }
+
+/* Lueur tactile quand la ligne parente est survolée : couche d'opacité, rien d'autre */
+.bonusImpactPill { position: relative; isolation: isolate; }
+
+.bonusImpactPill::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(closest-side, rgba(230, 196, 122, 0.45), transparent);
+  opacity: 0;
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+:global(tbody tr:hover) .bonusImpactPill::after { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .bonusImpactPill::after { transition: none; }
+}

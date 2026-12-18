@@ -1,5 +1,6 @@
 'use client';
 
+import { ChevronDown } from 'lucide-react';
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import styles from './GoldSelect.module.css';
@@ -106,9 +107,7 @@ export default function GoldSelect({ value, options, onChange, width = 'auto', l
         aria-label={label}
       >
         <span className={styles.selectValue}>{selectedOption?.label}</span>
-        <svg className={styles.chevron} viewBox="0 0 24 24" fill="none" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-          <polyline points="6 9 12 15 18 9" />
-        </svg>
+        <ChevronDown className={styles.chevron} strokeWidth={2.4} aria-hidden="true" />
       </button>
 
       {mounted &&

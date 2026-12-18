@@ -7,7 +7,11 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
-import GuillocheDialBg from "@/components/backgrounds/GuillocheDialBg/GuillocheDialBg";
+import SilkTopographyBg from "@/components/backgrounds/SilkTopographyBg/SilkTopographyBg";
+import MotionRuntime from "@/components/animations/MotionRuntime/MotionRuntime";
+import ScrollProgressLine from "@/components/animations/ScrollProgressLine/ScrollProgressLine";
+import RouteScrollReset from "@/components/animations/RouteScrollReset/RouteScrollReset";
+import FloatingTooltipHost from "@/components/ui/FloatingTooltipHost/FloatingTooltipHost";
 import { uiFont, displayFont } from "./fonts";
 
 export const metadata: Metadata = {
@@ -23,19 +27,24 @@ export default function RootLayout({
   return (
     <html lang="fr" className={`${uiFont.variable} ${displayFont.variable}`}>
       <body>
-        {/* Fond : cadran guilloché fixe, éclairé par la souris */}
-        <GuillocheDialBg />
+        {/* Fond : soie topographique ivoire en WebGL (repli CSS instantané) */}
+        <SilkTopographyBg />
+        <ScrollProgressLine />
+        <FloatingTooltipHost />
 
-        <AuthProvider>
-          <ToastProvider>
-            <div className="app-layout">
-              <Sidebar />
-              <main className="main-content">
-                {children}
-              </main>
-            </div>
-          </ToastProvider>
-        </AuthProvider>
+        <MotionRuntime>
+          <AuthProvider>
+            <ToastProvider>
+              <div className="app-layout">
+                <Sidebar />
+                <main className="main-content">
+                  <div className="main-scroll-content">{children}</div>
+                </main>
+              </div>
+              <RouteScrollReset />
+            </ToastProvider>
+          </AuthProvider>
+        </MotionRuntime>
 
       </body>
     </html>

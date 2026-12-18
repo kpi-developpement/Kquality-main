@@ -10,7 +10,7 @@ import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
 import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import TiltHoverCard from '@/components/animations/TiltHoverCard/TiltHoverCard';
+import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
 import UploadSourceCard from '@/components/cards/UploadSourceCard/UploadSourceCard';
 import DangerZoneCard from '@/components/cards/DangerZoneCard/DangerZoneCard';
 import ImportReceiptCard from '@/components/cards/ImportReceiptCard/ImportReceiptCard';
@@ -103,7 +103,7 @@ export default function AdminImportPage() {
           </header>
           <div className={styles.sourceGrid}>
             {group.sources.map((source) => (
-              <TiltHoverCard key={source.key} delayIndex={++cardIndex} maxTilt={4}>
+              <SpotlightCard key={source.key} delayIndex={++cardIndex} maxTilt={4}>
                 <UploadSourceCard
                   icon={source.icon}
                   title={source.title}
@@ -113,7 +113,7 @@ export default function AdminImportPage() {
                   disabled={busyMessage !== null}
                   onFile={(file) => runImport(source, file)}
                 />
-              </TiltHoverCard>
+              </SpotlightCard>
             ))}
           </div>
         </section>

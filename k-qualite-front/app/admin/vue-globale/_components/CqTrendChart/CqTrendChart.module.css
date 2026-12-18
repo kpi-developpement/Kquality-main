@@ -36,13 +36,13 @@
 
 .axisText { font-size: 12px; font-weight: 600; fill: var(--ink-400); }
 
-.areaFade { animation: fadeIn 1s var(--ease-out) 0.6s backwards; }
+.areaFade { animation: fadeIn 1s cubic-bezier(0.22, 1, 0.36, 1) 0.6s backwards; }
 
 .curve {
   fill: none;
   stroke-linecap: round;
   stroke-dasharray: 1;
-  animation: drawCurve 1.6s var(--ease-out) backwards;
+  animation: drawCurve 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
 .curveGold { stroke-width: 3.5; filter: drop-shadow(0 6px 8px rgba(154, 111, 31, 0.35)); }
@@ -52,8 +52,8 @@
   stroke-width: 3;
   transform-box: fill-box;
   transform-origin: center;
-  animation: popIn 0.5s var(--ease-spring) backwards;
-  transition: transform var(--dur-med) var(--ease-spring);
+  animation: popIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  transition: transform var(--dur-med) cubic-bezier(0.22, 1, 0.36, 1);
   cursor: default;
 }
 
@@ -85,3 +85,26 @@
 @keyframes fadeIn { from { opacity: 0; } }
 @keyframes popIn { from { transform: scale(0); } }
 @keyframes shimmer { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+/* Dernier point RACC : halo doré qui pulse (transform + opacity uniquement) */
+.latestPulse { pointer-events: none; }
+
+.pulseHalo {
+  fill: none;
+  stroke: var(--gold-500);
+  stroke-width: 1.5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: latestHaloPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) 2s infinite backwards;
+}
+
+.pulseHaloLate { animation-delay: 3.2s; }
+
+@keyframes latestHaloPulse {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(3.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseHalo { animation: none; opacity: 0; }
+}

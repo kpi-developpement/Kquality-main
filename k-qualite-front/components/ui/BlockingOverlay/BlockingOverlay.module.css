@@ -4,8 +4,7 @@
   z-index: 1100;
   display: grid;
   place-items: center;
-  background: rgba(251, 249, 244, 0.72);
-  backdrop-filter: blur(10px);
+  background: rgba(251, 249, 244, 0.9);
   animation: overlayFade var(--dur-med) var(--ease-out) both;
 }
 

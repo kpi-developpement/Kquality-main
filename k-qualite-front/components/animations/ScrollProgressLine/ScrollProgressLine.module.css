@@ -1,0 +1,13 @@
+.scrollProgressLine {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(214, 178, 99, 0.2), var(--gold-400), var(--gold-600));
+  box-shadow: 0 0 8px rgba(214, 178, 99, 0.45);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
