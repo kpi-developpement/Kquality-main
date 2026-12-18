@@ -1,5 +1,5 @@
 import LoginBrandPanel from './_components/LoginBrandPanel/LoginBrandPanel';
-import LoginForm from './_components/LoginForm/LoginForm';
+import VaultLoginForm from './_components/VaultLoginForm/VaultLoginForm';
 import styles from './LoginPage.module.css';
 
 export default function LoginPage() {
@@ -7,7 +7,7 @@ export default function LoginPage() {
     <div className={styles.loginStage}>
       <LoginBrandPanel />
       <section className={styles.formSide}>
-        <LoginForm />
+        <VaultLoginForm />
         <p className={styles.legalNote}>© {new Date().getFullYear()} Kyntus · K-Qualité</p>
       </section>
     </div>

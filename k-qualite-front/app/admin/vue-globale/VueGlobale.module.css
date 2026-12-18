@@ -17,18 +17,65 @@
   gap: 10px;
 }
 
-.kpiGrid {
+/* Bento de synthèse : le cadran à gauche, trois cartes à droite */
+.commandBento {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto auto;
   gap: 22px;
   margin-bottom: 22px;
 }
+
+.bentoHero { grid-column: span 7; grid-row: span 2; }
+.bentoPenalty { grid-column: span 5; }
+.bentoContest { grid-column: span 2; }
+.bentoTracked { grid-column: span 3; }
+
+/* Les cartes remplissent toute la cellule */
+.commandBento > div > *,
+.commandBento > div > * > article { height: 100%; }
 
 .insightGrid {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(320px, 1fr);
   gap: 22px;
-  margin-bottom: 40px;
+  margin-bottom: 34px;
+}
+
+.chapterDivider {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin: 8px 0 26px;
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(184, 134, 43, 0.55), transparent);
+  transform-origin: center;
+  animation: dividerGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.dividerSeal {
+  padding: 7px 16px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: var(--gold-700);
+  background: var(--gold-50);
+  outline: 1px solid rgba(184, 134, 43, 0.35);
+  outline-offset: -1px;
+}
+
+@keyframes dividerGrow { from { transform: scaleX(0); } }
+
+@media (max-width: 1280px) {
+  .bentoHero { grid-column: span 12; grid-row: auto; }
+  .bentoPenalty { grid-column: span 12; }
+  .bentoContest, .bentoTracked { grid-column: span 6; }
 }
 
 .tableSkeleton {

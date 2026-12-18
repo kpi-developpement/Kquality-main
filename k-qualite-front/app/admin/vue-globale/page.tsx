@@ -1,5 +1,5 @@
 "use client";
-import { Activity, CircleAlert, DollarSign, Wrench } from 'lucide-react';
+import { Activity, CircleAlert, DollarSign, ListChecks, Wrench } from 'lucide-react';
 
 import { useEffect, useMemo, useState } from 'react';
 import { getKpiGlobalAdmin, getAdminCqData, getContestationsCount } from '@/services/apiService';
@@ -8,9 +8,10 @@ import PageHeader from '@/components/ui/PageHeader/PageHeader';
 import GoldSelect from '@/components/ui/GoldSelect/GoldSelect';
 import SegmentedControl from '@/components/ui/SegmentedControl/SegmentedControl';
 import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
-import ProgressRingCard from '@/components/cards/ProgressRingCard/ProgressRingCard';
+import FoilRibbonCard from '@/components/cards/FoilRibbonCard/FoilRibbonCard';
 import PorcelainSapphireCard from '@/components/cards/PorcelainSapphireCard/PorcelainSapphireCard';
 import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotlightCard';
+import NetworkScoreHero from './_components/NetworkScoreHero/NetworkScoreHero';
 import CqTrendChart from './_components/CqTrendChart/CqTrendChart';
 import PenaltyLedgerCard from './_components/PenaltyLedgerCard/PenaltyLedgerCard';
 import KpiDomainTable from './_components/KpiDomainTable/KpiDomainTable';
@@ -24,6 +25,7 @@ const ICON_RACC = <Activity strokeWidth={2.2} />;
 const ICON_SAV = <Wrench strokeWidth={2.2} />;
 const ICON_ALERT = <CircleAlert strokeWidth={2.2} />;
 const ICON_MONEY = <DollarSign strokeWidth={2.2} />;
+const ICON_LIST = <ListChecks strokeWidth={2.2} />;
 
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => ({
   value: i + 1,
@@ -142,27 +144,46 @@ export default function VueGlobalePage() {
           </div>
         </PageHeader>
 
-        <div className={styles.kpiGrid}>
-          <SpotlightCard delayIndex={1}>
-            <ProgressRingCard label="Résultat CQ RACC" percent={racc.score} caption={`Bonus cumulé +${racc.bonus.toFixed(2)} %`} tone="gold" />
-          </SpotlightCard>
-          <SpotlightCard delayIndex={2}>
-            <ProgressRingCard label="Résultat CQ SAV" percent={sav.score} caption={`Bonus cumulé +${sav.bonus.toFixed(2)} %`} tone="ink" />
-          </SpotlightCard>
-          <SpotlightCard delayIndex={3}>
-            <PorcelainSapphireCard label="Contestations" value={contestationsCount.toLocaleString('fr-FR')} icon={ICON_ALERT} tone="amber" footnote={periodLabel} />
-          </SpotlightCard>
-          <SpotlightCard delayIndex={4}>
-            <OnyxSpotlightCard
-              label={visionMode === 'ADMIN' ? 'Pénalités estimées' : 'Pénalités MT SST'}
-              value={`${totalCqPenalties.toLocaleString('fr-FR')} €`}
-              caption={`Total CQ · ${periodLabel}`}
-              icon={ICON_MONEY}
-            />
-          </SpotlightCard>
-        </div>
+        <section className={styles.commandBento} aria-label="Synthèse du mois">
+          <div className={styles.bentoHero}>
+            <SpotlightCard delayIndex={1} maxTilt={2}>
+              <NetworkScoreHero
+                racc={{ score: racc.score, bonus: racc.bonus, trend: trend.racc }}
+                sav={{ score: sav.score, bonus: sav.bonus, trend: trend.sav }}
+                periodLabel={periodLabel}
+                scopeLabel={selectedDept === 'GLOBAL' ? 'Tous les départements' : `Département ${selectedDept}`}
+              />
+            </SpotlightCard>
+          </div>
+          <div className={styles.bentoPenalty}>
+            <SpotlightCard delayIndex={2}>
+              <OnyxSpotlightCard
+                label={visionMode === 'ADMIN' ? 'Pénalités estimées' : 'Pénalités MT SST'}
+                value={`${totalCqPenalties.toLocaleString('fr-FR')} €`}
+                caption={`Total CQ · ${periodLabel}`}
+                icon={ICON_MONEY}
+              />
+            </SpotlightCard>
+          </div>
+          <div className={styles.bentoContest}>
+            <SpotlightCard delayIndex={3}>
+              <PorcelainSapphireCard label="Contestations" value={contestationsCount.toLocaleString('fr-FR')} icon={ICON_ALERT} tone="amber" footnote={periodLabel} />
+            </SpotlightCard>
+          </div>
+          <div className={styles.bentoTracked}>
+            <SpotlightCard delayIndex={4}>
+              <FoilRibbonCard
+                label="Indicateurs suivis"
+                value={(raccRows.length + savRows.length).toLocaleString('fr-FR')}
+                icon={ICON_LIST}
+                tone="gold"
+                footnote={`${raccRows.length} RACC · ${savRows.length} SAV`}
+              />
+            </SpotlightCard>
+          </div>
+        </section>
 
-        <div className={styles.insightGrid}>
+        <section className={styles.insightGrid} aria-label="Tendance et registre">
           <SpotlightCard delayIndex={5} maxTilt={2}>
             <CqTrendChart dataRacc={trend.racc} dataSav={trend.sav} labels={trend.labels} isLoading={trendLoading} />
           </SpotlightCard>
@@ -174,6 +195,12 @@ export default function VueGlobalePage() {
               vision={visionMode}
             />
           </SpotlightCard>
+        </section>
+
+        <div className={styles.chapterDivider} aria-hidden="true">
+          <span className={styles.dividerLine} />
+          <span className={styles.dividerSeal}>Détail des indicateurs</span>
+          <span className={styles.dividerLine} />
         </div>
 
         {loading ? (

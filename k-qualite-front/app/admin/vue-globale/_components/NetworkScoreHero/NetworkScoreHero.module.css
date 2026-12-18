@@ -1,0 +1,263 @@
+.networkScoreHero {
+  position: relative;
+  isolation: isolate;
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 26px;
+  padding: 30px 34px 32px;
+  overflow: hidden;
+  border-radius: var(--radius-xl, 26px);
+  color: #f4ead4;
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgba(212, 165, 72, 0.16), transparent 55%),
+    radial-gradient(90% 80% at 0% 100%, rgba(66, 116, 196, 0.22), transparent 60%),
+    var(--lacquer-gradient);
+  box-shadow: var(--hairline-navy), var(--shadow-lift);
+}
+
+.lacquerSheen {
+  position: absolute;
+  inset: -40% -10%;
+  z-index: -1;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 236, 190, 0.09) 50%, transparent 60%);
+  transform: translateX(-60%);
+  animation: lacquerPass 11s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+}
+
+.cornerFiligree {
+  position: absolute;
+  right: -90px;
+  bottom: -90px;
+  z-index: -1;
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  border: 1px dashed rgba(230, 196, 122, 0.18);
+  box-shadow: 0 0 0 26px rgba(230, 196, 122, 0.03), 0 0 0 27px rgba(230, 196, 122, 0.12);
+  animation: filigreeTurn 90s linear infinite;
+  pointer-events: none;
+}
+
+.heroHead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  column-gap: 18px;
+}
+
+.heroEyebrow {
+  grid-column: 1 / -1;
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--gold-300);
+}
+
+.heroTitle:not(#kq):not(#kq) {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(26px, 2.2vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fbf3df;
+}
+
+.heroStamps { display: flex; gap: 8px; }
+
+.heroStamp {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-200);
+  background: rgba(230, 196, 122, 0.1);
+  outline: 1px solid rgba(230, 196, 122, 0.28);
+  outline-offset: -1px;
+}
+
+.heroBody {
+  display: grid;
+  grid-template-columns: minmax(200px, 250px) minmax(0, 1fr);
+  align-items: center;
+  gap: 34px;
+}
+
+/* Cadran double */
+.dualDial {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+}
+
+.dialSvg { width: 100%; height: 100%; overflow: visible; }
+
+.tickRing {
+  transform-origin: 120px 120px;
+  animation: tickDrift 120s linear infinite;
+}
+
+.tickMajor { stroke: rgba(230, 196, 122, 0.75); stroke-width: 1.6; stroke-linecap: round; }
+.tickMinor { stroke: rgba(230, 196, 122, 0.28); stroke-width: 1; }
+
+.trackRing { fill: none; stroke: rgba(255, 255, 255, 0.07); stroke-width: 12; }
+
+.valueRing {
+  fill: none;
+  stroke-width: 12;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: var(--ring-offset, 100);
+  transform: rotate(-90deg);
+  transform-origin: 120px 120px;
+  transition: stroke-dashoffset 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: ringDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+
+.ringGold { stroke: #d9ad55; filter: drop-shadow(0 0 6px rgba(217, 173, 85, 0.45)); }
+.ringSapphire { stroke: #6f9de6; filter: drop-shadow(0 0 6px rgba(111, 157, 230, 0.45)); animation-delay: 0.15s; }
+
+.innerFace {
+  fill: rgba(8, 17, 32, 0.55);
+  stroke: rgba(230, 196, 122, 0.35);
+  stroke-width: 1;
+}
+
+.dialCore {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 2px;
+  pointer-events: none;
+}
+
+.coreLabel {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2.6px;
+  text-transform: uppercase;
+  color: rgba(241, 220, 170, 0.7);
+}
+
+.coreValue {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  color: #f6e3b2;
+}
+
+.coreValue small, .plateValue small { margin-left: 3px; font-size: 0.45em; opacity: 0.75; }
+
+/* Plaques de lecture */
+.readoutStack {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readoutPlate {
+  --plate-accent: #d9ad55;
+  position: relative;
+  display: grid;
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  outline: 1px solid rgba(230, 196, 122, 0.16);
+  outline-offset: -1px;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease;
+  animation: plateRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(0.25s + var(--plate-i) * 0.12s);
+}
+
+.readoutPlate::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 0 3px 3px 0;
+  background: var(--plate-accent);
+  transform: scaleY(0.35);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.readoutPlate:hover { transform: translateX(6px); }
+.readoutPlate:hover::before { transform: scaleY(1); }
+
+.toneGold { --plate-accent: #d9ad55; }
+.toneSapphire { --plate-accent: #6f9de6; }
+
+.plateTop { display: flex; align-items: center; gap: 10px; }
+
+.plateJewel {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--plate-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--plate-accent) 22%, transparent);
+}
+
+.plateName { font-size: 13px; font-weight: 700; color: #f1e5c9; }
+
+.plateShort {
+  margin-left: auto;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--plate-accent);
+}
+
+.plateMain { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; }
+
+.plateValue {
+  display: inline-flex;
+  align-items: baseline;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(30px, 2.6vw, 40px);
+  font-weight: 700;
+  line-height: 1;
+  color: #fbf1d8;
+}
+
+.plateSpark { width: 120px; height: 36px; flex: none; overflow: visible; }
+
+.sparkLine {
+  fill: none;
+  stroke: var(--plate-accent);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: sparkDraw 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+.plateFoot { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; }
+.plateBonus { font-weight: 700; color: color-mix(in srgb, var(--plate-accent) 80%, #fff); }
+.plateTrendNote { color: rgba(241, 220, 170, 0.55); }
+
+@keyframes lacquerPass { 0%, 55% { transform: translateX(-60%); } 100% { transform: translateX(60%); } }
+@keyframes filigreeTurn { to { transform: rotate(360deg); } }
+@keyframes tickDrift { to { transform: rotate(360deg); } }
+@keyframes ringDraw { from { stroke-dashoffset: 100; } }
+@keyframes sparkDraw { from { stroke-dashoffset: 1; } }
+@keyframes plateRise { from { opacity: 0; transform: translateY(14px); } }
+
+:global(html[data-perf='low']) .tickRing,
+:global(html[data-perf='low']) .lacquerSheen,
+:global(html[data-perf='low']) .cornerFiligree { animation: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tickRing, .lacquerSheen, .cornerFiligree, .valueRing, .sparkLine, .readoutPlate { animation: none; }
+}

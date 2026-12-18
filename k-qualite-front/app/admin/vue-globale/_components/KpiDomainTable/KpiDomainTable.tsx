@@ -56,7 +56,7 @@ export default function KpiDomainTable({ domaine, title, icon, rows }: KpiDomain
                   <td><GaugeBar value={row.resultat} tone={gaugeTone(row.resultat, nok)} /></td>
                   <td>
                     <span className={row.bonus > 0 ? styles.bonusPositive : styles.bonusNeutral}>
-                      {row.bonus > 0 ? '+' : ''}{row.bonus}%
+                      {row.bonus > 0 ? '+' : ''}{(Math.round(row.bonus * 100) / 100).toLocaleString('fr-FR')} %
                     </span>
                   </td>
                 </tr>

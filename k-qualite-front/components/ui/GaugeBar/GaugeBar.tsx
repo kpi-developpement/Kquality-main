@@ -10,7 +10,7 @@ export default function GaugeBar({ value, tone = 'gold' }: { value: number; tone
       <span className={styles.gaugeTrack}>
         <span className={styles.gaugeFill} style={{ transform: `scaleX(${ratio})` }} />
       </span>
-      <span className={styles.gaugeValue}>{value}%</span>
+      <span className={styles.gaugeValue}>{(Math.round(value * 100) / 100).toLocaleString('fr-FR')} %</span>
     </div>
   );
 }
