@@ -1,0 +1,75 @@
+.pulseMarquee {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 56px;
+  padding: 0 8px 0 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10213d, #162c4f 60%, #10213d);
+  box-shadow: var(--hairline-navy), 0 0 0 1px rgba(212, 175, 55, 0.28), 0 18px 36px -22px rgba(8, 20, 40, 0.7);
+}
+
+.marqueeBadge {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #10213d;
+  background: linear-gradient(135deg, #fff1c9, #d4af37);
+}
+
+.liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #b8443a;
+  animation: liveBlink 1.6s ease-in-out infinite;
+}
+
+@keyframes liveBlink {
+  50% { opacity: 0.25; transform: scale(0.7); }
+}
+
+.marqueeWindow {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  width: max-content;
+  gap: 44px;
+  animation: marqueeScroll var(--marquee-duration, 40s) linear infinite;
+}
+
+.pulseMarquee:hover .marqueeTrack { animation-play-state: paused; }
+
+.marqueeItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(246, 241, 230, 0.86);
+}
+
+.marqueeItem svg { color: #d4af37; }
+
+@keyframes marqueeScroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(calc(-50% - 22px), 0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marqueeTrack, .liveDot { animation: none; }
+}

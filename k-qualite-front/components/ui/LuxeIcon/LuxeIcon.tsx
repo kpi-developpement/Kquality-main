@@ -1,5 +1,9 @@
 import type { LucideIcon } from 'lucide-react';
 import {
+  Compass,
+  House,
+  Moon,
+  Sun,
   Activity, ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Calendar, Check, ChevronLeft, ChevronRight,
   CircleAlert, CircleCheck, CircleSlash, Clock, Columns2, Diamond, DollarSign, Download, Eye, FileText,
   Folder, Funnel, Image, Key, Layers, Lock, LogOut, Mail, MessageCircle, OctagonX, PenLine, Plus, Scale,
@@ -61,6 +65,10 @@ const ICONS = {
   diamond: Diamond,
   circleSlash: CircleSlash,
   logout: LogOut,
+  home: House,
+  compass: Compass,
+  sun: Sun,
+  moon: Moon,
 } satisfies Record<string, LucideIcon>;
 
 export type LuxeIconName = keyof typeof ICONS;

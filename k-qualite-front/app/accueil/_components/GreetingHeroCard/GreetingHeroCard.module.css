@@ -1,0 +1,141 @@
+.greetingHeroCard {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  align-items: center;
+  gap: 40px;
+  height: 100%;
+  min-height: 380px;
+  padding: 44px 48px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  color: #f6f1e6;
+  background:
+    radial-gradient(90% 120% at 100% 0%, rgba(44, 93, 143, 0.55), transparent 60%),
+    radial-gradient(70% 90% at 0% 100%, rgba(212, 175, 55, 0.18), transparent 60%),
+    var(--lacquer-gradient, linear-gradient(150deg, #10213d, #081428));
+  box-shadow: var(--hairline-navy), 0 0 0 1px rgba(212, 175, 55, 0.3), 0 40px 80px -40px rgba(8, 20, 40, 0.85);
+}
+
+/* Orbites gravées qui tournent lentement derrière le texte */
+.heroOrbit,
+.heroOrbitInner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.heroOrbit {
+  top: -40%;
+  right: -12%;
+  width: 760px;
+  height: 760px;
+  border: 1px dashed rgba(212, 175, 55, 0.2);
+  animation: orbitTurn 90s linear infinite;
+}
+
+.heroOrbitInner {
+  top: -18%;
+  right: 4%;
+  width: 480px;
+  height: 480px;
+  border: 1px solid rgba(212, 175, 55, 0.12);
+  box-shadow: inset 0 0 0 26px rgba(212, 175, 55, 0.03);
+  animation: orbitTurn 60s linear infinite reverse;
+}
+
+@keyframes orbitTurn {
+  to { transform: rotate(360deg); }
+}
+
+.heroSheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 236, 190, 0.1) 50%, transparent 65%);
+  transform: translate3d(-100%, 0, 0);
+  animation: heroSheenPass 9s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
+  pointer-events: none;
+}
+
+@keyframes heroSheenPass {
+  0% { transform: translate3d(-100%, 0, 0); }
+  25%, 100% { transform: translate3d(100%, 0, 0); }
+}
+
+.heroCopy {
+  position: relative;
+  min-width: 0;
+}
+
+.heroMeta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px;
+}
+
+.roleSeal {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #10213d;
+  background: linear-gradient(135deg, #fff1c9, #d4af37);
+}
+
+.metaDate {
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: rgba(246, 241, 230, 0.7);
+  text-transform: capitalize;
+}
+
+.heroTitle:not(#kq):not(#kq) {
+  display: grid;
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: clamp(40px, 3.6vw, 60px);
+  font-weight: 700;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  color: #fbf8f1;
+}
+
+.heroName {
+  background: linear-gradient(100deg, #fff1c9, #d4af37 55%, #e6c47a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.heroHeadline {
+  max-width: 560px;
+  margin: 18px 0 0;
+  font-size: 15.5px;
+  line-height: 1.6;
+  color: rgba(246, 241, 230, 0.72);
+}
+
+.heroFigures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.heroWatch {
+  position: relative;
+  width: 260px;
+  animation: watchFloat 7s ease-in-out infinite;
+}
+
+@keyframes watchFloat {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  50% { transform: translate3d(0, -10px, 0) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroOrbit, .heroOrbitInner, .heroSheen, .heroWatch { animation: none; }
+}

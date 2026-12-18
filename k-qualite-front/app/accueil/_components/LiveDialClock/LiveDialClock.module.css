@@ -1,0 +1,138 @@
+.liveDialClock {
+  --second-start: 0deg;
+  --minute-start: 0deg;
+  --hour-start: 0deg;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.dialBezel {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 200deg, #7a5716, #f3dfa6, #b8862b, #fff1c9, #9a6f1f, #e6c47a, #7a5716);
+  box-shadow: 0 30px 60px -24px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.dialFace {
+  position: absolute;
+  inset: 7%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #24426b 0%, #10213d 55%, #081428 100%);
+  box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.55), inset 0 -2px 0 rgba(212, 175, 55, 0.25);
+}
+
+/* Guilloché « clous de Paris » : motif CSS pur, statique */
+.dialGuilloche {
+  position: absolute;
+  inset: 16%;
+  border-radius: 50%;
+  background:
+    repeating-radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.14) 0 1px, transparent 1px 7px),
+    repeating-conic-gradient(from 0deg, rgba(255, 255, 255, 0.05) 0deg 3deg, transparent 3deg 6deg);
+  opacity: 0.9;
+}
+
+.hourMarker {
+  position: absolute;
+  top: 10.5%;
+  left: 50%;
+  width: 2px;
+  height: 5%;
+  margin-left: -1px;
+  border-radius: 2px;
+  background: #e6c47a;
+  transform-origin: 50% 790%;
+  transform: rotate(calc(var(--marker-i) * 30deg));
+  opacity: 0.75;
+}
+
+.majorMarker {
+  width: 5px;
+  height: 9%;
+  margin-left: -2.5px;
+  transform-origin: 50% 439%;
+  background: linear-gradient(180deg, #fff1c9, #d4af37);
+  opacity: 1;
+}
+
+.brandMark {
+  position: absolute;
+  top: 31%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.32em;
+  color: rgba(230, 196, 122, 0.85);
+}
+
+.clockHand {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  border-radius: 4px;
+  transform-origin: 50% 100%;
+}
+
+.hourHand {
+  width: 7px;
+  height: 25%;
+  margin-left: -3.5px;
+  background: linear-gradient(180deg, #fff1c9, #c9962f);
+  transform: rotate(var(--hour-start));
+}
+
+.minuteHand {
+  width: 5px;
+  height: 35%;
+  margin-left: -2.5px;
+  background: linear-gradient(180deg, #ffffff, #e6c47a);
+  transform: rotate(var(--minute-start));
+}
+
+.secondHand {
+  width: 2px;
+  height: 39%;
+  margin-left: -1px;
+  background: #e2574c;
+  transform: rotate(var(--second-start));
+}
+
+.handCap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4d6, #d4af37 55%, #7a5716);
+}
+
+/* Les aiguilles ne tournent qu'une fois l'heure réelle posée */
+.liveDialClock[data-running='true'] .hourHand { animation: hourSweep 43200s linear infinite; }
+.liveDialClock[data-running='true'] .minuteHand { animation: minuteSweep 3600s linear infinite; }
+.liveDialClock[data-running='true'] .secondHand { animation: secondSweep 60s steps(60) infinite; }
+
+@keyframes hourSweep {
+  from { transform: rotate(var(--hour-start)); }
+  to { transform: rotate(calc(var(--hour-start) + 360deg)); }
+}
+
+@keyframes minuteSweep {
+  from { transform: rotate(var(--minute-start)); }
+  to { transform: rotate(calc(var(--minute-start) + 360deg)); }
+}
+
+@keyframes secondSweep {
+  from { transform: rotate(var(--second-start)); }
+  to { transform: rotate(calc(var(--second-start) + 360deg)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .liveDialClock[data-running='true'] .secondHand { animation: none; }
+}

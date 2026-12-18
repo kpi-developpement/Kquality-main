@@ -40,10 +40,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setLoading(false);
   }, [pathname, router]);
 
-  const redirectBasedOnRole = (role: string) => {
-    if (role === 'ADMIN') router.push('/admin/vue-globale');
-    else if (role === 'PILOTE') router.push('/admin');
-    else router.push('/dashboard');
+  // Tous les rôles arrivent d'abord sur l'accueil (salle des commandes), qui mène à chaque espace.
+  const redirectBasedOnRole = (_role: string) => {
+    router.push('/accueil');
   };
 
   const loginUser = (data: AuthResponseDTO) => {

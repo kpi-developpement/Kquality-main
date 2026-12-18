@@ -1,0 +1,102 @@
+.pulseStatTile {
+  --tone: var(--gold-500);
+  --tone-soft: rgba(212, 175, 55, 0.14);
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 18px;
+  height: 100%;
+  padding: 22px 24px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--surface-card);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
+}
+
+.gold { --tone: #c9962f; --tone-soft: rgba(212, 175, 55, 0.16); }
+.sapphire { --tone: var(--sapphire-500, #2c5d8f); --tone-soft: rgba(44, 93, 143, 0.14); }
+.emerald { --tone: var(--emerald-500, #13806a); --tone-soft: rgba(19, 128, 106, 0.14); }
+.ruby { --tone: var(--ruby-500, #b8443a); --tone-soft: rgba(184, 68, 58, 0.14); }
+
+.pulseIcon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  color: var(--tone);
+  background: var(--tone-soft);
+}
+
+/* Onde qui pulse en continu autour du pictogramme */
+.pulseRipple {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--tone);
+  opacity: 0;
+  animation: pulseRippleOut 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes pulseRippleOut {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+
+.pulseBody { min-width: 0; }
+
+.pulseLabel {
+  margin: 0;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+}
+
+.pulseValue {
+  margin: 4px 0 2px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink-900);
+}
+
+.pulseHint {
+  margin: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--ink-500);
+}
+
+.pulseGauge {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 0;
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px 3px 0 0;
+  background: var(--tone-soft);
+}
+
+.pulseGaugeFill {
+  display: block;
+  height: 100%;
+  background: var(--tone);
+  transform-origin: 0 50%;
+  animation: gaugeGrow 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.4s backwards;
+}
+
+@keyframes gaugeGrow {
+  from { transform: scaleX(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulseRipple, .pulseGaugeFill { animation: none; }
+}

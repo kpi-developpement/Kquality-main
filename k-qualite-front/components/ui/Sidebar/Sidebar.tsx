@@ -18,7 +18,10 @@ const ROMAN = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 
 const exact = (path: string) => (pathname: string) => pathname === path;
 
+const HOME_STOP: DockStop = { href: '/accueil', icon: 'home', label: 'Accueil', match: exact('/accueil') };
+
 const PARTNER_STOPS: DockStop[] = [
+  HOME_STOP,
   { href: '/dashboard', icon: 'target', label: "Vue d'ensemble", match: (p) => p === '/dashboard' || p.startsWith('/dashboard/') },
   { href: '/erreurs', icon: 'alert', label: 'Anomalies', match: (p) => p.startsWith('/erreurs') },
   { href: '/cq-penalites', icon: 'money', label: 'CQ & Pénalités', match: exact('/cq-penalites') },
@@ -26,9 +29,10 @@ const PARTNER_STOPS: DockStop[] = [
   { href: '/cq-partenaire', icon: 'pulse', label: 'Indicateurs CQ', match: exact('/cq-partenaire') },
 ];
 
-const PILOT_STOPS: DockStop[] = [{ href: '/admin', icon: 'scale', label: 'Gestion des contestations', match: exact('/admin') }];
+const PILOT_STOPS: DockStop[] = [HOME_STOP, { href: '/admin', icon: 'scale', label: 'Gestion des contestations', match: exact('/admin') }];
 
 const ADMIN_STOPS: DockStop[] = [
+  HOME_STOP,
   { href: '/admin/vue-globale', icon: 'pulse', label: 'Supervision globale', match: exact('/admin/vue-globale') },
   { href: '/admin/cq-data', icon: 'file', label: 'Penality', match: exact('/admin/cq-data') },
   { href: '/admin/cq-partenaire', icon: 'target', label: 'ContratQuality partenaire', match: exact('/admin/cq-partenaire') },

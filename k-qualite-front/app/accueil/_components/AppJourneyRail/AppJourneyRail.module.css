@@ -1,0 +1,136 @@
+.appJourneyRail {
+  position: relative;
+  padding: 36px 40px 40px;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(60% 120% at 0% 0%, rgba(212, 175, 55, 0.14), transparent 60%),
+    linear-gradient(160deg, #fffdf8, #f6efdf);
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline-strong);
+}
+
+.railHeader { margin-bottom: 34px; }
+
+.railEyebrow {
+  margin: 0 0 8px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.railTitle:not(#kq) {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-900);
+}
+
+.railSteps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--step-count), 1fr);
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Fil d'or entre les joyaux, tracé une fois */
+.railThread {
+  position: absolute;
+  top: 23px;
+  left: 23px;
+  width: calc((100cqw + 18px) * (var(--step-count) - 1) / var(--step-count));
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #d4af37, #2c5d8f 60%, #13806a);
+  transform-origin: 0 50%;
+  animation: threadDraw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards;
+}
+
+@keyframes threadDraw {
+  from { transform: scaleX(0); }
+}
+
+/* Perle qui parcourt le fil en boucle */
+.railBead {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff4d6, #d4af37 60%, #7a5716);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.2);
+  animation: beadTravel 7s cubic-bezier(0.65, 0, 0.35, 1) 1.8s infinite;
+}
+
+@keyframes beadTravel {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  8% { opacity: 1; }
+  85% { opacity: 1; }
+  100% {
+    transform: translate3d(calc((100cqw + 18px) * (var(--step-count) - 1) / var(--step-count)), 0, 0);
+    opacity: 0;
+  }
+}
+
+.railSteps { container-type: inline-size; }
+
+.railStep {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  animation: stepRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: calc(0.4s + var(--step-i) * 90ms);
+}
+
+@keyframes stepRise {
+  from { opacity: 0; transform: translate3d(0, 14px, 0); }
+}
+
+.stepJewel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  color: #e6c47a;
+  background: linear-gradient(150deg, #142a4c, #0a1830);
+  box-shadow: 0 0 0 4px #fbf6ea, 0 0 0 5px rgba(212, 175, 55, 0.45), 0 12px 24px -12px rgba(8, 20, 40, 0.7);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.railStep:hover .stepJewel { transform: translate3d(0, -4px, 0) rotate(-8deg) scale(1.08); }
+
+.stepIndex {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  color: var(--gold-600);
+}
+
+.stepTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink-900);
+}
+
+.stepText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-500);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .railThread, .railBead, .railStep { animation: none; }
+  .railBead { display: none; }
+}
