@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-18 10:36 · 51 files · ~14,501 tokens_
+_llm_extractor v3.0 · 2026-12-18 11:39 · 50 files · ~14,411 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 90, tsx 89, css 83, ts 20, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** tsx 92, java 92, css 84, ts 21, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -24,6 +24,7 @@ _llm_extractor v3.0 · 2026-12-18 10:36 · 51 files · ~14,501 tokens_
 - **DashboardController**: GET /api/v1/dashboard/partenaire/{partenaireId} (getDashboard)
 - **ErreurController**: GET /api/v1/erreurs/partenaire/{partenaireId} (getErreursByPartenaire) · GET /api/v1/erreurs/{id} (getErreurById) · POST /api/v1/erreurs/{id}/valider (validerErreur)
 - **FileController**: GET /api/v1/files/{filename:.+} (getFile)
+- **PenaliteInterventionController**: GET /api/v1/penalites-interventions (list)
 
 ### Front routes
 - pages: `/` · `/admin` · `/admin/blog` · `/admin/cq-data` · `/admin/cq-partenaire` · `/admin/erreurs` · `/admin/import` · `/admin/utilisateurs` · `/admin/vue-globale` · `/cq-details` · `/cq-partenaire` · `/cq-penalites` · `/dashboard` · `/dashboard/blog/[id]` · `/erreurs` · `/erreurs/[id]` · `/force-password-change` · `/login`
@@ -38,10 +39,10 @@ Kquality-main/
   k-qualite-front/
     app/
       _components/PageEnterStage/ (2 files omitted)
-      admin/ (27 files omitted)
+      admin/ (26 files omitted)
       cq-details/ (2 files omitted)
       cq-partenaire/ (1 files omitted)
-      cq-penalites/ (3 files omitted)
+      cq-penalites/ (1 files omitted)
       dashboard/ (8 files omitted)
       erreurs/ (10 files omitted)
       force-password-change/ (4 files omitted)
@@ -52,26 +53,11 @@ Kquality-main/
       fonts.ts [omitted]
       globals.css [omitted]
       template.tsx [omitted]
-    components/
-      animations/ (7 files omitted)
-      backgrounds/GuillocheDialBg/ (2 files omitted)
-      cards/ (40 files omitted)
-      tables/
-        IndicatorLedgerTable/ (2 files omitted)
-        PartnerLeaderboardTable/
-          PartnerLeaderboardTable.tsx [sig]
-          PartnerLeaderboardTable.module.css [omitted]
-        TechnicianRosterTable/
-          TechnicianRosterTable.tsx [sig]
-          TechnicianRosterTable.module.css [omitted]
-      ui/ (50 files omitted)
-      workspaces/ContratQualityWorkspace/ (2 files omitted)
+    components/ (113 files omitted)
     context/ (1 files omitted)
-    lib/ (7 files omitted)
-    services/
-      api.ts [sig]
-      apiService.ts [omitted]
-    types/ (2 files omitted)
+    lib/ (8 files omitted)
+    services/ (2 files omitted)
+    types/ (3 files omitted)
     README.md
     … +5 files omitted
   kqualite/
@@ -94,6 +80,7 @@ Kquality-main/
             DashboardController.java [sig]
             ErreurController.java [sig]
             FileController.java [sig]
+            PenaliteInterventionController.java [sig]
           domain/
             Article.java
             ArticleMedia.java
@@ -129,6 +116,7 @@ Kquality-main/
             ErreurService.java [sig]
             KpiIntegrationService.java [sig]
             PartnerSyncService.java [sig]
+            PenaliteInterventionGatewayService.java [sig]
             PurgeService.java [sig]
             UtilisateurService.java [sig]
             CqMultiSheetImportService.java [omitted]
@@ -219,50 +207,6 @@ import { redirect } from 'next/navigation';
 export default function RootPage() {
   redirect('/login');
 }
-```
-
-### k-qualite-front/components/tables/PartnerLeaderboardTable/PartnerLeaderboardTable.tsx · signatures only
-```tsx
-import type { CqPartnerScorecard } from '@/types/contratQuality';
-import DivergingNetBar from '@/components/ui/DivergingNetBar/DivergingNetBar';
-import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
-import styles from './PartnerLeaderboardTable.module.css';
-
-interface PartnerLeaderboardTableProps {
-  partners: CqPartnerScorecard[];
-  selected: string | null;
-  onSelect: (partenaire: string) => void;
-}
-
-const PODIUM = ['podiumGold', 'podiumSilver', 'podiumBronze'];
-
-export default function PartnerLeaderboardTable({ partners, selected, onSelect }: PartnerLeaderboardTableProps) { … }
-```
-
-### k-qualite-front/components/tables/TechnicianRosterTable/TechnicianRosterTable.tsx · signatures only
-```tsx
-'use client';
-
-import { useMemo, useState } from 'react';
-import type { CqTechnicianScore } from '@/types/contratQuality';
-import SearchField from '@/components/ui/SearchField/SearchField';
-import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
-import EmptyState from '@/components/ui/EmptyState/EmptyState';
-import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
-import styles from './TechnicianRosterTable.module.css';
-
-const PAGE_SIZE = 15;
-
-export default function TechnicianRosterTable({ technicians, partnerName }: { technicians: CqTechnicianScore[]; partnerName: string }) { … }
-```
-
-### k-qualite-front/services/api.ts · signatures only
-```ts
-const BASE_URL = 'http://localhost:8256/api/v1';
-
-export const fetchDashboardData = async (partenaireId: number) => { … };
-
-export const fetchErreurs = async (partenaireId: number) => { … };
 ```
 
 ### kqualite/src/main/java/com/kyntus/kqualite/KqualiteApplication.java
@@ -680,6 +624,27 @@ public class FileController {
 
     @GetMapping("/{filename:.+}")
     public ResponseEntity<Resource> getFile(@PathVariable String filename) { … }
+}
+```
+
+### kqualite/src/main/java/com/kyntus/kqualite/controller/PenaliteInterventionController.java · signatures only
+```java
+@RestController
+@RequestMapping("/api/v1/penalites-interventions")
+@RequiredArgsConstructor
+public class PenaliteInterventionController {
+
+    private final PenaliteInterventionGatewayService gateway;
+
+    @GetMapping
+    public ResponseEntity<ApiResponse<PenaltyPeriodDto>> list(@RequestParam(required = false) String mois) { … }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiResponse<Void>> onError(ResponseStatusException e) { … }
+
+    private static Utilisateur currentUser() { … }
+
+    public record PenaltyPeriodDto(String entreprise, String mois, List<String> moisDisponibles, List<PenaltyLine> lignes) {}
 }
 ```
 
@@ -1521,6 +1486,36 @@ public class PartnerSyncService {
 }
 ```
 
+### kqualite/src/main/java/com/kyntus/kqualite/service/PenaliteInterventionGatewayService.java · signatures only
+```java
+@Service
+public class PenaliteInterventionGatewayService {
+
+    private static final int PAGE_SIZE = 5000;
+    private static final int MAX_PAGES = 200;
+    private static final long CACHE_MS = 60_000;
+
+    private final RestTemplate restTemplate;
+    private final String endpoint;
+
+    private volatile List<PenaltyLine> cache = null;
+    private volatile long cachedAt = 0;
+
+    public PenaliteInterventionGatewayService(
+            @Value("${penalites.api-url:http://10.10.10.25:2863/api/penalites/interventions}") String endpoint) { … }
+
+    public List<PenaltyLine> allLines() { … }
+
+    private List<PenaltyLine> fetchAll() { … }
+
+    private static String text(JsonNode node, String field) { … }
+
+    public static String normalize(String value) { … }
+
+    public record PenaltyLine(String entreprise, String mois, String feuille, String idIntervention, String kyn, double montant) {}
+}
+```
+
 ### kqualite/src/main/java/com/kyntus/kqualite/service/PurgeService.java · signatures only
 ```java
 @Slf4j
@@ -1567,4 +1562,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 243 files — see `[omitted]` in Structure
+- omitted (budget): 251 files — see `[omitted]` in Structure
