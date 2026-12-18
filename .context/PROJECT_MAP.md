@@ -1,13 +1,13 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-18 13:44 · 48 files · ~14,197 tokens_
+_llm_extractor v3.0 · 2026-12-18 14:09 · 48 files · ~14,185 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
-**Stack:** Next.js 16, React 19, Three.js, TypeScript, Framer Motion
-**Files:** tsx 100, java 92, css 90, ts 27, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Stack:** Next.js 16, React 19, TypeScript, Framer Motion
+**Files:** tsx 99, java 92, css 90, ts 27, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
-- `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, framer-motion@15.0.3, lenis@1.3.31, lucide-react@1.94.0, next@16.3.0, react@19.2.8, react-dom@19.2.8, three@0.187.0, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, @types/three, eslint, eslint-config-next, typescript
+- `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, framer-motion@15.0.3, lenis@1.3.31, lucide-react@1.94.0, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
 ### API endpoints
 - **AdminCqPartenaireController**: POST /api/v1/admin/cq-partenaire/import (importCqPartenaire) · POST /api/v1/admin/cq-partenaire/import-sacli (importSacli) · POST /api/v1/admin/cq-partenaire/import-sarcli (importSarcli) · POST /api/v1/admin/cq-partenaire/import-incoherence-pto (importIncoherencePto) · POST /api/v1/admin/cq-partenaire/import-gem-nok (importGemNok) · POST /api/v1/admin/cq-partenaire/import-cadrage (importCadrage) · POST /api/v1/admin/cq-partenaire/import-taux-plainte (importTauxPlainte) · POST /api/v1/admin/cq-partenaire/import-sav (importSav) · GET /api/v1/admin/cq-partenaire (getCqPartenaire)
@@ -54,9 +54,9 @@ Kquality-main/
       fonts.ts [omitted]
       globals.css [omitted]
       template.tsx [omitted]
-    components/ (127 files omitted)
+    components/ (125 files omitted)
     context/ (1 files omitted)
-    lib/ (13 files omitted)
+    lib/ (14 files omitted)
     services/ (2 files omitted)
     types/ (3 files omitted)
     README.md
@@ -186,7 +186,7 @@ import "./styles/scroll-reveal.css";
 import Sidebar from "@/components/ui/Sidebar/Sidebar";
 import { AuthProvider } from "@/context/AuthContext";
 import { ToastProvider } from "@/components/ui/ToastProvider/ToastProvider";
-import SilkTopographyBg from "@/components/backgrounds/SilkTopographyBg/SilkTopographyBg";
+import GuillocheDialBg from "@/components/backgrounds/GuillocheDialBg/GuillocheDialBg";
 import MotionRuntime from "@/components/animations/MotionRuntime/MotionRuntime";
 import ScrollProgressLine from "@/components/animations/ScrollProgressLine/ScrollProgressLine";
 import RouteScrollReset from "@/components/animations/RouteScrollReset/RouteScrollReset";
@@ -1512,4 +1512,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 273 files — see `[omitted]` in Structure
+- omitted (budget): 272 files — see `[omitted]` in Structure
