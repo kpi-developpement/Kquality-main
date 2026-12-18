@@ -1,4 +1,5 @@
 import EditorialReveal from '@/components/animations/EditorialReveal/EditorialReveal';
+import LivingText from '@/components/animations/LivingText/LivingText';
 import styles from './PageHeader.module.css';
 
 interface PageHeaderProps {
@@ -23,8 +24,7 @@ export default function PageHeader({ eyebrow, title, subtitle, children }: PageH
           </p>
         )}
         <h1 className={styles.headerTitle}>
-          <EditorialReveal text={title} delay={180} />
-          <span className={styles.titleGlint} aria-hidden="true" />
+          <LivingText text={title} delay={180} />
         </h1>
         <span className={styles.titleUnderline} aria-hidden="true" />
         {subtitle && <p className={styles.headerSubtitle}>{subtitle}</p>}

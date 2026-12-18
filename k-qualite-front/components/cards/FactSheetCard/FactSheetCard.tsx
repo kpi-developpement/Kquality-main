@@ -1,5 +1,6 @@
 import LuxeIcon, { type LuxeIconName } from '@/components/ui/LuxeIcon/LuxeIcon';
 import styles from './FactSheetCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 export interface FactSheetItem {
   label: string;
@@ -21,7 +22,7 @@ export default function FactSheetCard({ title, icon = 'file', items }: FactSheet
         <span className={styles.factGlyph}>
           <LuxeIcon name={icon} size={18} />
         </span>
-        <h3 className={styles.factTitle}>{title}</h3>
+        <h3 className={styles.factTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
       </header>
       <dl className={styles.factList}>
         {items.map((item) => (

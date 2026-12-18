@@ -2,6 +2,7 @@ import type { PartnerPenaltyTotal, SheetMeta } from '@/lib/penalties';
 import { formatAmount } from '@/lib/penalties';
 import { partnerMonogram } from '@/lib/contratQuality';
 import styles from './PenaltyPartnerBoard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface PenaltyPartnerBoardProps {
   partners: PartnerPenaltyTotal[];
@@ -21,7 +22,7 @@ export default function PenaltyPartnerBoard({ partners, sheets, selected, onSele
       <header className={styles.boardHeader}>
         <div>
           <p className={styles.boardEyebrow}>Classement des entreprises</p>
-          <h2 className={styles.boardTitle}>Qui coûte le plus ce mois-ci</h2>
+          <h2 className={styles.boardTitle}><LivingText text="Qui coûte le plus ce mois-ci" /></h2>
         </div>
         <ul className={styles.boardLegend}>
           {sheets.map((s, i) => (

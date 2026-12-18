@@ -1,5 +1,6 @@
 import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import styles from './DangerZoneCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface DangerZoneCardProps {
   title: string;
@@ -16,7 +17,7 @@ export default function DangerZoneCard({ title, description, children }: DangerZ
         <LuxeIcon name="warning" size={20} />
       </span>
       <div className={styles.dangerText}>
-        <h3 className={styles.dangerTitle}>{title}</h3>
+        <h3 className={styles.dangerTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
         <div className={styles.dangerDescription}>{description}</div>
       </div>
       <div className={styles.dangerActions}>{children}</div>

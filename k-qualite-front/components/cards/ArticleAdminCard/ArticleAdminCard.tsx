@@ -1,5 +1,6 @@
 import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import styles from './ArticleAdminCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface ArticleAdminCardProps {
   title: string;
@@ -33,7 +34,7 @@ export default function ArticleAdminCard({ title, date, views, mediaCount, cover
       </div>
       <div className={styles.articleBody}>
         <p className={styles.articleDate}>{date}</p>
-        <h3 className={styles.articleTitle}>{title}</h3>
+        <h3 className={styles.articleTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
         <div className={styles.articleFooter}>
           <span className={styles.viewsCount}>
             <LuxeIcon name="eye" size={15} /> {views} lecture{views > 1 ? 's' : ''}

@@ -7,6 +7,7 @@ import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
 import EmptyState from '@/components/ui/EmptyState/EmptyState';
 import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
 import styles from './TechnicianRosterTable.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 const PAGE_SIZE = 15;
 
@@ -31,7 +32,7 @@ export default function TechnicianRosterTable({ technicians, partnerName }: { te
       <header className={styles.rosterHeader}>
         <div>
           <p className={styles.rosterEyebrow}>Registre des techniciens</p>
-          <h2 className={styles.rosterTitle}>{partnerName}</h2>
+          <h2 className={styles.rosterTitle}>{typeof partnerName === 'string' ? <LivingText text={partnerName} /> : partnerName}</h2>
           <p className={styles.rosterCaption}>
             {formatCount(technicians.length)} techniciens · {formatCount(active)} actifs sur la période
           </p>

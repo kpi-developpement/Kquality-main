@@ -17,7 +17,12 @@ export default function EditorialReveal({ text, delay = 0, stagger = 90 }: Edito
   return (
     <span className={styles.editorialReveal} aria-label={text} role="text">
       {words.map((word, index) => (
-        <span key={`${word}-${index}`} className={styles.wordMask} aria-hidden="true">
+        <span
+          key={`${word}-${index}`}
+          className={styles.wordMask}
+          aria-hidden="true"
+          style={{ '--word-i': index } as React.CSSProperties}
+        >
           <span
             className={styles.wordGlide}
             style={{ '--word-delay': `${delay + index * stagger}ms` } as React.CSSProperties}

@@ -5,6 +5,7 @@ import ObjectiveTrack from '@/components/ui/ObjectiveTrack/ObjectiveTrack';
 import BonusImpactPill from '@/components/ui/BonusImpactPill/BonusImpactPill';
 import { formatCount, formatIndicatorValue, formatSignedPct, groupIndicators, netTone } from '@/lib/contratQuality';
 import styles from './IndicatorLedgerTable.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 const ROW_TONE: Record<CqIndicatorScore['status'], string> = {
   BONUS: 'toneBonusRow',
@@ -43,7 +44,7 @@ export default function IndicatorLedgerTable({ indicators, total, entityName, ca
       <header className={styles.ledgerHeader}>
         <div>
           <p className={styles.ledgerEyebrow}>Grand livre · {chapters.reduce((s, c) => s + c.indicators.length, 0)} indicateurs</p>
-          <h2 className={styles.ledgerTitle}>{entityName}</h2>
+          <h2 className={styles.ledgerTitle}>{typeof entityName === 'string' ? <LivingText text={entityName} /> : entityName}</h2>
           {caption && <p className={styles.ledgerCaption}>{caption}</p>}
         </div>
         <dl className={styles.ledgerLegend}>

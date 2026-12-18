@@ -1,6 +1,7 @@
 import GaugeBar from '@/components/ui/GaugeBar/GaugeBar';
 import { gaugeTone, isNokIndicator, type Domaine, type KpiTableRow } from '../../_lib/kpiProcessus';
 import styles from './KpiDomainTable.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface KpiDomainTableProps {
   domaine: Domaine;
@@ -28,7 +29,7 @@ export default function KpiDomainTable({ domaine, title, icon, rows }: KpiDomain
         <span className={styles.domainSeal}>{icon}</span>
         <div>
           <p className={styles.domainCode}>{domaine}</p>
-          <h2 className={styles.domainTitle}>{title}</h2>
+          <h2 className={styles.domainTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h2>
         </div>
         <span className={styles.domainCount}>{rows.length} indicateurs</span>
       </header>

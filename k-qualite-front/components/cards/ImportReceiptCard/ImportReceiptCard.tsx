@@ -1,5 +1,6 @@
 import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
 import styles from './ImportReceiptCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 export interface ImportReceiptLine {
   label: string;
@@ -24,7 +25,7 @@ export default function ImportReceiptCard({ title, subtitle, lines, onDismiss }:
         </span>
         <div>
           <p className={styles.receiptEyebrow}>Extraction terminée</p>
-          <h3 className={styles.receiptTitle}>{title}</h3>
+          <h3 className={styles.receiptTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
           {subtitle && <p className={styles.receiptSubtitle}>{subtitle}</p>}
         </div>
         {onDismiss && (

@@ -1,0 +1,82 @@
+.livingText {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.wordMask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+}
+
+.wordGlide {
+  display: inline-block;
+  animation: livingGlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  animation-delay: var(--word-delay);
+  transition: color 0.4s ease;
+  transition-delay: calc(var(--word-i, 0) * 45ms);
+}
+
+@keyframes livingGlide {
+  from { transform: translate3d(0, 105%, 0); }
+}
+
+/* Reflet d'or en boucle (transform seulement), découpé à la boîte du titre */
+.glintClip {
+  position: absolute;
+  inset: -0.1em -0.2em;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.textGlint {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 45%;
+  background: linear-gradient(100deg, transparent 0%, rgba(255, 233, 180, 0.9) 50%, transparent 100%);
+  mix-blend-mode: soft-light;
+  transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  animation: livingGlintLoop 7s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  animation-delay: calc(1.2s + var(--glint-offset, 0s));
+}
+
+@keyframes livingGlintLoop {
+  0% { transform: translate3d(-130%, 0, 0) skewX(-20deg); }
+  22% { transform: translate3d(330%, 0, 0) skewX(-20deg); }
+  100% { transform: translate3d(330%, 0, 0) skewX(-20deg); }
+}
+
+/* Survol : vague de mots, teinte or, reflet immédiat */
+.livingText:hover .wordMask {
+  animation: livingWave 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: calc(var(--word-i, 0) * 45ms);
+}
+
+.livingText:hover .wordGlide {
+  color: color-mix(in srgb, currentColor 40%, #c9962f);
+}
+
+.livingText:hover .textGlint {
+  animation: livingGlintOnce 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes livingWave {
+  0% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(0, -0.14em, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+@keyframes livingGlintOnce {
+  from { transform: translate3d(-130%, 0, 0) skewX(-20deg); }
+  to { transform: translate3d(330%, 0, 0) skewX(-20deg); }
+}
+
+:global(html[data-perf='low']) .textGlint { animation: none; opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  .wordGlide, .textGlint, .livingText:hover .wordMask, .livingText:hover .textGlint { animation: none; }
+  .textGlint { opacity: 0; }
+}

@@ -1,4 +1,5 @@
 import styles from './GlassPanelCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface GlassPanelCardProps {
   eyebrow?: string;
@@ -19,7 +20,7 @@ export default function GlassPanelCard({ eyebrow, title, icon, actions, children
             {icon && <span className={styles.panelIcon}>{icon}</span>}
             <div>
               {eyebrow && <p className={styles.panelEyebrow}>{eyebrow}</p>}
-              {title && <h3 className={styles.panelTitle}>{title}</h3>}
+              {title && <h3 className={styles.panelTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>}
             </div>
           </div>
           {actions && <div className={styles.panelActions}>{actions}</div>}

@@ -108,12 +108,13 @@
   }
 
   :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is(h2, h3, h4, [class*='title' i], [class*='label' i]):not(#kq) {
-    transition: translate 0.5s var(--kq-ease-spring), letter-spacing 0.5s var(--kq-ease-out), color 0.3s ease;
+    transition: translate 0.5s var(--kq-ease-spring), color 0.3s ease;
   }
 
   :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']):hover :is(h2, h3, h4, [class*='title' i], [class*='label' i]):not(#kq) {
     translate: 4px 0;
-    color: var(--kq-gold-700);
+    /* or mêlé à la couleur héritée : lisible sur ivoire comme sur laque bleu nuit */
+    color: color-mix(in srgb, currentColor 45%, #c9962f);
   }
 
   :is([class$='Card'], [class*='Card '], [class$='__card'], [class*='__card ']) :is([class*='value' i], [class*='number' i], [class*='amount' i]):not([class*='RollingNumber-module']):not(#kq) {
@@ -207,5 +208,26 @@
     border-radius: 4px;
     scale: 1.06;
     box-shadow: 0 0 0 1.5px rgba(184, 134, 43, 0.45);
+  }
+}
+
+/* ================= TEXTES : en-têtes de tableau et libellés vivants ================= */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .main-content thead th:not(#kq) {
+    transition: color 0.3s ease;
+  }
+
+  .main-content thead th:not(#kq):hover {
+    color: #e6c47a;
+  }
+
+  /* Petits libellés en capitales (surtitres de cartes, étiquettes) : glissent et s'éclairent */
+  .main-content :is([class*='eyebrow' i], [class*='caption' i], [class*='footnote' i]):not(#kq) {
+    transition: translate 0.45s var(--kq-ease-spring), color 0.3s ease;
+  }
+
+  .main-content :is([class*='eyebrow' i], [class*='caption' i], [class*='footnote' i]):not(#kq):hover {
+    translate: 3px 0;
+    color: color-mix(in srgb, currentColor 50%, #c9962f);
   }
 }

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './NewsEditorialCard.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface NewsEditorialCardProps {
   href: string;
@@ -32,7 +33,7 @@ export default function NewsEditorialCard({ href, title, date, mediaUrl, mediaTy
       </div>
       <div className={styles.newsBody}>
         <time className={styles.newsDate}>{date}</time>
-        <h3 className={styles.newsTitle}>{title}</h3>
+        <h3 className={styles.newsTitle}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
         <span className={styles.readLink}>
           Lire l’article
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>

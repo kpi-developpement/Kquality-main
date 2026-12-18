@@ -11,7 +11,8 @@ const REEL_DIGITS = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
  * Compteur mécanique (odomètre) en CSS pur : chaque chiffre est un rouleau 0→9
  * qui tourne jusqu'à sa position. Les clés partent de la droite pour que les
  * rouleaux existants glissent vers leur nouvelle valeur quand le filtre change.
- * Chiffres tabulaires : la largeur ne tremble jamais.
+ * Chiffres tabulaires : la largeur ne tremble jamais. Au survol d'une carte ou d'une
+ * ligne, les rouleaux refont un tour complet jusqu'à leur valeur.
  */
 export default function RollingNumber({ value, className }: RollingNumberProps) {
   const chars = Array.from(value);
@@ -29,13 +30,12 @@ export default function RollingNumber({ value, className }: RollingNumberProps) 
         }
         return (
           <span key={`reel-${fromRight}`} className={styles.reelSlot} aria-hidden="true">
-            <span
-              className={styles.digitReel}
-              style={{ '--digit': digit, '--reel-i': fromRight } as React.CSSProperties}
-            >
-              {REEL_DIGITS.map((d) => (
-                <span key={d} className={styles.reelDigit}>{d}</span>
-              ))}
+            <span className={styles.reelSpinner} style={{ '--digit': digit, '--reel-i': fromRight } as React.CSSProperties}>
+              <span className={styles.digitReel}>
+                {REEL_DIGITS.map((d) => (
+                  <span key={d} className={styles.reelDigit}>{d}</span>
+                ))}
+              </span>
             </span>
             <span className={styles.reelSizer}>0</span>
           </span>

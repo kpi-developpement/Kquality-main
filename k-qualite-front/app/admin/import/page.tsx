@@ -17,6 +17,7 @@ import ImportReceiptCard from '@/components/cards/ImportReceiptCard/ImportReceip
 import { currentMonth, currentYear, monthLabel, MONTH_OPTIONS, YEAR_OPTIONS } from '@/lib/format';
 import { IMPORT_GROUPS, PURGE_OPTIONS, type ImportSource, type ImportSummary } from './_lib/importSources';
 import styles from './ImportPage.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 export default function AdminImportPage() {
   const toast = useToast();
@@ -98,7 +99,7 @@ export default function AdminImportPage() {
         <section key={group.key} className={styles.importGroup}>
           <header className={styles.groupHeader}>
             <span className={styles.groupEyebrow}>{group.eyebrow}</span>
-            <h2 className={styles.groupTitle}>{group.title}</h2>
+            <h2 className={styles.groupTitle}>{typeof group.title === 'string' ? <LivingText text={group.title} /> : group.title}</h2>
             <span className={styles.groupRule} aria-hidden="true" />
           </header>
           <div className={styles.sourceGrid}>

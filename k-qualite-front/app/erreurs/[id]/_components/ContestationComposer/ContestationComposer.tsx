@@ -9,6 +9,7 @@ import DropzoneField from '@/components/ui/DropzoneField/DropzoneField';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
 import fieldStyles from '@/components/ui/LuxeField/LuxeField.module.css';
 import styles from './ContestationComposer.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 const MOTIFS = [
   { value: 'PREUVE_VALIDE', label: 'La preuve fournie est valide et conforme' },
@@ -55,7 +56,7 @@ export default function ContestationComposer({ erreurId, deadlineLabel, onSucces
         </span>
         <div>
           <p className={styles.composerEyebrow}>Dépôt sécurisé</p>
-          <h2 className={styles.composerTitle}>Contester cette erreur</h2>
+          <h2 className={styles.composerTitle}><LivingText text="Contester cette erreur" /></h2>
         </div>
         <span className={styles.deadlineChip}>
           <LuxeIcon name="clock" size={14} /> Jusqu&apos;au {deadlineLabel}

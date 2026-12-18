@@ -11,6 +11,7 @@ import { formatDate } from '@/lib/format';
 import ArticleGallery from './_components/ArticleGallery/ArticleGallery';
 import AttachmentTile from './_components/AttachmentTile/AttachmentTile';
 import styles from './ArticleReaderPage.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 function readingMinutes(text: string) {
   return Math.max(1, Math.round(text.trim().split(/\s+/).length / 200));
@@ -103,7 +104,7 @@ export default function ArticleReaderPage({ params }: { params: Promise<{ id: st
 
         {documents.length > 0 && (
           <section className={styles.attachmentsSection}>
-            <h2 className={styles.sectionTitle}>Pièces jointes</h2>
+            <h2 className={styles.sectionTitle}><LivingText text="Pièces jointes" /></h2>
             <div className={styles.attachmentsGrid}>
               {documents.map((doc, idx) => (
                 <AttachmentTile key={doc.id} media={doc} index={idx + 1} />

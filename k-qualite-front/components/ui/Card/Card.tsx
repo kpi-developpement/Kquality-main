@@ -1,4 +1,5 @@
 import styles from './Card.module.css';
+import LivingText from '@/components/animations/LivingText/LivingText';
 
 interface CardProps {
   title: string;
@@ -10,7 +11,7 @@ interface CardProps {
 export default function Card({ title, value, subtitle, alert = false }: CardProps) {
   return (
     <div className={`${styles.card}${alert ? styles.alertCard : ''}`}>
-      <h3 className={styles.title}>{title}</h3>
+      <h3 className={styles.title}>{typeof title === 'string' ? <LivingText text={title} /> : title}</h3>
       <p className={styles.value}>{value}</p>
       {subtitle && <span className={styles.subtitle}>{subtitle}</span>}
     </div>

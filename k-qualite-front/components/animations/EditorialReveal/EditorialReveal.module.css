@@ -18,6 +18,22 @@
   from { transform: translate3d(0, 105%, 0); }
 }
 
+/* Survol : les mots ondulent en vague et s'éclairent d'or */
+.editorialReveal:hover .wordMask {
+  animation: editorialWave 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: calc(var(--word-i, 0) * 60ms);
+}
+
+.wordGlide { transition: color 0.4s ease; transition-delay: calc(var(--word-i, 0) * 60ms); }
+
+.editorialReveal:hover .wordGlide { color: color-mix(in srgb, currentColor 50%, #e6c47a); }
+
+@keyframes editorialWave {
+  0% { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(0, -0.18em, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .wordGlide { animation: none; }
+  .wordGlide, .editorialReveal:hover .wordMask { animation: none; }
 }

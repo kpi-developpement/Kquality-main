@@ -19,6 +19,11 @@
 
 .reelSizer { visibility: hidden; }
 
+.reelSpinner {
+  position: absolute;
+  inset: 0;
+}
+
 .digitReel {
   position: absolute;
   inset: 0 0 auto 0;
@@ -42,6 +47,17 @@
   from { transform: translate3d(0, 0, 0); }
 }
 
+/* Survol d'une carte ou d'une ligne : le rouleau repart de 0 et revient à sa valeur */
+:global(:is([class*='spotlightStage'], [class$='Card'], [class*='Card '], tr):hover) .reelSpinner {
+  animation: reelReplay 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  animation-delay: calc(var(--reel-i) * 45ms);
+}
+
+@keyframes reelReplay {
+  from { transform: translate3d(0, calc(var(--digit) * 1.12em), 0); }
+  to { transform: translate3d(0, 0, 0); }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .digitReel { animation: none; transition: none; }
+  .digitReel, .reelSpinner { animation: none; transition: none; }
 }
