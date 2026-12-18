@@ -14,7 +14,7 @@ import OnyxSpotlightCard from '@/components/cards/OnyxSpotlightCard/OnyxSpotligh
 import NetworkScoreHero from './_components/NetworkScoreHero/NetworkScoreHero';
 import CqTrendChart from './_components/CqTrendChart/CqTrendChart';
 import PenaltyLedgerCard from './_components/PenaltyLedgerCard/PenaltyLedgerCard';
-import KpiDomainTable from './_components/KpiDomainTable/KpiDomainTable';
+import KpiChapterLedger from './_components/KpiChapterLedger/KpiChapterLedger';
 import { buildDomainRows, domainScore } from './_lib/kpiProcessus';
 import styles from './VueGlobale.module.css';
 
@@ -210,8 +210,8 @@ export default function VueGlobalePage() {
           </div>
         ) : (
           <>
-            <KpiDomainTable domaine="RACC" title="Déploiement & raccordement" icon={ICON_RACC} rows={raccRows} />
-            <KpiDomainTable domaine="SAV" title="Service après-vente" icon={ICON_SAV} rows={savRows} />
+            <KpiChapterLedger domaine="RACC" title="Déploiement & raccordement" icon={ICON_RACC} rows={raccRows} />
+            <KpiChapterLedger domaine="SAV" title="Service après-vente" icon={ICON_SAV} rows={savRows} />
           </>
         )}
       </div>
