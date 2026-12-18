@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-18 14:17 · 51 files · ~14,628 tokens_
+_llm_extractor v3.0 · 2026-12-18 14:27 · 51 files · ~14,642 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript, Framer Motion
-**Files:** tsx 100, java 92, css 91, ts 27, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** tsx 108, css 98, java 92, ts 28, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, framer-motion@15.0.3, lenis@1.3.31, lucide-react@1.94.0, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -27,7 +27,7 @@ _llm_extractor v3.0 · 2026-12-18 14:17 · 51 files · ~14,628 tokens_
 - **PenaliteInterventionController**: GET /api/v1/penalites-interventions (list)
 
 ### Front routes
-- pages: `/` · `/admin` · `/admin/blog` · `/admin/cq-data` · `/admin/cq-partenaire` · `/admin/erreurs` · `/admin/import` · `/admin/utilisateurs` · `/admin/vue-globale` · `/cq-details` · `/cq-partenaire` · `/cq-penalites` · `/dashboard` · `/dashboard/blog/[id]` · `/erreurs` · `/erreurs/[id]` · `/force-password-change` · `/login`
+- pages: `/` · `/accueil` · `/admin` · `/admin/blog` · `/admin/cq-data` · `/admin/cq-partenaire` · `/admin/erreurs` · `/admin/import` · `/admin/utilisateurs` · `/admin/vue-globale` · `/cq-details` · `/cq-partenaire` · `/cq-penalites` · `/dashboard` · `/dashboard/blog/[id]` · `/erreurs` · `/erreurs/[id]` · `/force-password-change` · `/login`
 
 ### Data models
 Article, ArticleMedia, ArticleView, Contestation, CqData, CqLigneDetail, CqPartenaireKpi, Dossier, Erreur, ImportBatch, Partenaire, Penalite, RegleQualite, ResultatCQ, Technicien, Utilisateur
@@ -39,6 +39,7 @@ Kquality-main/
   k-qualite-front/
     app/
       _components/PageEnterStage/ (2 files omitted)
+      accueil/ (15 files omitted)
       admin/ (26 files omitted)
       cq-details/ (2 files omitted)
       cq-partenaire/ (1 files omitted)
@@ -56,7 +57,7 @@ Kquality-main/
       template.tsx [omitted]
     components/ (127 files omitted)
     context/ (1 files omitted)
-    lib/ (14 files omitted)
+    lib/ (15 files omitted)
     services/
       api.ts [sig]
       apiService.ts [omitted]
@@ -1578,4 +1579,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 271 files — see `[omitted]` in Structure
+- omitted (budget): 287 files — see `[omitted]` in Structure
