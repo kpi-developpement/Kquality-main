@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-17 16:48 · 49 files · ~13,770 tokens_
+_llm_extractor v3.0 · 2026-12-18 10:36 · 51 files · ~14,501 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript
-**Files:** java 88, tsx 82, css 77, ts 19, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** java 90, tsx 89, css 83, ts 20, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -18,6 +18,7 @@ _llm_extractor v3.0 · 2026-12-17 16:48 · 49 files · ~13,770 tokens_
 - **ArticleController**: POST /api/v1/articles (createArticle) · GET /api/v1/articles (getAllArticles) · GET /api/v1/articles/{id} (getArticleById) · POST /api/v1/articles/{id}/view (recordView) · GET /api/v1/articles/{id}/views (getArticleViews) · DELETE /api/v1/articles/{id} (deleteArticle)
 - **AuthController**: POST /api/v1/auth/login (login) · POST /api/v1/auth/change-password (changePassword) · GET /api/v1/auth/test-db (testDb)
 - **ContestationController**: POST /api/v1/contestations/deposer (deposerContestation) · GET /api/v1/contestations/toutes (getAllContestations) · GET /api/v1/contestations/count (countContestations) · POST /api/v1/contestations/{type}/{id}/traiter (traiterContestation)
+- **ContratQualityPartenaireController**: GET /api/v1/contrat-quality/periods (periods) · GET /api/v1/contrat-quality/scorecards (scorecards) · GET /api/v1/contrat-quality/technicians (technicians) · GET /api/v1/contrat-quality/export (export)
 - **CqDataController**: GET /api/v1/cq-data/partenaire/{partenaireId} (getCqDataPartenaire) · GET /api/v1/cq-data/admin (getCqDataAdmin) · GET /api/v1/cq-data/admin/partenaires-actifs (getPartenairesActifs) · POST /api/v1/cq-data/{id}/contester (contesterCqData)
 - **CqPartenaireController**: GET /api/v1/cq-partenaire/partenaire/{partenaireId} (getCqPartenaire)
 - **DashboardController**: GET /api/v1/dashboard/partenaire/{partenaireId} (getDashboard)
@@ -37,7 +38,7 @@ Kquality-main/
   k-qualite-front/
     app/
       _components/PageEnterStage/ (2 files omitted)
-      admin/ (28 files omitted)
+      admin/ (27 files omitted)
       cq-details/ (2 files omitted)
       cq-partenaire/ (1 files omitted)
       cq-penalites/ (3 files omitted)
@@ -54,17 +55,23 @@ Kquality-main/
     components/
       animations/ (7 files omitted)
       backgrounds/GuillocheDialBg/ (2 files omitted)
-      cards/ (38 files omitted)
-      tables/CqScorecardTable/
-        CqScorecardTable.tsx [sig]
-        CqScorecardTable.module.css [omitted]
-      ui/ (44 files omitted)
+      cards/ (40 files omitted)
+      tables/
+        IndicatorLedgerTable/ (2 files omitted)
+        PartnerLeaderboardTable/
+          PartnerLeaderboardTable.tsx [sig]
+          PartnerLeaderboardTable.module.css [omitted]
+        TechnicianRosterTable/
+          TechnicianRosterTable.tsx [sig]
+          TechnicianRosterTable.module.css [omitted]
+      ui/ (50 files omitted)
+      workspaces/ContratQualityWorkspace/ (2 files omitted)
     context/ (1 files omitted)
     lib/ (7 files omitted)
     services/
       api.ts [sig]
       apiService.ts [omitted]
-    types/ (1 files omitted)
+    types/ (2 files omitted)
     README.md
     … +5 files omitted
   kqualite/
@@ -81,6 +88,7 @@ Kquality-main/
             ArticleController.java [sig]
             AuthController.java [sig]
             ContestationController.java [sig]
+            ContratQualityPartenaireController.java [sig]
             CqDataController.java [sig]
             CqPartenaireController.java [sig]
             DashboardController.java [sig]
@@ -116,8 +124,8 @@ Kquality-main/
           service/
             ArticleService.java [sig]
             ContestationService.java [sig]
+            ContratQualityGatewayService.java [sig]
             DashboardService.java [sig]
-            ErreurImportService.java [sig]
             ErreurService.java [sig]
             KpiIntegrationService.java [sig]
             PartnerSyncService.java [sig]
@@ -125,6 +133,7 @@ Kquality-main/
             UtilisateurService.java [sig]
             CqMultiSheetImportService.java [omitted]
             CqPartenaireImportService.java [omitted]
+            ErreurImportService.java [omitted]
             KpiIsoleImportService.java [omitted]
           KqualiteApplication.java
         resources/ (2 files omitted)
@@ -212,28 +221,39 @@ export default function RootPage() {
 }
 ```
 
-### k-qualite-front/components/tables/CqScorecardTable/CqScorecardTable.tsx · signatures only
+### k-qualite-front/components/tables/PartnerLeaderboardTable/PartnerLeaderboardTable.tsx · signatures only
 ```tsx
-import GaugeBar from '@/components/ui/GaugeBar/GaugeBar';
-import LuxeIcon from '@/components/ui/LuxeIcon/LuxeIcon';
-import EmptyState from '@/components/ui/EmptyState/EmptyState';
-import { formatNumber, monogram } from '@/lib/format';
-import { GLOBAL_PARTNER_LABEL, isNokScorecardIndicator, scorecardTone, type ScorecardRow } from '@/lib/cqScorecard';
-import tableStyles from '@/components/ui/LuxeTable/LuxeTable.module.css';
-import styles from './CqScorecardTable.module.css';
+import type { CqPartnerScorecard } from '@/types/contratQuality';
+import DivergingNetBar from '@/components/ui/DivergingNetBar/DivergingNetBar';
+import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
+import styles from './PartnerLeaderboardTable.module.css';
 
-interface CqScorecardTableProps {
-  domaine: 'RACC' | 'SAV';
-  rows: ScorecardRow[];
-  showPartner?: boolean;
+interface PartnerLeaderboardTableProps {
+  partners: CqPartnerScorecard[];
+  selected: string | null;
+  onSelect: (partenaire: string) => void;
 }
 
-const DOMAIN_META = {
-  RACC: { code: 'RACC', title: 'Déploiement & raccordement', icon: 'pulse' as const },
-  SAV: { code: 'SAV', title: 'Service après-vente', icon: 'wrench' as const },
-};
+const PODIUM = ['podiumGold', 'podiumSilver', 'podiumBronze'];
 
-export default function CqScorecardTable({ domaine, rows, showPartner = false }: CqScorecardTableProps) { … }
+export default function PartnerLeaderboardTable({ partners, selected, onSelect }: PartnerLeaderboardTableProps) { … }
+```
+
+### k-qualite-front/components/tables/TechnicianRosterTable/TechnicianRosterTable.tsx · signatures only
+```tsx
+'use client';
+
+import { useMemo, useState } from 'react';
+import type { CqTechnicianScore } from '@/types/contratQuality';
+import SearchField from '@/components/ui/SearchField/SearchField';
+import PaginationBar from '@/components/ui/PaginationBar/PaginationBar';
+import EmptyState from '@/components/ui/EmptyState/EmptyState';
+import { formatCount, formatSignedPct, netTone, partnerMonogram } from '@/lib/contratQuality';
+import styles from './TechnicianRosterTable.module.css';
+
+const PAGE_SIZE = 15;
+
+export default function TechnicianRosterTable({ technicians, partnerName }: { technicians: CqTechnicianScore[]; partnerName: string }) { … }
 ```
 
 ### k-qualite-front/services/api.ts · signatures only
@@ -512,6 +532,43 @@ public class ContestationController {
             @PathVariable Long id,
             @RequestHeader(value = "X-Admin-Id", defaultValue = "99") Long adminId,
             @RequestBody TraitementRequestDTO request) { … }
+}
+```
+
+### kqualite/src/main/java/com/kyntus/kqualite/controller/ContratQualityPartenaireController.java · signatures only
+```java
+@RestController
+@RequestMapping("/api/v1/contrat-quality")
+@RequiredArgsConstructor
+public class ContratQualityPartenaireController {
+
+    private static final Pattern PERIOD = Pattern.compile("^\\d{4}-(0[1-9]|1[0-2])$");
+
+    private final ContratQualityGatewayService gateway;
+
+    @GetMapping("/periods")
+    public ResponseEntity<ApiResponse<JsonNode>> periods() { … }
+
+    @GetMapping("/scorecards")
+    public ResponseEntity<ApiResponse<JsonNode>> scorecards(@RequestParam String period,
+                                                            @RequestParam(required = false) String partenaire) { … }
+
+    @GetMapping("/technicians")
+    public ResponseEntity<ApiResponse<JsonNode>> technicians(@RequestParam String period,
+                                                             @RequestParam(required = false) String partenaire) { … }
+
+    @GetMapping("/export")
+    public ResponseEntity<byte[]> export(@RequestParam String period,
+                                         @RequestParam(required = false) String partenaire) { … }
+
+    @ExceptionHandler(ResponseStatusException.class)
+    public ResponseEntity<ApiResponse<Void>> onError(ResponseStatusException e) { … }
+
+    private static Utilisateur currentUser() { … }
+
+    private static String scopeFor(Utilisateur user, String requested) { … }
+
+    private static String checkPeriod(String period) { … }
 }
 ```
 
@@ -1357,6 +1414,43 @@ public class ContestationService {
 }
 ```
 
+### kqualite/src/main/java/com/kyntus/kqualite/service/ContratQualityGatewayService.java · signatures only
+```java
+@Service
+public class ContratQualityGatewayService {
+
+    private final RestTemplate restTemplate;
+    private final String baseUrl;
+    private final String apiKey;
+
+    public ContratQualityGatewayService(
+            @Value("${cq.partenaire.api-url:http://10.10.10.25:6355/api/v1/integration}") String baseUrl,
+            @Value("${cq.partenaire.api-key:}") String apiKey) { … }
+
+    public JsonNode periods() { … }
+
+    public JsonNode catalog() { … }
+
+    public JsonNode scorecards(String period, String partenaire) { … }
+
+    public JsonNode technicians(String period, String partenaire) { … }
+
+    public ExportPayload export(String period, String partenaire) { … }
+
+    private JsonNode getJson(String uri) { … }
+
+    private HttpHeaders headers(MediaType accept) { … }
+
+    private static ResponseStatusException translate(HttpStatusCodeException e) { … }
+
+    private static ResponseStatusException unreachable() { … }
+
+    private static String filenameFrom(String disposition, String period) { … }
+
+    public record ExportPayload(String filename, byte[] bytes) {}
+}
+```
+
 ### kqualite/src/main/java/com/kyntus/kqualite/service/DashboardService.java · signatures only
 ```java
 @Service
@@ -1368,40 +1462,6 @@ public class DashboardService {
 
     @Transactional(readOnly = true)
     public DashboardPartenaireDTO getDashboardData(Long partenaireId, String periodeMois) { … }
-}
-```
-
-### kqualite/src/main/java/com/kyntus/kqualite/service/ErreurImportService.java · signatures only
-```java
-@Slf4j
-@Service
-@RequiredArgsConstructor
-public class ErreurImportService {
-
-    private final TechnicienRepository technicienRepository;
-    private final DossierRepository dossierRepository;
-    private final RegleQualiteRepository regleQualiteRepository;
-    private final ErreurRepository erreurRepository;
-    private final PartenaireRepository partenaireRepository;
-
-    @Transactional
-    public ImportSummaryDTO importErreurs(MultipartFile file) { … }
-
-    private ImportSummaryDTO processExcel(MultipartFile file) throws Exception { … }
-
-    private ImportSummaryDTO processCsv(MultipartFile file) throws Exception { … }
-
-    private void processRow(String rdv, String rawKyn, String categorie, String sousCategorie, double impact) { … }
-
-    private String getCellValue(Cell cell) { … }
-
-    private String findColumnName(Map<String, Integer> headers, String... keywords) { … }
-
-    private Integer findColumnIndex(Map<String, Integer> headers, String... keywords) { … }
-
-    private String findColumnNameExact(Map<String, Integer> headers, String... keywords) { … }
-
-    private Integer findColumnIndexExact(Map<String, Integer> headers, String... keywords) { … }
 }
 ```
 
@@ -1507,4 +1567,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 229 files — see `[omitted]` in Structure
+- omitted (budget): 243 files — see `[omitted]` in Structure
