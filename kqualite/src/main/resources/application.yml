@@ -36,3 +36,8 @@ logging:
   level:
     org.springframework.web: INFO
     com.kyntus.kqualite: INFO
+# API d'intégration de l'application ContratQuality Partenaire
+cq:
+  partenaire:
+    api-url: ${CQ_PARTENAIRE_API_URL:http://10.10.10.25:6355/api/v1/integration}
+    api-key: ${CQ_PARTENAIRE_API_KEY:}

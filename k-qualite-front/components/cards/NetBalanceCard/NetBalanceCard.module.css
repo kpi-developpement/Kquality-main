@@ -1,0 +1,124 @@
+.netBalanceCard {
+  --net: var(--gold-700);
+  position: relative;
+  display: grid;
+  gap: 14px;
+  height: 100%;
+  padding: 22px 24px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, #ffffff, var(--ivory-50));
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
+  transition: transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-med) ease;
+}
+
+.netBalanceCard::after {
+  content: '';
+  position: absolute;
+  inset: auto -30% -60% auto;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--net) 16%, transparent), transparent 70%);
+  opacity: 0.7;
+  transform: scale(0.8);
+  transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-med) ease;
+  pointer-events: none;
+}
+
+.netBalanceCard:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift), inset 0 0 0 1px var(--hairline-strong); }
+.netBalanceCard:hover::after { transform: scale(1.3); opacity: 1; }
+
+.bonus { --net: var(--emerald-deep); }
+.malus { --net: var(--ruby-500); }
+.neutral { --net: var(--gold-700); }
+
+.lacquer {
+  color: var(--ivory-50);
+  background: var(--lacquer-gradient);
+  box-shadow: 0 22px 40px -24px rgba(10, 25, 55, 0.8), inset 0 0 0 1px rgba(214, 178, 99, 0.35);
+}
+
+.lacquer.bonus { --net: #8be3bd; }
+.lacquer.malus { --net: #ffb3b3; }
+.lacquer.neutral { --net: var(--gold-300); }
+
+.balanceHeader { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+.balanceLabel {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold-700);
+}
+
+.lacquer .balanceLabel { color: var(--gold-300); }
+
+.balanceMeasured {
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-500);
+  background: var(--ivory-100);
+}
+
+.lacquer .balanceMeasured { color: rgba(255, 255, 255, 0.75); background: rgba(255, 255, 255, 0.08); }
+
+.balanceNet {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 34px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: var(--net);
+}
+
+.balanceBeams { display: grid; gap: 8px; }
+
+.beamRow {
+  display: grid;
+  grid-template-columns: 44px 1fr 70px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.beamLabel { color: var(--ink-500); }
+.lacquer .beamLabel { color: rgba(255, 255, 255, 0.7); }
+
+.beamTrack {
+  position: relative;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--ivory-100);
+}
+
+.lacquer .beamTrack { background: rgba(255, 255, 255, 0.1); }
+
+.beamFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  transform: scaleX(var(--ratio));
+  transform-origin: 0 50%;
+  animation: beamGrow 1s var(--ease-out) backwards;
+}
+
+.beamBonus { background: linear-gradient(90deg, #9fe0c2, var(--emerald-500)); }
+.beamMalus { background: linear-gradient(90deg, #f6b4b4, var(--ruby-500)); }
+
+.beamValue { text-align: right; color: var(--ink-700); }
+.lacquer .beamValue { color: var(--ivory-50); }
+
+@keyframes beamGrow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .beamFill { animation: none; }
+}

@@ -29,6 +29,8 @@ services:
       - SPRING_DATASOURCE_USERNAME=kyntus_user
       - SPRING_DATASOURCE_PASSWORD=kyntus_password
       - SERVER_PORT=8256
+      - CQ_PARTENAIRE_API_URL=${CQ_PARTENAIRE_API_URL:-http://10.10.10.25:6355/api/v1/integration}
+      - CQ_PARTENAIRE_API_KEY=${CQ_PARTENAIRE_API_KEY:-}
       - JAVA_OPTS=-Xmx3g -Xms1g
     volumes:
       # 🛡️ L'FIX HWA HNA: Disque dur externe pour sauvegarder les images à vie

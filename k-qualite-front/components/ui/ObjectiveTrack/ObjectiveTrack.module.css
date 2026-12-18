@@ -1,0 +1,89 @@
+.objectiveTrack {
+  --tone: var(--gold-500);
+  min-width: 190px;
+  display: grid;
+  gap: 6px;
+}
+
+.full { --tone: var(--emerald-500); }
+.partial { --tone: var(--gold-500); }
+.empty { --tone: var(--ruby-500); }
+.idle { --tone: var(--ink-300); }
+
+.trackRail {
+  position: relative;
+  height: 8px;
+  border-radius: 8px;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), rgba(184, 134, 43, 0.18) calc(10% - 1px) 10%),
+    var(--ivory-100);
+  box-shadow: inset 0 1px 2px rgba(23, 20, 14, 0.08), inset 0 0 0 1px rgba(184, 134, 43, 0.14);
+}
+
+.trackFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--tone) 30%, white), var(--tone));
+  transform: scaleX(var(--progress));
+  transform-origin: 0 50%;
+  animation: railGrow 0.9s var(--ease-out) backwards;
+}
+
+.trackCursor {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 0;
+  transform: translateX(calc(var(--progress) * 100%));
+  animation: cursorSlide 0.9s var(--ease-out) backwards;
+  pointer-events: none;
+}
+
+.cursorGem {
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: radial-gradient(circle at 30% 25%, #ffffff, color-mix(in srgb, var(--tone) 55%, white) 45%, var(--tone));
+  box-shadow: 0 0 0 2px #ffffff, 0 6px 14px -4px color-mix(in srgb, var(--tone) 70%, transparent);
+  transform: rotate(45deg);
+  transition: transform var(--dur-med) var(--ease-spring);
+}
+
+:global(tr):hover .cursorGem {
+  transform: rotate(225deg) scale(1.15);
+}
+
+.trackScale {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 10.5px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-400);
+}
+
+.trackDirection {
+  color: var(--gold-700);
+  opacity: 0;
+  transform: translateY(-2px);
+  transition: opacity var(--dur-fast) ease, transform var(--dur-fast) ease;
+  white-space: nowrap;
+}
+
+:global(tr):hover .trackDirection {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes railGrow { from { transform: scaleX(0); } }
+@keyframes cursorSlide { from { transform: translateX(0); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .trackFill, .trackCursor { animation: none; }
+}

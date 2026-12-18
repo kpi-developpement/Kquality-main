@@ -2,6 +2,7 @@ import { ApiResponse, DashboardPartenaireDTO, ErreurResponseDTO, ContestationRes
 import { PartenaireDTO, UtilisateurDTO } from '../types/api';
 import { CqDataDTO } from '../types/api';
 import { CqPartenaireKpiDTO } from '../types/api';
+import type { CqPeriodScorecards, CqTechnicianScore } from '../types/contratQuality';
 
 const isServer = typeof window === 'undefined';
 const BASE_URL = isServer 
@@ -431,4 +432,54 @@ export async function validerErreur(id: number) {
     throw new Error(err.message || "Erreur lors de la validation");
   }
   return await res.json();
+}
+// ==========================================
+// CONTRATQUALITY PARTENAIRE (API d'intégration relayée par le backend)
+// ==========================================
+
+async function readContratQuality<T>(path: string): Promise<T> {
+  const res = await fetch(`${BASE_URL}/contrat-quality${path}`, { headers: getAuthHeaders(), cache: 'no-store' });
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(json?.message || `Service ContratQuality indisponible (HTTP ${res.status})`);
+  return (json as ApiResponse<T>).data;
+}
+
+export function getContratQualityPeriods(): Promise<string[]> {
+  return readContratQuality<string[]>('/periods');
+}
+
+export function getContratQualityScorecards(period: string, partenaire?: string): Promise<CqPeriodScorecards> {
+  const query = new URLSearchParams({ period });
+  if (partenaire) query.set('partenaire', partenaire);
+  return readContratQuality<CqPeriodScorecards>(`/scorecards?${query}`);
+}
+
+export function getContratQualityTechnicians(period: string, partenaire?: string): Promise<CqTechnicianScore[]> {
+  const query = new URLSearchParams({ period });
+  if (partenaire) query.set('partenaire', partenaire);
+  return readContratQuality<CqTechnicianScore[]>(`/technicians?${query}`);
+}
+
+/** Télécharge l'export Excel officiel (classeur complet ou fiche d'un partenaire). */
+export async function downloadContratQualityExport(period: string, partenaire?: string): Promise<string> {
+  const query = new URLSearchParams({ period });
+  if (partenaire) query.set('partenaire', partenaire);
+  const res = await fetch(`${BASE_URL}/contrat-quality/export?${query}`, { headers: getAuthHeaders(), cache: 'no-store' });
+  if (!res.ok) {
+    const json = await res.json().catch(() => null);
+    throw new Error(json?.message || `Export indisponible (HTTP ${res.status})`);
+  }
+  const disposition = res.headers.get('Content-Disposition') ?? '';
+  const encoded = /filename\*=UTF-8''([^;]+)/i.exec(disposition)?.[1];
+  const plain = /filename="?([^";]+)"?/i.exec(disposition)?.[1];
+  const filename = encoded ? decodeURIComponent(encoded) : plain ?? `ContratQualite_${period}.xlsx`;
+  const url = URL.createObjectURL(await res.blob());
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  return filename;
 }
