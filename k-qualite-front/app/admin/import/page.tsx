@@ -10,8 +10,7 @@ import LuxeButton from '@/components/ui/LuxeButton/LuxeButton';
 import ConfirmDialog from '@/components/ui/ConfirmDialog/ConfirmDialog';
 import BlockingOverlay from '@/components/ui/BlockingOverlay/BlockingOverlay';
 import { useToast } from '@/components/ui/ToastProvider/ToastProvider';
-import SpotlightCard from '@/components/animations/SpotlightCard/SpotlightCard';
-import UploadSourceCard from '@/components/cards/UploadSourceCard/UploadSourceCard';
+import FileTrayCard from '@/components/cards/FileTrayCard/FileTrayCard';
 import DangerZoneCard from '@/components/cards/DangerZoneCard/DangerZoneCard';
 import ImportReceiptCard from '@/components/cards/ImportReceiptCard/ImportReceiptCard';
 import { currentMonth, currentYear, monthLabel, MONTH_OPTIONS, YEAR_OPTIONS } from '@/lib/format';
@@ -104,8 +103,9 @@ export default function AdminImportPage() {
           </header>
           <div className={styles.sourceGrid}>
             {group.sources.map((source) => (
-              <SpotlightCard key={source.key} delayIndex={++cardIndex} maxTilt={4}>
-                <UploadSourceCard
+              <FileTrayCard
+                  key={source.key}
+                  index={++cardIndex}
                   icon={source.icon}
                   title={source.title}
                   hint={source.hint}
@@ -114,7 +114,6 @@ export default function AdminImportPage() {
                   disabled={busyMessage !== null}
                   onFile={(file) => runImport(source, file)}
                 />
-              </SpotlightCard>
             ))}
           </div>
         </section>

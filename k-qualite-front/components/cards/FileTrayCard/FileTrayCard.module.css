@@ -1,0 +1,255 @@
+.fileTrayCard {
+  --tone: var(--gold-500);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  display: block;
+  height: 100%;
+  min-height: 228px;
+  padding-top: 22px;
+  cursor: pointer;
+  outline: none;
+  animation: trayRise 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--tray-i, 0) * 50ms);
+}
+
+.gold { --tone: var(--gold-500); }
+.emerald { --tone: var(--emerald-500); }
+.ruby { --tone: var(--ruby-500); }
+.amber { --tone: var(--amber-500); }
+.ink { --tone: #2f5da3; }
+
+/* ===== Feuilles rangées derrière la chemise ===== */
+.sheetStack {
+  position: absolute;
+  top: 6px;
+  left: 18%;
+  right: 12%;
+  height: 90px;
+  pointer-events: none;
+}
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #fffdf8;
+  box-shadow: 0 0 0 1px rgba(184, 134, 43, 0.18), 0 -4px 12px -8px rgba(15, 29, 51, 0.35);
+  transform-origin: 50% 100%;
+  transition: transform 0.6s var(--ease);
+}
+
+.sheetBack { background: color-mix(in srgb, var(--tone) 14%, #fffaf0); transform: translateY(4px) rotate(-3deg); }
+.sheetMid { background: color-mix(in srgb, var(--tone) 7%, #fffdf8); transform: translateY(2px) rotate(2deg); }
+.sheetFront { display: grid; align-content: start; gap: 6px; padding: 12px 14px; transform: translateY(6px); }
+
+.sheetFront i {
+  display: block;
+  height: 4px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--tone) 22%, #efe6d2);
+}
+
+.sheetFront i:nth-child(2) { width: 72%; }
+.sheetFront i:nth-child(3) { width: 48%; }
+
+/* ===== Onglet numéroté ===== */
+.folderTab {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  display: grid;
+  place-items: start start;
+  width: 74px;
+  height: 30px;
+  padding: 4px 0 0 18px;
+  border-radius: 14px 18px 0 0;
+  background: linear-gradient(180deg, #ffffff, #fbf7ee);
+  box-shadow: 0 0 0 1px rgba(184, 134, 43, 0.16);
+  clip-path: inset(-2px -2px 0 -2px);
+}
+
+.tabNumeral {
+  line-height: 16px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 12px;
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.06em;
+  color: var(--tone);
+}
+
+/* ===== Chemise (face avant) ===== */
+.folderFront {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px 20px 16px;
+  overflow: hidden;
+  border-radius: 4px 22px 22px 22px;
+  background:
+    radial-gradient(110% 70% at 100% 0%, color-mix(in srgb, var(--tone) 10%, transparent), transparent 60%),
+    linear-gradient(180deg, #ffffff 0%, #fcf9f2 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 0 0 1px rgba(184, 134, 43, 0.16),
+    0 18px 36px -24px rgba(15, 29, 51, 0.45);
+  transition: transform 0.6s var(--ease), box-shadow 0.6s ease, background-color 0.4s ease;
+}
+
+.frontSheen {
+  position: absolute;
+  inset: -20% auto -20% -40%;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: translateX(0) skewX(-22deg);
+  pointer-events: none;
+}
+
+.frontTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.traySeal {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: var(--tone);
+  background: linear-gradient(145deg, #ffffff, color-mix(in srgb, var(--tone) 13%, white));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 28%, transparent), 0 12px 22px -14px var(--tone);
+  transition: transform 0.7s var(--ease), color 0.4s ease, background-color 0.4s ease;
+}
+
+.formatStrip { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+
+.formatChip {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #8a7f6c;
+  background: #f4eedf;
+  transition: transform 0.45s var(--ease), color 0.3s ease, background-color 0.3s ease;
+}
+
+.trayTitle {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #0f1d33;
+}
+
+.trayHint {
+  margin-top: 6px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #7a705e;
+}
+
+/* Barre de dépôt */
+.dropBar {
+  position: relative;
+  display: grid;
+  margin-top: auto;
+  padding-top: 16px;
+  height: 52px;
+  overflow: hidden;
+}
+
+.dropIdle,
+.dropActive {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 36px;
+  transition: transform 0.5s var(--ease), opacity 0.35s ease;
+}
+
+.dropIdle {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #a39883;
+  border-top: 1px dashed rgba(184, 134, 43, 0.3);
+}
+
+.dropActive {
+  justify-content: center;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--tone);
+  box-shadow: 0 10px 20px -12px var(--tone);
+  opacity: 0;
+  transform: translateY(110%);
+}
+
+/* ===== Survol : éventail de feuilles, sceau qui se retourne ===== */
+@media (hover: hover) {
+  .fileTrayCard:hover .folderFront {
+    transform: translateY(-4px);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px color-mix(in srgb, var(--tone) 45%, transparent), 0 28px 44px -26px rgba(15, 29, 51, 0.55);
+  }
+  .fileTrayCard:hover .sheetBack { transform: translate(-22px, -16px) rotate(-11deg); }
+  .fileTrayCard:hover .sheetMid { transform: translate(14px, -22px) rotate(7deg); }
+  .fileTrayCard:hover .sheetFront { transform: translate(0, -30px) rotate(-1deg); }
+  .fileTrayCard:hover .traySeal { transform: rotateY(180deg) rotate(0deg); color: #fff; background: var(--tone); }
+  .fileTrayCard:hover .traySeal :global(svg) { transform: rotateY(180deg); }
+  .fileTrayCard:hover .formatChip { color: var(--tone); background: color-mix(in srgb, var(--tone) 10%, white); }
+  .fileTrayCard:hover .formatChip:nth-child(1) { transform: translateY(-2px); transition-delay: 0s; }
+  .fileTrayCard:hover .formatChip:nth-child(2) { transform: translateY(-2px); transition-delay: 0.05s; }
+  .fileTrayCard:hover .formatChip:nth-child(3) { transform: translateY(-2px); transition-delay: 0.1s; }
+  .fileTrayCard:hover .frontSheen { transform: translateX(420%) skewX(-22deg); transition: transform 1s var(--ease); }
+  .fileTrayCard:hover .dropIdle { opacity: 0; transform: translateY(-110%); }
+  .fileTrayCard:hover .dropActive { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Glisser-déposer : la chemise passe en laque marine ===== */
+.fileTrayCard[data-dragging] .folderFront {
+  background: linear-gradient(160deg, #1d3a60, #0f1d33);
+  box-shadow: 0 0 0 2px var(--tone), 0 0 0 7px color-mix(in srgb, var(--tone) 22%, transparent), 0 28px 44px -24px rgba(15, 29, 51, 0.7);
+  transform: scale(1.02);
+}
+
+.fileTrayCard[data-dragging] .trayTitle { color: #fbf3df; }
+.fileTrayCard[data-dragging] .trayHint { color: rgba(241, 229, 201, 0.7); }
+.fileTrayCard[data-dragging] .sheetFront { transform: translate(0, -34px); }
+.fileTrayCard[data-dragging] .dropIdle { opacity: 0; }
+.fileTrayCard[data-dragging] .dropActive { opacity: 1; transform: translateY(0); animation: dropPulse 1.2s ease-in-out infinite; }
+
+.fileTrayCard:focus-visible .folderFront { box-shadow: 0 0 0 2px var(--gold-500), 0 0 0 6px rgba(212, 165, 72, 0.2); }
+.fileTrayCard[aria-disabled='true'] { cursor: progress; opacity: 0.6; }
+
+.hiddenInput { display: none; }
+
+@keyframes trayRise { from { opacity: 0; transform: translateY(16px); } }
+@keyframes dropPulse { 50% { transform: scale(1.03); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .fileTrayCard, .fileTrayCard[data-dragging] .dropActive { animation: none; }
+  .sheet, .folderFront, .traySeal, .dropIdle, .dropActive, .formatChip { transition: none; }
+}
+
+/* Neutralise la « coupe asymétrique » globale des cartes : ce classeur a son propre survol. */
+.fileTrayCard:not(#kq):not(#kq),
+.fileTrayCard:not(#kq):not(#kq):hover {
+  outline: none;
+  border-radius: 0;
+  translate: none;
+  box-shadow: none;
+}
+
+.fileTrayCard:not(#kq):not(#kq) .trayTitle { color: #0f1d33; translate: none; }
+.fileTrayCard[data-dragging]:not(#kq):not(#kq) .trayTitle { color: #fbf3df; }
