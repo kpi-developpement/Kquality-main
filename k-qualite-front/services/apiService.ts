@@ -3,6 +3,7 @@ import { PartenaireDTO, UtilisateurDTO } from '../types/api';
 import { CqDataDTO } from '../types/api';
 import { CqPartenaireKpiDTO } from '../types/api';
 import type { CqPeriodScorecards, CqTechnicianScore } from '../types/contratQuality';
+import type { PenaltyPeriod } from '../types/penalites';
 
 const isServer = typeof window === 'undefined';
 const BASE_URL = isServer 
@@ -482,4 +483,16 @@ export async function downloadContratQualityExport(period: string, partenaire?: 
   link.remove();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return filename;
+}
+
+// ==========================================
+// PÉNALITÉS PAR INTERVENTION (API externe relayée par le backend)
+// ==========================================
+
+export async function getPenaltyPeriod(mois?: string): Promise<PenaltyPeriod> {
+  const query = mois ? `?${new URLSearchParams({ mois })}` : '';
+  const res = await fetch(`${BASE_URL}/penalites-interventions${query}`, { headers: getAuthHeaders(), cache: 'no-store' });
+  const json = await res.json().catch(() => null);
+  if (!res.ok) throw new Error(json?.message || `Service des pénalités indisponible (HTTP ${res.status})`);
+  return (json as ApiResponse<PenaltyPeriod>).data;
 }

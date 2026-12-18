@@ -41,3 +41,7 @@ cq:
   partenaire:
     api-url: ${CQ_PARTENAIRE_API_URL:http://10.10.10.25:6355/api/v1/integration}
     api-key: ${CQ_PARTENAIRE_API_KEY:}
+
+# API des pénalités par intervention
+penalites:
+  api-url: ${PENALITES_API_URL:http://10.10.10.25:2863/api/penalites/interventions}

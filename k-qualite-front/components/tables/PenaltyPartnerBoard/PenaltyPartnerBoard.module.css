@@ -1,0 +1,177 @@
+.penaltyPartnerBoard {
+  margin-bottom: 28px;
+  padding: 28px 30px 22px;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(180deg, #ffffff, var(--ivory-50));
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px var(--hairline);
+}
+
+.boardHeader {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 18px;
+}
+
+.boardEyebrow {
+  margin: 0 0 6px;
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold-600);
+}
+
+.boardTitle:not(#kq) {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 24px;
+  font-weight: 650;
+}
+
+.boardLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--ink-500);
+}
+
+.boardLegend li { display: flex; align-items: center; gap: 6px; }
+.legendSwatch { width: 10px; height: 10px; border-radius: 3px; }
+
+.boardList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.boardList li {
+  animation: boardIn 0.5s var(--ease-out) backwards;
+  animation-delay: calc(var(--row-index) * 40ms);
+}
+
+.boardRow {
+  --accent: var(--hairline-strong);
+  display: grid;
+  grid-template-columns: 40px 42px minmax(200px, 1.1fr) minmax(200px, 2fr) 120px;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 12px 18px 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: #ffffff;
+  box-shadow: inset 0 0 0 1px var(--hairline), inset 4px 0 0 var(--accent);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) ease, transform var(--dur-med) var(--ease-spring), box-shadow var(--dur-fast) ease;
+}
+
+.boardRow:hover { background: var(--gold-50); transform: translateX(4px); }
+.boardRow:focus-visible { outline: 2px solid var(--gold-500); outline-offset: 2px; }
+
+.isSelected {
+  background: var(--sapphire-50) !important;
+  box-shadow: inset 0 0 0 1px rgba(30, 64, 120, 0.2), inset 6px 0 0 var(--lacquer-800);
+}
+
+.podium1 { --accent: var(--ruby-500); }
+.podium2 { --accent: var(--amber-500); }
+.podium3 { --accent: var(--gold-500); }
+
+.rankSeal {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-600);
+  background: var(--ivory-100);
+  box-shadow: 0 0 0 3px #ffffff, 0 0 0 4px var(--hairline-strong);
+  transition: transform 0.7s var(--ease-spring);
+}
+
+.boardRow:hover .rankSeal { transform: rotate(-360deg); }
+
+.partnerMonogram {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--gold-300);
+  background: var(--lacquer-gradient);
+  transition: border-radius var(--dur-med) ease, transform var(--dur-med) var(--ease-spring);
+}
+
+.boardRow:hover .partnerMonogram { border-radius: 50%; transform: rotate(8deg); }
+
+.partnerText { display: grid; gap: 2px; min-width: 0; }
+
+.partnerName {
+  overflow: hidden;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+  color: var(--ink-950);
+}
+
+.partnerMeta { font-size: 12px; color: var(--ink-400); }
+
+.segmentTrack {
+  height: 12px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--ivory-100);
+  box-shadow: inset 0 0 0 1px rgba(184, 134, 43, 0.1);
+}
+
+.segmentScale {
+  display: flex;
+  gap: 2px;
+  height: 100%;
+  transform: scaleX(var(--scale));
+  transform-origin: 0 50%;
+  animation: segmentGrow 0.9s var(--ease-out) backwards;
+}
+
+.segment { flex-basis: 0; min-width: 3px; height: 100%; }
+.segment:first-child { border-radius: 12px 0 0 12px; }
+.segment:last-child { border-radius: 0 12px 12px 0; }
+
+.amountFigure {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  color: var(--ink-950);
+  transform-origin: 100% 50%;
+  transition: transform var(--dur-med) var(--ease-spring), color var(--dur-fast) ease;
+}
+
+.boardRow:hover .amountFigure { transform: scale(1.1); color: var(--ruby-500); }
+
+@keyframes boardIn { from { opacity: 0; transform: translateX(-10px); } }
+@keyframes segmentGrow { from { transform: scaleX(0); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .boardList li, .segmentScale { animation: none; }
+}
