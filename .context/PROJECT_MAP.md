@@ -1,11 +1,11 @@
 # Project: Kquality-main
-_llm_extractor v3.0 · 2026-12-18 14:27 · 51 files · ~14,642 tokens_
+_llm_extractor v3.0 · 2026-12-18 14:44 · 51 files · ~14,642 tokens_
 
 > **How to read:** comments and import/using/package lines are stripped; files marked `[sig]` show signatures only: `{ … }` / `...` = body omitted; `[omitted]` = exists in the project but left out (token budget); `***` = redacted secret.
 
 ## Overview
 **Stack:** Next.js 16, React 19, TypeScript, Framer Motion
-**Files:** tsx 108, css 98, java 92, ts 28, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
+**Files:** tsx 109, css 99, java 92, ts 28, yaml 3, md 2, dockerfile 2, json 2, js 1, xml 1, properties 1
 **Manifests:**
 - `k-qualite-front/package.json` — scripts: dev=`next dev` | build=`next build` | start=`next start` | lint=`eslint` · deps: @fontsource-variable/manrope@5.3.2, @fontsource-variable/playfair-display@5.3.1, framer-motion@15.0.3, lenis@1.3.31, lucide-react@1.94.0, next@16.3.0, react@19.2.8, react-dom@19.2.8, xlsx@0.18.5 · devDeps: @types/node, @types/react, @types/react-dom, eslint, eslint-config-next, typescript
 
@@ -40,7 +40,7 @@ Kquality-main/
     app/
       _components/PageEnterStage/ (2 files omitted)
       accueil/ (15 files omitted)
-      admin/ (26 files omitted)
+      admin/ (28 files omitted)
       cq-details/ (2 files omitted)
       cq-partenaire/ (1 files omitted)
       cq-penalites/ (1 files omitted)
@@ -1579,4 +1579,4 @@ public class UtilisateurService {
 }
 ```
 ## Not included
-- omitted (budget): 287 files — see `[omitted]` in Structure
+- omitted (budget): 289 files — see `[omitted]` in Structure
